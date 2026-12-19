@@ -42,4 +42,9 @@ export const prepApi = {
     api.put(`/prep/videos/${videoId}/note`, payload).then((r) => r.data),
   pushToGithub: (slug, payload) =>
     api.post(`/prep/problems/${slug}/github-push`, payload).then((r) => r.data),
+
+  mentorChat: (payload) =>
+    api.post("/prep/mentor/chat", payload).then((r) => r.data),
+  runPlayground: (payload) =>
+    api.post("/prep/playground/run", payload).then((r) => r.data),
 };

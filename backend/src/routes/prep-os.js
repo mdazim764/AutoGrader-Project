@@ -126,7 +126,13 @@ router.post("/problems/:slug/run", async (req, res) => {
   const allocatedSec = problem.targetMinutes * 60;
   const overtimeSec = Math.max(0, actualSec - allocatedSec);
 
-  const execResult = await runCppLeetCodeHarness({
+  //   const execResult = await runCppLeetCodeHarness({
+  //     sourceCode: code,
+  //     driverCode: problem.harnessCpp,
+  //     testCases: problem.testCasesJson,
+  //   });
+  const execResult = await runHarness({
+    language,
     sourceCode: code,
     driverCode: problem.harnessCpp,
     testCases: problem.testCasesJson,
@@ -527,6 +533,96 @@ router.get("/dashboard", async (req, res) => {
     recentSpeaking,
     solvedProblemIds,
   });
+});
+
+// POST /api/prep/mentor/chat — Problem-aware syntax & logic mentor
+router.post("/mentor/chat", async (req, res) => {
+  const prisma = req.app.locals.prisma;
+  const {
+    mode = "sheet",
+    slug,
+    customTitle = "",
+    customStatement = "",
+    customUrl = "",
+    language = "cpp",
+    code = "",
+    lastError = "",
+    history = [],
+    question = "",
+  } = req.body;
+
+  let problemContext = "";
+  if (mode === "sheet" && slug) {
+    const p = await prisma.dsaProblem.findUnique({ where: { slug } });
+    if (p) {
+      problemContext = `Problem: ${p.title} (${p.difficulty})\nLink: ${p.leetcodeUrl || "N/A"}\nStatement:\n${p.statement}`;
+    }
+  } else {
+    problemContext = `Custom Practice: ${customTitle || "Untitled"}\nLink: ${customUrl || "N/A"}\nStatement:\n${customStatement || "General concept/algorithm exploration."}`;
+  }
+
+  const trimmedHistory = Array.isArray(history) ? history.slice(-6) : [];
+  const messages = [
+    {
+      role: "system",
+      content:
+        "You are PrepOS AI Mentor — a sharp C++/DSA/interview coach for an M.Tech CSE student. Ground every answer in the active problem statement, language, user code, and latest execution error. Teach syntax/logic with concise dry runs and complexity trade-offs; give hints first, and only write full code if explicitly requested.",
+    },
+    {
+      role: "user",
+      content: `${problemContext}\nLanguage: ${language}\nLatest Error/Output:\n${lastError || "None"}\nCurrent Code:\n${code}`,
+    },
+    ...trimmedHistory.map((m) => ({
+      role: m.role === "assistant" ? "assistant" : "user",
+      content: String(m.content || ""),
+    })),
+    {
+      role: "user",
+      content: question || "Explain the logic and edge cases for this problem.",
+    },
+  ];
+
+  try {
+    const out = await generateWithFallback({
+      mode: "dsa",
+      maxTokens: 600,
+      messages,
+    });
+    res.json(out);
+  } catch (err) {
+    res.status(502).json({ error: err.message });
+  }
+});
+
+// POST /api/prep/playground/run — Out-of-sheet compiler with optional problem/link
+router.post("/playground/run", async (req, res) => {
+  const {
+    language = "cpp",
+    code = "",
+    stdin = "",
+    expectedOutput = "",
+  } = req.body;
+  const driverCode =
+    language === "cpp" && !/\bint\s+main\s*\(/.test(code)
+      ? "int main(){ ios::sync_with_stdio(false); cin.tie(nullptr); return 0; }"
+      : "";
+
+  const testCases = [
+    {
+      input: stdin,
+      expected: expectedOutput.trim() ? expectedOutput.trim() : null,
+    },
+  ];
+
+  const execResult = await runHarness({
+    language,
+    sourceCode: code,
+    driverCode,
+    testCases,
+    timeLimitSec: 3,
+  });
+
+  res.json({ execResult });
 });
 
 module.exports = router;
