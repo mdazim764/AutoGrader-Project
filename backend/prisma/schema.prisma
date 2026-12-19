@@ -90,3 +90,253 @@ model Submission {
   problem         Problem  @relation(fields: [problemId], references: [id])
   createdAt       DateTime @default(now())
 }
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum AudioPurpose {
+  SPEAKING
+  READING
+  DSA_EXPLANATION
+  TTS_CACHE
+}
+
+enum ActivityKind {
+  DSA_SOLVE
+  SPEAKING_TURN
+  BOOK_READING
+  CONTEST_RUN
+}
+
+model DsaTrack {
+  id        String       @id @default(cuid())
+  slug      String       @unique
+  title     String
+  sourceUrl String?
+  modules   DsaModule[]
+}
+
+model DsaModule {
+  id           String       @id @default(cuid())
+  slug         String?      @unique
+  playlistSlug String?
+  trackId      String
+  track        DsaTrack     @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  title        String
+  order        Int
+  problems     DsaProblem[]
+}
+
+model LearningPlaylist {
+  id                String          @id @default(cuid())
+  slug              String          @unique
+  title             String
+  category          String          // "DSA" | "OS" | "DBMS" | "CN" | "OOPS" | "SYSTEM_DESIGN"
+  channel           String
+  youtubePlaylistId String          @unique
+  playlistUrl       String
+  thumbnailUrl      String?
+  order             Int             @default(0)
+  videos            LearningVideo[]
+  createdAt         DateTime        @default(now())
+}
+
+model LearningVideo {
+  id                String              @id @default(cuid())
+  playlistId        String
+  playlist          LearningPlaylist    @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  youtubeVideoId    String
+  title             String
+  order             Int
+  durationSec       Int                 @default(0)
+  thumbnailUrl      String
+  linkedProblemSlug String?
+  progressNotes     VideoProgressNote[]
+
+  @@unique([playlistId, youtubeVideoId])
+}
+
+model VideoProgressNote {
+  id           String        @id @default(cuid())
+  userId       String
+  videoId      String
+  video        LearningVideo @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  watched      Boolean       @default(false)
+  bookmarked   Boolean       @default(false)
+  notesMd      String        @default("")
+  timestamps   Json?         // [{ sec: 145, label: "Kadane dry run" }]
+  updatedAt    DateTime      @updatedAt
+
+  @@unique([userId, videoId])
+}
+
+model DsaProblem {
+  id             String         @id @default(cuid())
+  slug           String         @unique
+  title          String
+  statement      String         @default("")
+  companyTags    Json?
+  playlistSlug   String?
+  moduleId       String
+  module         DsaModule      @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  difficulty     Difficulty
+  leetcodeUrl    String?
+  tufUrl         String?
+  targetMinutes  Int            @default(25)
+  starterCpp     String
+  starterPy      String?
+  harnessCpp     String
+  harnessPy      String?
+  testCasesJson  Json
+  hintsJson      Json
+  notes          ProblemNote[]
+  sessions       SolveSession[]
+}
+
+model ProblemNote {
+  id           String     @id @default(cuid())
+  userId       String
+  problemId    String
+  problem      DsaProblem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  intuition    String?
+  complexity   String?
+  mistakes     String?
+  confidence   Int        @default(3)
+  reviewCount  Int        @default(0)
+  nextReviewAt DateTime?
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([userId, problemId])
+}
+
+model SolveSession {
+  id             String      @id @default(cuid())
+  userId         String
+  problemId      String
+  problem        DsaProblem  @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  contestId      String?
+  contest        Contest?    @relation(fields: [contestId], references: [id])
+  language       String      @default("cpp")
+  codeSubmitted  String
+  passed         Boolean     @default(false)
+  allocatedSec   Int
+  actualSec      Int         @default(0)
+  overtimeSec    Int         @default(0)
+  githubCommitUrl String?
+  audioAssetId   String?     @unique
+  audioAsset     AudioAsset? @relation(fields: [audioAssetId], references: [id])
+  createdAt      DateTime    @default(now())
+}
+
+model Contest {
+  id             String         @id @default(cuid())
+  userId         String
+  title          String
+  topicsJson     Json
+  difficultyMix  Json
+  totalTargetSec Int
+  startedAt      DateTime       @default(now())
+  completedAt    DateTime?
+  sessions       SolveSession[]
+}
+
+model BookSource {
+  id         String          @id @default(cuid())
+  title      String
+  filePath   String
+  totalPages Int?
+  paragraphs BookParagraph[]
+  createdAt  DateTime        @default(now())
+}
+
+model BookParagraph {
+  id          String           @id @default(cuid())
+  bookId      String
+  book        BookSource       @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  index       Int
+  text        String
+  vocabJson   Json?
+  usedAt      DateTime?
+  attempts    ReadingAttempt[]
+
+  @@unique([bookId, index])
+}
+
+model AudioAsset {
+  id             String           @id @default(cuid())
+  userId         String
+  purpose        AudioPurpose
+  storagePath    String
+  mimeType       String           @default("audio/webm")
+  durationMs     Int              @default(0)
+  sizeBytes      Int              @default(0)
+  sha256         String
+  deletedAt      DateTime?
+  createdAt      DateTime         @default(now())
+  speakingTurn   SpeakingTurn?
+  readingAttempt ReadingAttempt?
+  solveSession   SolveSession?
+}
+
+model SpeakingTurn {
+  id                 String      @id @default(cuid())
+  userId             String
+  topic              String
+  courseTag          String?
+  promptText         String
+  transcript         String
+  hinglishDraft      String?
+  shadowingPrompt    String?
+  fillerCount        Int         @default(0)
+  pauseCount         Int         @default(0)
+  maxPauseMs         Int         @default(0)
+  wordsPerTurn       Float       @default(0)
+  coachReply         String
+  providerUsed       String
+  audioAssetId       String?     @unique
+  audioAsset         AudioAsset? @relation(fields: [audioAssetId], references: [id])
+  createdAt          DateTime    @default(now())
+}
+
+model ReadingAttempt {
+  id               String        @id @default(cuid())
+  userId           String
+  paragraphId      String
+  paragraph        BookParagraph @relation(fields: [paragraphId], references: [id], onDelete: Cascade)
+  transcript       String
+  accuracyScore    Float?
+  fluencyScore     Float?
+  prosodyScore     Float?
+  wordScoresJson   Json?
+  weakWordsJson    Json?
+  providerUsed     String
+  audioAssetId     String?       @unique
+  audioAsset       AudioAsset?   @relation(fields: [audioAssetId], references: [id])
+  createdAt        DateTime      @default(now())
+}
+
+model DailyMission {
+  id             String   @id @default(cuid())
+  userId         String
+  dateKey        String
+  speakingDone   Boolean  @default(false)
+  readingDone    Boolean  @default(false)
+  dsaDone        Boolean  @default(false)
+  targetMinutes  Int      @default(25)
+  notesJson      Json?
+
+  @@unique([userId, dateKey])
+}
+
+model StreakState {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  currentStreak  Int      @default(0)
+  bestStreak     Int      @default(0)
+  lastActiveDate String?
+  freezesLeft    Int      @default(1)
+  updatedAt      DateTime @updatedAt
+}

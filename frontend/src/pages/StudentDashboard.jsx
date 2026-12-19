@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Navbar from '../components/layout/Navbar';
 import CodeEditor from '../components/student/CodeEditor';
 import AgentReport from '../components/student/AgentReport';
-import { problemAPI, submissionAPI } from '../api/services';
+import { problemAPI, submissionAPI, prepApi } from '../api/services';
 import {
   AlertCircle,
   CheckCircle2,
@@ -13,6 +13,47 @@ import {
   Terminal,
   ChevronDown,
 } from 'lucide-react';
+import { Link } from "react-router-dom";
+
+
+export function PrepSummaryStrip() {
+  const [dash, setDash] = useState(null);
+
+  useEffect(() => {
+    prepApi.getDashboard().then(setDash).catch(() => {});
+  }, []);
+
+  if (!dash) return null;
+
+  return (
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-gray-800 bg-gray-900 p-4">
+      <div className="flex flex-wrap items-center gap-6 text-sm">
+        <div>
+          <span className="text-gray-400">Streak:</span>{" "}
+          <b className="text-amber-400">{dash.streak?.currentStreak ?? 0}d</b>
+        </div>
+        <div>
+          <span className="text-gray-400">DSA:</span>{" "}
+          <b>{dash.mission?.dsaDone ? "Done" : "Pending"}</b>
+        </div>
+        <div>
+          <span className="text-gray-400">Speaking:</span>{" "}
+          <b>{dash.mission?.speakingDone ? "Done" : "Pending"}</b>
+        </div>
+        <div>
+          <span className="text-gray-400">Reading:</span>{" "}
+          <b>{dash.mission?.readingDone ? "Done" : "Pending"}</b>
+        </div>
+      </div>
+      <Link
+        to="/prep"
+        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-500"
+      >
+        Open PrepOS Workspace →
+      </Link>
+    </div>
+  );
+}
 
 const BASE_C_CODE = `#include <stdio.h>
 #include <stdlib.h>
@@ -200,7 +241,7 @@ export default function StudentDashboard() {
   return (
     <div className="min-h-screen bg-[#070b16] px-4 py-5 text-white sm:px-6 lg:px-10">
       <div className="mx-auto max-w-[1500px]">
-        <Navbar title="Student Workspace" subtitle="Practice, submit, and understand every result." />
+        {/* <Navbar title="Student Workspace" subtitle="Practice, submit, and understand every result." /> */}
 
         <section className="mb-6 flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-xl shadow-black/20 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">

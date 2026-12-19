@@ -1,38 +1,45 @@
-import { LogOut, Sparkles } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useLocation } from "react-router-dom";
 
-export default function Navbar({ title, subtitle }) {
-  const navigate = useNavigate();
-  const userName = localStorage.getItem('userName') || 'User';
+export default function Navbar({ user, onLogout }) {
+  const { pathname } = useLocation();
 
-  const handleLogout = () => {
-    localStorage.clear();
-    navigate('/');
-  };
+  const navClass = (to) =>
+    `rounded px-3 py-1.5 text-sm font-medium transition ${
+      pathname === to ? "bg-blue-600 text-white" : "text-gray-300 hover:bg-gray-800 hover:text-white"
+    }`;
 
   return (
-    <header className="flex flex-col gap-5 border-b border-slate-800/80 pb-6 mb-8 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-start gap-3">
-        <div className="mt-1 rounded-xl bg-indigo-500/15 p-2 text-indigo-300 ring-1 ring-indigo-400/20">
-          <Sparkles size={20} />
-        </div>
-        <div>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">Agentic AutoGrader</p>
-          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h1>
-          <p className="mt-1 text-sm text-slate-400">{subtitle}</p>
-        </div>
-      </div>
+    <nav className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-gray-800 bg-gray-950 px-6 py-3 text-white">
       <div className="flex items-center gap-4">
-        <span className="rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2 text-sm text-slate-300 shadow-sm">
-          Hi, <span className="font-semibold text-white">{userName}</span>
-        </span>
-        <button
-          onClick={handleLogout}
-          className="flex items-center gap-2 rounded-xl border border-rose-400/20 bg-rose-500/10 px-4 py-2 text-sm font-semibold text-rose-300 transition hover:bg-rose-500/20"
-        >
-          <LogOut size={16} /> Logout
-        </button>
+        <Link to="/" className="text-base font-bold tracking-tight">
+          AutoGrader <span className="text-blue-400">· PrepOS</span>
+        </Link>
+        <div className="flex items-center gap-1">
+          <Link to="/" className={navClass("/")}>
+            Student Dashboard
+          </Link>
+          <Link to="/prep" className={navClass("/prep")}>
+            PrepOS Workspace
+          </Link>
+          {user?.role === "INSTRUCTOR" && (
+            <Link to="/instructor" className={navClass("/instructor")}>
+              Instructor
+            </Link>
+          )}
+        </div>
       </div>
-    </header>
+
+      <div className="flex items-center gap-3 text-sm">
+        {user && <span className="text-gray-400">{user.name}</span>}
+        {onLogout && (
+          <button
+            onClick={onLogout}
+            className="rounded border border-gray-700 px-3 py-1 text-xs hover:bg-gray-800"
+          >
+            Logout
+          </button>
+        )}
+      </div>
+    </nav>
   );
 }

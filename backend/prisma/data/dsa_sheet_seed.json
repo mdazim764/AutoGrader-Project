@@ -1,0 +1,1290 @@
+{
+  "track": {
+    "slug": "striver-a2z-placement-master",
+    "title": "C++ Basics to Product-Based DSA (Striver A2Z Master)",
+    "sourceUrl": "https://takeuforward.org/dashboard",
+    "description": "Zero-to-Placement C++20 DSA sheet covering C++ fundamentals, STL, Striver A2Z modules, and high-frequency product company interview questions."
+  },
+  "modules": [
+    {
+      "order": 1,
+      "slug": "cpp-basics-stl",
+      "title": "Step 1: C++ Basics, Logic & STL",
+      "playlistSlug": "striver-a2z-complete",
+      "problems": [
+        {
+          "slug": "cpp-sum-and-average-precision",
+          "title": "Sum and Precision Formatting (C++ I/O)",
+          "difficulty": "EASY",
+          "targetMinutes": 10,
+          "companyTags": [
+            "Foundations",
+            "TCS",
+            "Infosys"
+          ],
+          "leetcodeUrl": "https://www.geeksforgeeks.org/problems/cpp-input-output2432/1",
+          "tufUrl": "https://takeuforward.org/c/c-basic-input-output/",
+          "statement": "Given an integer N followed by N integers, compute their sum as a 64-bit integer. Return the sum so large values do not overflow 32-bit int.\n\nConstraints:\n- 1 <= N <= 10^5\n- -10^9 <= nums[i] <= 10^9\n\nExample:\nInput: nums = [1000000000, 1000000000, 1000000000]\nOutput: 3000000000",
+          "starterCpp": "class Solution {\npublic:\n    long long arraySum(vector<int>& nums) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> nums(n); for (int i = 0; i < n; i++) cin >> nums[i];\n    Solution sol;\n    cout << sol.arraySum(nums) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "3\n1000000000 1000000000 1000000000\n",
+              "expected": "3000000000"
+            },
+            {
+              "input": "4\n-5 10 -3 8\n",
+              "expected": "10"
+            }
+          ],
+          "hintsJson": [
+            "Initialize the accumulator as `long long sum = 0;` instead of `int`.",
+            "Iterate through `nums` using a range-based for loop `for (int x : nums)`.",
+            "Add each element to `sum` and return `sum`."
+          ]
+        },
+        {
+          "slug": "stl-frequency-most-frequent",
+          "title": "Most Frequent Element Using STL Map",
+          "difficulty": "EASY",
+          "targetMinutes": 15,
+          "companyTags": [
+            "Foundations",
+            "Amazon",
+            "Paytm"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/most-frequent-even-element/",
+          "tufUrl": "https://takeuforward.org/c/c-stl-tutorial-most-frequent-used-stl-containers/",
+          "statement": "Given an array of integers `nums`, return the element with the highest frequency. If there is a tie, return the smallest element among the tied elements.\n\nConstraints:\n- 1 <= nums.size() <= 10^5\n\nExample:\nInput: nums = [4, 2, 2, 4, 3]\nOutput: 2",
+          "starterCpp": "class Solution {\npublic:\n    int mostFrequent(vector<int>& nums) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> nums(n); for (int i = 0; i < n; i++) cin >> nums[i];\n    Solution sol;\n    cout << sol.mostFrequent(nums) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "5\n4 2 2 4 3\n",
+              "expected": "2"
+            },
+            {
+              "input": "6\n1 3 3 2 3 1\n",
+              "expected": "3"
+            }
+          ],
+          "hintsJson": [
+            "Use `map<int, int>` (ordered) or `unordered_map<int, int>` to count frequencies.",
+            "With `map<int, int>`, keys are sorted in ascending order, so only update `best` when `freq > maxFreq`.",
+            "Time complexity is O(N log N) with `map` or O(N) with `unordered_map`."
+          ]
+        },
+        {
+          "slug": "reverse-integer-safe",
+          "title": "Reverse Integer (Overflow Safe)",
+          "difficulty": "EASY",
+          "targetMinutes": 15,
+          "companyTags": [
+            "Amazon",
+            "Adobe",
+            "Bloomberg"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/reverse-integer/",
+          "tufUrl": "https://takeuforward.org/maths/reverse-digits-of-a-number",
+          "statement": "Given a signed 32-bit integer `x`, return `x` with its digits reversed. If reversing `x` causes the value to go outside the signed 32-bit integer range `[-2^31, 2^31 - 1]`, return `0`.\n\nExample:\nInput: x = -123\nOutput: -321",
+          "starterCpp": "class Solution {\npublic:\n    int reverse(int x) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int x; if (!(cin >> x)) return 0;\n    Solution sol;\n    cout << sol.reverse(x) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "123\n",
+              "expected": "321"
+            },
+            {
+              "input": "-123\n",
+              "expected": "-321"
+            },
+            {
+              "input": "1534236469\n",
+              "expected": "0"
+            }
+          ],
+          "hintsJson": [
+            "Extract last digit using `int d = x % 10; x /= 10;`.",
+            "Before multiplying `rev * 10 + d`, check against `INT_MAX / 10` and `INT_MIN / 10`.",
+            "Alternatively accumulate in `long long` and verify `rev < INT_MIN || rev > INT_MAX`."
+          ]
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "slug": "basic-math-recursion",
+      "title": "Step 2: Math, Hashing & Recursion",
+      "playlistSlug": "striver-recursion",
+      "problems": [
+        {
+          "slug": "gcd-lcm-euclidean",
+          "title": "GCD Using Euclidean Algorithm",
+          "difficulty": "EASY",
+          "targetMinutes": 10,
+          "companyTags": [
+            "Foundations",
+            "TCS",
+            "Oracle"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/find-greatest-common-divisor-of-array/",
+          "tufUrl": "https://takeuforward.org/data-structure/find-gcd-of-two-numbers/",
+          "statement": "Given two positive integers `a` and `b`, return their Greatest Common Divisor (GCD) in O(log(min(a, b))) time.\n\nExample:\nInput: a = 48, b = 18\nOutput: 6",
+          "starterCpp": "class Solution {\npublic:\n    int findGCD(int a, int b) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int a, b; if (!(cin >> a >> b)) return 0;\n    Solution sol;\n    cout << sol.findGCD(a, b) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "48 18\n",
+              "expected": "6"
+            },
+            {
+              "input": "17 13\n",
+              "expected": "1"
+            }
+          ],
+          "hintsJson": [
+            "Euclidean property: `gcd(a, b) = gcd(b, a % b)`.",
+            "Base case: when `b == 0`, return `a`.",
+            "Can be written iteratively with a `while (b != 0)` loop."
+          ]
+        },
+        {
+          "slug": "valid-palindrome-recursion",
+          "title": "Valid Palindrome (Alphanumeric)",
+          "difficulty": "EASY",
+          "targetMinutes": 15,
+          "companyTags": [
+            "Meta",
+            "Microsoft",
+            "Amazon"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/valid-palindrome/",
+          "tufUrl": "https://takeuforward.org/data-structure/check-if-the-given-string-is-palindrome-or-not/",
+          "statement": "Given a string `s`, return `true` if it is a palindrome after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, otherwise `false`.\n\nExample:\nInput: s = \"A man, a plan, a canal: Panama\"\nOutput: true",
+          "starterCpp": "class Solution {\npublic:\n    bool isPalindrome(string s) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s; if (!getline(cin, s)) return 0;\n    Solution sol;\n    cout << (sol.isPalindrome(s) ? \"true\" : \"false\") << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "A man, a plan, a canal: Panama\n",
+              "expected": "true"
+            },
+            {
+              "input": "race a car\n",
+              "expected": "false"
+            }
+          ],
+          "hintsJson": [
+            "Use two pointers `l = 0` and `r = s.size() - 1`.",
+            "Skip characters where `!isalnum((unsigned char)s[l])` or `!isalnum((unsigned char)s[r])`.",
+            "Compare `tolower((unsigned char)s[l])` with `tolower((unsigned char)s[r])`."
+          ]
+        },
+        {
+          "slug": "combination-sum-backtracking",
+          "title": "Combination Sum (Count Valid Combinations)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Amazon",
+            "Google",
+            "Meta",
+            "Flipkart"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/combination-sum/",
+          "tufUrl": "https://takeuforward.org/data-structure/combination-sum-1/",
+          "statement": "Given an array of distinct positive integers `candidates` and a `target`, find all unique combinations of `candidates` where the chosen numbers sum to `target`. The same number may be chosen unlimited times.\n\nExample:\nInput: candidates = [2,3,6,7], target = 7\nOutput: [[2,2,3],[7]] (harness checks sorted combinations count and elements)",
+          "starterCpp": "class Solution {\npublic:\n    vector<vector<int>> combinationSum(vector<int>& candidates, int target) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, target; if (!(cin >> n >> target)) return 0;\n    vector<int> c(n); for (int i = 0; i < n; i++) cin >> c[i];\n    Solution sol;\n    auto ans = sol.combinationSum(c, target);\n    for (auto &v : ans) sort(v.begin(), v.end());\n    sort(ans.begin(), ans.end());\n    cout << ans.size();\n    for (auto &v : ans) { cout << \"|\"; for (size_t i = 0; i < v.size(); i++) cout << (i ? \",\" : \"\") << v[i]; }\n    cout << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "4 7\n2 3 6 7\n",
+              "expected": "2|2,2,3|7"
+            },
+            {
+              "input": "3 8\n2 3 5\n",
+              "expected": "3|2,2,2,2|2,3,3|3,5"
+            }
+          ],
+          "hintsJson": [
+            "Use Pick / Not-Pick recursion at index `i`.",
+            "When picking `candidates[i]`, stay at the same index `i` with `target - candidates[i]`.",
+            "When not picking, move to `i + 1`. Base case: `target == 0` pushes current path."
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "slug": "arrays-hashing",
+      "title": "Step 3: Arrays, Sorting & Prefix Hashing",
+      "playlistSlug": "striver-arrays",
+      "problems": [
+        {
+          "slug": "two-sum",
+          "title": "Two Sum",
+          "difficulty": "EASY",
+          "targetMinutes": 20,
+          "companyTags": [
+            "Google",
+            "Amazon",
+            "Microsoft",
+            "Meta"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/two-sum/",
+          "tufUrl": "https://takeuforward.org/data-structure/two-sum-check-if-a-pair-with-given-sum-exists-in-array/",
+          "statement": "Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`. You may assume each input has exactly one solution.\n\nConstraints:\n- 2 <= nums.size() <= 10^4\n\nExample:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0, 1]",
+          "starterCpp": "class Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, target; if (!(cin >> n >> target)) return 0;\n    vector<int> nums(n); for (int i = 0; i < n; i++) cin >> nums[i];\n    Solution sol;\n    auto ans = sol.twoSum(nums, target);\n    if (ans.size() == 2) { if (ans[0] > ans[1]) swap(ans[0], ans[1]); cout << ans[0] << \" \" << ans[1] << \"\\n\"; }\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "4 9\n2 7 11 15\n",
+              "expected": "0 1"
+            },
+            {
+              "input": "3 6\n3 2 4\n",
+              "expected": "1 2"
+            }
+          ],
+          "hintsJson": [
+            "For each `nums[i]`, check if `target - nums[i]` already exists in a hash map.",
+            "Store `{nums[i]: i}` in an `unordered_map<int, int>`.",
+            "Query the map before inserting the current index to prevent reusing the same element."
+          ]
+        },
+        {
+          "slug": "sort-colors-dutch-flag",
+          "title": "Sort Colors (Dutch National Flag)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 20,
+          "companyTags": [
+            "Microsoft",
+            "Amazon",
+            "Adobe",
+            "Flipkart"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/sort-colors/",
+          "tufUrl": "https://takeuforward.org/data-structure/sort-an-array-of-0s-1s-and-2s/",
+          "statement": "Given an array `nums` with objects colored red (0), white (1), and blue (2), sort them in-place in one pass using O(1) extra space so that 0s, 1s, and 2s are grouped together.\n\nExample:\nInput: nums = [2,0,2,1,1,0]\nOutput: [0,0,1,1,2,2]",
+          "starterCpp": "class Solution {\npublic:\n    void sortColors(vector<int>& nums) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> nums(n); for (int i = 0; i < n; i++) cin >> nums[i];\n    Solution sol;\n    sol.sortColors(nums);\n    for (int i = 0; i < n; i++) cout << (i ? \" \" : \"\") << nums[i];\n    cout << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "6\n2 0 2 1 1 0\n",
+              "expected": "0 0 1 1 2 2"
+            },
+            {
+              "input": "3\n2 0 1\n",
+              "expected": "0 1 2"
+            }
+          ],
+          "hintsJson": [
+            "Maintain 3 pointers: `low = 0`, `mid = 0`, `high = n - 1`.",
+            "If `nums[mid] == 0`, swap with `low` and increment both `low` and `mid`.",
+            "If `nums[mid] == 2`, swap with `high` and decrement `high` (do NOT increment `mid`)."
+          ]
+        },
+        {
+          "slug": "majority-element-moore",
+          "title": "Majority Element (Moore's Voting)",
+          "difficulty": "EASY",
+          "targetMinutes": 15,
+          "companyTags": [
+            "Amazon",
+            "Google",
+            "Microsoft"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/majority-element/",
+          "tufUrl": "https://takeuforward.org/data-structure/find-the-majority-element-that-occurs-more-than-n-2-times/",
+          "statement": "Given an array `nums` of size `n`, return the majority element — the element that appears more than `floor(n / 2)` times. Solve in O(N) time and O(1) space.\n\nExample:\nInput: nums = [2,2,1,1,1,2,2]\nOutput: 2",
+          "starterCpp": "class Solution {\npublic:\n    int majorityElement(vector<int>& nums) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> nums(n); for (int i = 0; i < n; i++) cin >> nums[i];\n    Solution sol;\n    cout << sol.majorityElement(nums) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "7\n2 2 1 1 1 2 2\n",
+              "expected": "2"
+            },
+            {
+              "input": "3\n3 2 3\n",
+              "expected": "3"
+            }
+          ],
+          "hintsJson": [
+            "Track a `candidate` and a `count = 0`.",
+            "When `count == 0`, set `candidate = num`.",
+            "Increment `count` if `num == candidate`, else decrement `count`."
+          ]
+        },
+        {
+          "slug": "maximum-subarray",
+          "title": "Maximum Subarray (Kadane's Algorithm)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 20,
+          "companyTags": [
+            "Amazon",
+            "Microsoft",
+            "Google",
+            "LinkedIn"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/maximum-subarray/",
+          "tufUrl": "https://takeuforward.org/data-structure/kadanes-algorithm-maximum-subarray-sum-in-an-array/",
+          "statement": "Given an integer array `nums`, find the contiguous subarray (containing at least one number) which has the largest sum and return its sum.\n\nExample:\nInput: nums = [-2,1,-3,4,-1,2,1,-5,4]\nOutput: 6 (subarray [4,-1,2,1])",
+          "starterCpp": "class Solution {\npublic:\n    int maxSubArray(vector<int>& nums) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> nums(n); for (int i = 0; i < n; i++) cin >> nums[i];\n    Solution sol;\n    cout << sol.maxSubArray(nums) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "9\n-2 1 -3 4 -1 2 1 -5 4\n",
+              "expected": "6"
+            },
+            {
+              "input": "3\n-5 -2 -8\n",
+              "expected": "-2"
+            }
+          ],
+          "hintsJson": [
+            "At each element `x`, either extend previous sum (`cur + x`) or start fresh at `x`.",
+            "Initialize `best = nums[0]` so all-negative arrays return the largest negative number.",
+            "Time O(N), Space O(1)."
+          ]
+        },
+        {
+          "slug": "subarray-sum-equals-k",
+          "title": "Subarray Sum Equals K (Prefix Sum + Map)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Meta",
+            "Google",
+            "Amazon",
+            "Uber"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/subarray-sum-equals-k/",
+          "tufUrl": "https://takeuforward.org/arrays/count-subarray-sum-equals-k/",
+          "statement": "Given an array of integers `nums` and an integer `k`, return the total number of subarrays whose sum equals `k`. Note that elements can be negative.\n\nExample:\nInput: nums = [1,2,3], k = 3\nOutput: 2",
+          "starterCpp": "class Solution {\npublic:\n    int subarraySum(vector<int>& nums, int k) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, k; if (!(cin >> n >> k)) return 0;\n    vector<int> nums(n); for (int i = 0; i < n; i++) cin >> nums[i];\n    Solution sol;\n    cout << sol.subarraySum(nums, k) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "3 3\n1 2 3\n",
+              "expected": "2"
+            },
+            {
+              "input": "3 2\n1 1 1\n",
+              "expected": "2"
+            }
+          ],
+          "hintsJson": [
+            "Sliding window fails because negative numbers break monotonicity.",
+            "Maintain running prefix sum `pref` and a map `freq[pref]` initialized with `freq[0] = 1`.",
+            "At each step, add `freq[pref - k]` to answer, then increment `freq[pref]`."
+          ]
+        },
+        {
+          "slug": "merge-intervals",
+          "title": "Merge Overlapping Intervals",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Google",
+            "Meta",
+            "Amazon",
+            "Atlassian"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/merge-intervals/",
+          "tufUrl": "https://takeuforward.org/data-structure/merge-overlapping-sub-intervals/",
+          "statement": "Given an array of intervals where `intervals[i] = [start_i, end_i]`, merge all overlapping intervals and return an array of the non-overlapping intervals.\n\nExample:\nInput: [[1,3],[2,6],[8,10],[15,18]]\nOutput: [[1,6],[8,10],[15,18]]",
+          "starterCpp": "class Solution {\npublic:\n    vector<vector<int>> merge(vector<vector<int>>& intervals) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<vector<int>> a(n, vector<int>(2));\n    for (int i = 0; i < n; i++) cin >> a[i][0] >> a[i][1];\n    Solution sol;\n    auto res = sol.merge(a);\n    for (size_t i = 0; i < res.size(); i++) cout << (i ? \" \" : \"\") << res[i][0] << \",\" << res[i][1];\n    cout << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "4\n1 3\n2 6\n8 10\n15 18\n",
+              "expected": "1,6 8,10 15,18"
+            },
+            {
+              "input": "2\n1 4\n4 5\n",
+              "expected": "1,5"
+            }
+          ],
+          "hintsJson": [
+            "Sort `intervals` by start time first.",
+            "Compare current interval's start with `merged.back()[1]`.",
+            "If overlapping (`start <= back[1]`), update `back[1] = max(back[1], end)`; else push new interval."
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "slug": "binary-search",
+      "title": "Step 4: Binary Search (1D, Rotated & BS on Answer)",
+      "playlistSlug": "striver-binary-search",
+      "problems": [
+        {
+          "slug": "binary-search",
+          "title": "Binary Search (Standard)",
+          "difficulty": "EASY",
+          "targetMinutes": 15,
+          "companyTags": [
+            "Foundations",
+            "Microsoft",
+            "Amazon"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/binary-search/",
+          "tufUrl": "https://takeuforward.org/data-structure/binary-search-explained/",
+          "statement": "Given a sorted array of distinct integers `nums` and a `target`, return its index if found, otherwise return `-1`. Must run in O(log N) time.\n\nExample:\nInput: nums = [-1,0,3,5,9,12], target = 9\nOutput: 4",
+          "starterCpp": "class Solution {\npublic:\n    int search(vector<int>& nums, int target) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, target; if (!(cin >> n >> target)) return 0;\n    vector<int> nums(n); for (int i = 0; i < n; i++) cin >> nums[i];\n    Solution sol;\n    cout << sol.search(nums, target) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "6 9\n-1 0 3 5 9 12\n",
+              "expected": "4"
+            },
+            {
+              "input": "6 2\n-1 0 3 5 9 12\n",
+              "expected": "-1"
+            }
+          ],
+          "hintsJson": [
+            "Initialize `lo = 0, hi = (int)nums.size() - 1`.",
+            "Compute `mid = lo + (hi - lo) / 2` to prevent overflow.",
+            "Shrink search space based on `nums[mid]` vs `target`."
+          ]
+        },
+        {
+          "slug": "search-in-rotated-sorted-array",
+          "title": "Search in Rotated Sorted Array",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Google",
+            "Amazon",
+            "Meta",
+            "Microsoft"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+          "tufUrl": "https://takeuforward.org/data-structure/search-element-in-a-rotated-sorted-array/",
+          "statement": "A strictly increasing array `nums` was rotated at an unknown pivot. Given `nums` and `target`, return the index of `target` in O(log N) time, or `-1` if not present.\n\nExample:\nInput: nums = [4,5,6,7,0,1,2], target = 0\nOutput: 4",
+          "starterCpp": "class Solution {\npublic:\n    int search(vector<int>& nums, int target) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, target; if (!(cin >> n >> target)) return 0;\n    vector<int> nums(n); for (int i = 0; i < n; i++) cin >> nums[i];\n    Solution sol;\n    cout << sol.search(nums, target) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "7 0\n4 5 6 7 0 1 2\n",
+              "expected": "4"
+            },
+            {
+              "input": "7 3\n4 5 6 7 0 1 2\n",
+              "expected": "-1"
+            }
+          ],
+          "hintsJson": [
+            "At any `mid`, at least one half (`[lo..mid]` or `[mid..hi]`) is guaranteed sorted.",
+            "Check which half is sorted using `nums[lo] <= nums[mid]`.",
+            "Check if `target` lies inside the sorted half's value range to decide which half to eliminate."
+          ]
+        },
+        {
+          "slug": "koko-eating-bananas",
+          "title": "Koko Eating Bananas (BS on Answer)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Google",
+            "Amazon",
+            "Flipkart",
+            "Uber"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/koko-eating-bananas/",
+          "tufUrl": "https://takeuforward.org/binary-search/koko-eating-bananas/",
+          "statement": "Koko loves bananas. There are `n` piles of bananas and guards return in `h` hours. Each hour Koko eats `k` bananas from one pile (if pile < k, she eats all of it). Return the minimum integer `k` so she finishes all piles within `h` hours.\n\nExample:\nInput: piles = [3,6,7,11], h = 8\nOutput: 4",
+          "starterCpp": "class Solution {\npublic:\n    int minEatingSpeed(vector<int>& piles, int h) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, h; if (!(cin >> n >> h)) return 0;\n    vector<int> piles(n); for (int i = 0; i < n; i++) cin >> piles[i];\n    Solution sol;\n    cout << sol.minEatingSpeed(piles, h) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "4 8\n3 6 7 11\n",
+              "expected": "4"
+            },
+            {
+              "input": "5 5\n30 11 23 4 20\n",
+              "expected": "30"
+            }
+          ],
+          "hintsJson": [
+            "Answer `k` is monotonic in `[1, max(piles)]`.",
+            "Hours needed for pile `p` at speed `k` is `(p + k - 1) / k` (use `long long` for total hours).",
+            "Binary search the smallest `k` where `totalHours <= h`."
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "slug": "strings",
+      "title": "Step 5: Strings & Pattern Matching",
+      "playlistSlug": "striver-a2z-complete",
+      "problems": [
+        {
+          "slug": "valid-anagram",
+          "title": "Valid Anagram",
+          "difficulty": "EASY",
+          "targetMinutes": 15,
+          "companyTags": [
+            "Amazon",
+            "Google",
+            "Bloomberg"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/valid-anagram/",
+          "tufUrl": "https://takeuforward.org/data-structure/check-if-two-strings-are-anagrams-of-each-other/",
+          "statement": "Given two lowercase English strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `false` otherwise.\n\nExample:\nInput: s = \"anagram\", t = \"nagaram\"\nOutput: true",
+          "starterCpp": "class Solution {\npublic:\n    bool isAnagram(string s, string t) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s, t; if (!(cin >> s >> t)) return 0;\n    Solution sol;\n    cout << (sol.isAnagram(s, t) ? \"true\" : \"false\") << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "anagram nagaram\n",
+              "expected": "true"
+            },
+            {
+              "input": "rat car\n",
+              "expected": "false"
+            }
+          ],
+          "hintsJson": [
+            "First check `if (s.size() != t.size()) return false;`.",
+            "Use a fixed `int freq[26] = {0};` array.",
+            "Increment for `s[i]`, decrement for `t[i]`, and check all 26 entries are 0."
+          ]
+        },
+        {
+          "slug": "longest-palindromic-substring",
+          "title": "Longest Palindromic Substring",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Amazon",
+            "Microsoft",
+            "Google",
+            "Meta"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/longest-palindromic-substring/",
+          "tufUrl": "https://takeuforward.org/strings/longest-palindromic-substring/",
+          "statement": "Given a string `s`, return the longest palindromic substring in `s`.\n\nExample:\nInput: s = \"cbbd\"\nOutput: \"bb\"",
+          "starterCpp": "class Solution {\npublic:\n    string longestPalindrome(string s) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s; if (!(cin >> s)) return 0;\n    Solution sol;\n    string ans = sol.longestPalindrome(s);\n    string rev = ans; reverse(rev.begin(), rev.end());\n    cout << (ans == rev ? (int)ans.size() : -1) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "babad\n",
+              "expected": "3"
+            },
+            {
+              "input": "cbbd\n",
+              "expected": "2"
+            }
+          ],
+          "hintsJson": [
+            "Every palindrome expands outward from a center.",
+            "Check both odd-length centers `(i, i)` and even-length centers `(i, i + 1)`.",
+            "Track `bestStart` and `bestLen` in O(N^2) time and O(1) space."
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "slug": "linked-list",
+      "title": "Step 6: Linked Lists (Fast/Slow & Reversal)",
+      "playlistSlug": "striver-linked-list",
+      "problems": [
+        {
+          "slug": "reverse-linked-list",
+          "title": "Reverse Linked List",
+          "difficulty": "EASY",
+          "targetMinutes": 15,
+          "companyTags": [
+            "Amazon",
+            "Microsoft",
+            "Apple",
+            "Google"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/reverse-linked-list/",
+          "tufUrl": "https://takeuforward.org/data-structure/reverse-a-linked-list/",
+          "statement": "Given the `head` of a singly linked list (`struct ListNode { int val; ListNode *next; };`), reverse the list and return the new head.\n\nExample:\nInput: [1,2,3,4,5]\nOutput: [5,4,3,2,1]",
+          "starterCpp": "struct ListNode {\n    int val;\n    ListNode *next;\n    ListNode(int x) : val(x), next(nullptr) {}\n};\n\nclass Solution {\npublic:\n    ListNode* reverseList(ListNode* head) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    ListNode dummy(0); ListNode* tail = &dummy;\n    for (int i = 0; i < n; i++) { int x; cin >> x; tail->next = new ListNode(x); tail = tail->next; }\n    Solution sol;\n    ListNode* cur = sol.reverseList(dummy.next);\n    bool first = true;\n    while (cur) { cout << (first ? \"\" : \" \") << cur->val; first = false; cur = cur->next; }\n    cout << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "5\n1 2 3 4 5\n",
+              "expected": "5 4 3 2 1"
+            },
+            {
+              "input": "2\n1 2\n",
+              "expected": "2 1"
+            }
+          ],
+          "hintsJson": [
+            "Use three pointers: `prev = nullptr`, `curr = head`, and `nextNode`.",
+            "Inside `while (curr)`: save `curr->next`, point `curr->next = prev`, advance `prev = curr` and `curr = nextNode`.",
+            "Return `prev` at the end."
+          ]
+        },
+        {
+          "slug": "merge-two-sorted-lists",
+          "title": "Merge Two Sorted Lists",
+          "difficulty": "EASY",
+          "targetMinutes": 20,
+          "companyTags": [
+            "Amazon",
+            "Microsoft",
+            "Meta",
+            "Adobe"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/merge-two-sorted-lists/",
+          "tufUrl": "https://takeuforward.org/data-structure/merge-two-sorted-linked-lists/",
+          "statement": "Merge two sorted singly linked lists `list1` and `list2` into one sorted list by splicing together nodes of the two lists, and return the head.\n\nExample:\nInput: list1 = [1,2,4], list2 = [1,3,4]\nOutput: [1,1,2,3,4,4]",
+          "starterCpp": "struct ListNode {\n    int val;\n    ListNode *next;\n    ListNode(int x) : val(x), next(nullptr) {}\n};\n\nclass Solution {\npublic:\n    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {\n        \n    }\n};",
+          "harnessCpp": "ListNode* readList(int n) { ListNode d(0); ListNode* t = &d; for (int i = 0; i < n; i++) { int x; cin >> x; t->next = new ListNode(x); t = t->next; } return d.next; }\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, m; if (!(cin >> n >> m)) return 0;\n    ListNode* l1 = readList(n); ListNode* l2 = readList(m);\n    Solution sol;\n    ListNode* cur = sol.mergeTwoLists(l1, l2);\n    bool first = true;\n    while (cur) { cout << (first ? \"\" : \" \") << cur->val; first = false; cur = cur->next; }\n    cout << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "3 3\n1 2 4\n1 3 4\n",
+              "expected": "1 1 2 3 4 4"
+            },
+            {
+              "input": "0 1\n\n5\n",
+              "expected": "5"
+            }
+          ],
+          "hintsJson": [
+            "Create a `ListNode dummy(0)` and `tail = &dummy` to simplify head edge cases.",
+            "While both `list1` and `list2` are non-null, attach the smaller node to `tail->next`.",
+            "Attach the remaining non-null list after the loop and return `dummy.next`."
+          ]
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "slug": "stacks-queues",
+      "title": "Step 7: Stacks, Queues & Monotonic Stack",
+      "playlistSlug": "striver-a2z-complete",
+      "problems": [
+        {
+          "slug": "valid-parentheses",
+          "title": "Valid Parentheses",
+          "difficulty": "EASY",
+          "targetMinutes": 15,
+          "companyTags": [
+            "Google",
+            "Amazon",
+            "Meta",
+            "Microsoft"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/valid-parentheses/",
+          "tufUrl": "https://takeuforward.org/data-structure/check-for-balanced-parentheses/",
+          "statement": "Given a string `s` containing only `'('`, `')'`, `'{'`, `'}'`, `'['`, `']'`, determine if the input string is valid (open brackets closed by same type in correct order).\n\nExample:\nInput: s = \"()[]{}\"\nOutput: true",
+          "starterCpp": "class Solution {\npublic:\n    bool isValid(string s) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s; if (!(cin >> s)) return 0;\n    Solution sol;\n    cout << (sol.isValid(s) ? \"true\" : \"false\") << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "()[]{}\n",
+              "expected": "true"
+            },
+            {
+              "input": "([)]\n",
+              "expected": "false"
+            }
+          ],
+          "hintsJson": [
+            "Push opening brackets onto a `stack<char>`.",
+            "On a closing bracket, check the stack is non-empty and the top matches.",
+            "Return `st.empty()` at the end."
+          ]
+        },
+        {
+          "slug": "daily-temperatures-monotonic",
+          "title": "Daily Temperatures (Next Greater Element)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Amazon",
+            "Meta",
+            "Google",
+            "Uber"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/daily-temperatures/",
+          "tufUrl": "https://takeuforward.org/data-structure/next-greater-element-using-stack/",
+          "statement": "Given an array of daily `temperatures`, return an array `answer` such that `answer[i]` is the number of days you have to wait after the `i`-th day to get a warmer temperature (or `0` if none).\n\nExample:\nInput: [73,74,75,71,69,72,76,73]\nOutput: [1,1,4,2,1,1,0,0]",
+          "starterCpp": "class Solution {\npublic:\n    vector<int> dailyTemperatures(vector<int>& temperatures) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> t(n); for (int i = 0; i < n; i++) cin >> t[i];\n    Solution sol;\n    auto ans = sol.dailyTemperatures(t);\n    for (int i = 0; i < n; i++) cout << (i ? \" \" : \"\") << ans[i];\n    cout << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "8\n73 74 75 71 69 72 76 73\n",
+              "expected": "1 1 4 2 1 1 0 0"
+            },
+            {
+              "input": "4\n30 40 50 60\n",
+              "expected": "1 1 1 0"
+            }
+          ],
+          "hintsJson": [
+            "Use a monotonic decreasing stack storing indices.",
+            "While stack is non-empty and `temperatures[i] > temperatures[st.top()]`, set `ans[st.top()] = i - st.top()` and pop.",
+            "Push current index `i` onto the stack."
+          ]
+        },
+        {
+          "slug": "largest-rectangle-in-histogram",
+          "title": "Largest Rectangle in Histogram",
+          "difficulty": "HARD",
+          "targetMinutes": 35,
+          "companyTags": [
+            "Google",
+            "Amazon",
+            "Microsoft",
+            "Atlassian"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+          "tufUrl": "https://takeuforward.org/data-structure/area-of-largest-rectangle-in-histogram/",
+          "statement": "Given an array of integers `heights` representing the histogram's bar height where the width of each bar is 1, return the area of the largest rectangle in the histogram.\n\nExample:\nInput: heights = [2,1,5,6,2,3]\nOutput: 10",
+          "starterCpp": "class Solution {\npublic:\n    int largestRectangleArea(vector<int>& heights) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> h(n); for (int i = 0; i < n; i++) cin >> h[i];\n    Solution sol;\n    cout << sol.largestRectangleArea(h) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "6\n2 1 5 6 2 3\n",
+              "expected": "10"
+            },
+            {
+              "input": "2\n2 4\n",
+              "expected": "4"
+            }
+          ],
+          "hintsJson": [
+            "Each bar can extend left until the previous smaller element and right until the next smaller element.",
+            "Use an increasing monotonic stack of indices; iterate `i` from `0` to `n` (treating `i == n` as height 0).",
+            "When popping index `idx`, width is `st.empty() ? i : i - st.top() - 1`."
+          ]
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "slug": "sliding-window-two-pointers",
+      "title": "Step 8: Sliding Window & Two Pointers",
+      "playlistSlug": "striver-a2z-complete",
+      "problems": [
+        {
+          "slug": "longest-substring-without-repeating-characters",
+          "title": "Longest Substring Without Repeating Characters",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Amazon",
+            "Google",
+            "Meta",
+            "Microsoft"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+          "tufUrl": "https://takeuforward.org/data-structure/length-of-longest-substring-without-any-repeating-character/",
+          "statement": "Given a string `s`, find the length of the longest substring without repeating characters.\n\nExample:\nInput: s = \"abcabcbb\"\nOutput: 3 (\"abc\")",
+          "starterCpp": "class Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s; if (!getline(cin, s)) return 0;\n    Solution sol;\n    cout << sol.lengthOfLongestSubstring(s) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "abcabcbb\n",
+              "expected": "3"
+            },
+            {
+              "input": "bbbbb\n",
+              "expected": "1"
+            },
+            {
+              "input": "pwwkew\n",
+              "expected": "3"
+            }
+          ],
+          "hintsJson": [
+            "Store last seen index of each ASCII char in `vector<int> last(256, -1)`.",
+            "When `last[s[r]] >= l`, jump `l = last[s[r]] + 1`.",
+            "Update `ans = max(ans, r - l + 1)` at each right pointer step."
+          ]
+        },
+        {
+          "slug": "container-with-most-water",
+          "title": "Container With Most Water",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 20,
+          "companyTags": [
+            "Amazon",
+            "Google",
+            "Meta",
+            "Goldman Sachs"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/container-with-most-water/",
+          "tufUrl": "https://takeuforward.org/data-structure/trapping-rainwater/",
+          "statement": "Given `n` vertical lines at indices `0..n-1` with heights `height[i]`, find two lines that together with the x-axis form a container holding the most water.\n\nExample:\nInput: [1,8,6,2,5,4,8,3,7]\nOutput: 49",
+          "starterCpp": "class Solution {\npublic:\n    int maxArea(vector<int>& height) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> h(n); for (int i = 0; i < n; i++) cin >> h[i];\n    Solution sol;\n    cout << sol.maxArea(h) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "9\n1 8 6 2 5 4 8 3 7\n",
+              "expected": "49"
+            },
+            {
+              "input": "2\n1 1\n",
+              "expected": "1"
+            }
+          ],
+          "hintsJson": [
+            "Start two pointers at `l = 0` and `r = n - 1`.",
+            "Area is `(r - l) * min(height[l], height[r])`.",
+            "Move the pointer pointing to the shorter line inward."
+          ]
+        },
+        {
+          "slug": "trapping-rain-water",
+          "title": "Trapping Rain Water",
+          "difficulty": "HARD",
+          "targetMinutes": 35,
+          "companyTags": [
+            "Google",
+            "Amazon",
+            "Meta",
+            "Microsoft",
+            "Goldman Sachs"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/trapping-rain-water/",
+          "tufUrl": "https://takeuforward.org/data-structure/trapping-rainwater/",
+          "statement": "Given `n` non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.\n\nExample:\nInput: [0,1,0,2,1,0,1,3,2,1,2,1]\nOutput: 6",
+          "starterCpp": "class Solution {\npublic:\n    int trap(vector<int>& height) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> h(n); for (int i = 0; i < n; i++) cin >> h[i];\n    Solution sol;\n    cout << sol.trap(h) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1\n",
+              "expected": "6"
+            },
+            {
+              "input": "6\n4 2 0 3 2 5\n",
+              "expected": "9"
+            }
+          ],
+          "hintsJson": [
+            "Water at index `i` is `min(maxLeft[i], maxRight[i]) - height[i]`.",
+            "Optimize space to O(1) using two pointers `l`, `r` and `leftMax`, `rightMax`.",
+            "Process whichever side has the smaller height since its water level is bounded by its own side max."
+          ]
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "slug": "heaps-greedy",
+      "title": "Step 9: Heaps (Priority Queue) & Greedy",
+      "playlistSlug": "striver-a2z-complete",
+      "problems": [
+        {
+          "slug": "kth-largest-element-in-array",
+          "title": "Kth Largest Element in an Array",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 20,
+          "companyTags": [
+            "Meta",
+            "Amazon",
+            "Google",
+            "LinkedIn"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+          "tufUrl": "https://takeuforward.org/data-structure/kth-largest-smallest-element-in-an-array/",
+          "statement": "Given an integer array `nums` and an integer `k`, return the `k`-th largest element in the array (not necessarily distinct).\n\nExample:\nInput: nums = [3,2,1,5,6,4], k = 2\nOutput: 5",
+          "starterCpp": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, k; if (!(cin >> n >> k)) return 0;\n    vector<int> nums(n); for (int i = 0; i < n; i++) cin >> nums[i];\n    Solution sol;\n    cout << sol.findKthLargest(nums, k) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "6 2\n3 2 1 5 6 4\n",
+              "expected": "5"
+            },
+            {
+              "input": "9 4\n3 2 3 1 2 4 5 5 6\n",
+              "expected": "4"
+            }
+          ],
+          "hintsJson": [
+            "Maintain a min-heap (`priority_queue<int, vector<int>, greater<int>>`) of size `k`.",
+            "Push each element; if heap size exceeds `k`, pop the smallest.",
+            "After processing all elements, `pq.top()` is the k-th largest in O(N log K)."
+          ]
+        },
+        {
+          "slug": "jump-game-greedy",
+          "title": "Jump Game (Greedy Reachability)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 20,
+          "companyTags": [
+            "Amazon",
+            "Microsoft",
+            "Google",
+            "Flipkart"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/jump-game/",
+          "tufUrl": "https://takeuforward.org/Greedy/jump-game-i/",
+          "statement": "You are given an integer array `nums` where `nums[i]` is your maximum jump length from index `i`. Return `true` if you can reach the last index starting from index `0`, else `false`.\n\nExample:\nInput: nums = [2,3,1,1,4]\nOutput: true",
+          "starterCpp": "class Solution {\npublic:\n    bool canJump(vector<int>& nums) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> nums(n); for (int i = 0; i < n; i++) cin >> nums[i];\n    Solution sol;\n    cout << (sol.canJump(nums) ? \"true\" : \"false\") << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "5\n2 3 1 1 4\n",
+              "expected": "true"
+            },
+            {
+              "input": "5\n3 2 1 0 4\n",
+              "expected": "false"
+            }
+          ],
+          "hintsJson": [
+            "Track `maxReach = 0` as you scan from left to right.",
+            "If current index `i > maxReach`, you are stuck — return `false`.",
+            "Otherwise update `maxReach = max(maxReach, i + nums[i])`."
+          ]
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "slug": "binary-trees-bst",
+      "title": "Step 10: Binary Trees & BST",
+      "playlistSlug": "striver-binary-trees",
+      "problems": [
+        {
+          "slug": "maximum-depth-of-binary-tree",
+          "title": "Maximum Depth of Binary Tree",
+          "difficulty": "EASY",
+          "targetMinutes": 15,
+          "companyTags": [
+            "Amazon",
+            "Google",
+            "Microsoft"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+          "tufUrl": "https://takeuforward.org/data-structure/maximum-depth-of-a-binary-tree/",
+          "statement": "Given the `root` of a binary tree, return its maximum depth (number of nodes along the longest path from the root down to the farthest leaf).\n\nExample:\nInput (level order, -1 = null): [3, 9, 20, -1, -1, 15, 7]\nOutput: 3",
+          "starterCpp": "struct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\n\nclass Solution {\npublic:\n    int maxDepth(TreeNode* root) {\n        \n    }\n};",
+          "harnessCpp": "TreeNode* buildTree(const vector<int>& a) {\n    if (a.empty() || a[0] == -1) return nullptr;\n    TreeNode* root = new TreeNode(a[0]);\n    queue<TreeNode*> q; q.push(root);\n    size_t i = 1;\n    while (!q.empty() && i < a.size()) {\n        TreeNode* cur = q.front(); q.pop();\n        if (i < a.size() && a[i] != -1) { cur->left = new TreeNode(a[i]); q.push(cur->left); } i++;\n        if (i < a.size() && a[i] != -1) { cur->right = new TreeNode(a[i]); q.push(cur->right); } i++;\n    }\n    return root;\n}\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> a(n); for (int i = 0; i < n; i++) cin >> a[i];\n    Solution sol;\n    cout << sol.maxDepth(buildTree(a)) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "7\n3 9 20 -1 -1 15 7\n",
+              "expected": "3"
+            },
+            {
+              "input": "3\n1 -1 2\n",
+              "expected": "2"
+            }
+          ],
+          "hintsJson": [
+            "Base case: `if (!root) return 0;`.",
+            "Recursively return `1 + max(maxDepth(root->left), maxDepth(root->right))`.",
+            "Can also be done iteratively using level-order BFS."
+          ]
+        },
+        {
+          "slug": "diameter-of-binary-tree",
+          "title": "Diameter of Binary Tree",
+          "difficulty": "EASY",
+          "targetMinutes": 20,
+          "companyTags": [
+            "Meta",
+            "Amazon",
+            "Google",
+            "Microsoft"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/diameter-of-binary-tree/",
+          "tufUrl": "https://takeuforward.org/data-structure/calculate-the-diameter-of-a-binary-tree/",
+          "statement": "Given the `root` of a binary tree, return the length of the diameter of the tree (length of the longest path between any two nodes, measured in number of edges).\n\nExample:\nInput: [1, 2, 3, 4, 5]\nOutput: 3",
+          "starterCpp": "struct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\n\nclass Solution {\npublic:\n    int diameterOfBinaryTree(TreeNode* root) {\n        \n    }\n};",
+          "harnessCpp": "TreeNode* buildTree(const vector<int>& a) {\n    if (a.empty() || a[0] == -1) return nullptr;\n    TreeNode* root = new TreeNode(a[0]);\n    queue<TreeNode*> q; q.push(root);\n    size_t i = 1;\n    while (!q.empty() && i < a.size()) {\n        TreeNode* cur = q.front(); q.pop();\n        if (i < a.size() && a[i] != -1) { cur->left = new TreeNode(a[i]); q.push(cur->left); } i++;\n        if (i < a.size() && a[i] != -1) { cur->right = new TreeNode(a[i]); q.push(cur->right); } i++;\n    }\n    return root;\n}\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> a(n); for (int i = 0; i < n; i++) cin >> a[i];\n    Solution sol;\n    cout << sol.diameterOfBinaryTree(buildTree(a)) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "5\n1 2 3 4 5\n",
+              "expected": "3"
+            },
+            {
+              "input": "2\n1 2\n",
+              "expected": "1"
+            }
+          ],
+          "hintsJson": [
+            "At every node, the longest path passing through it is `leftHeight + rightHeight`.",
+            "Write a helper `height(node, bestDiam)` that updates `bestDiam = max(bestDiam, lh + rh)` while returning `1 + max(lh, rh)`.",
+            "This avoids O(N^2) recomputation and runs in O(N)."
+          ]
+        },
+        {
+          "slug": "validate-binary-search-tree",
+          "title": "Validate Binary Search Tree",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Amazon",
+            "Meta",
+            "Microsoft",
+            "Bloomberg"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/validate-binary-search-tree/",
+          "tufUrl": "https://takeuforward.org/binary-search-tree/check-if-a-tree-is-a-binary-search-tree-or-bt/",
+          "statement": "Given the `root` of a binary tree, determine if it is a valid Binary Search Tree (left subtree strictly smaller, right subtree strictly larger).\n\nExample:\nInput: [2, 1, 3]\nOutput: true",
+          "starterCpp": "struct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\n\nclass Solution {\npublic:\n    bool isValidBST(TreeNode* root) {\n        \n    }\n};",
+          "harnessCpp": "TreeNode* buildTree(const vector<int>& a) {\n    if (a.empty() || a[0] == -1) return nullptr;\n    TreeNode* root = new TreeNode(a[0]);\n    queue<TreeNode*> q; q.push(root);\n    size_t i = 1;\n    while (!q.empty() && i < a.size()) {\n        TreeNode* cur = q.front(); q.pop();\n        if (i < a.size() && a[i] != -1) { cur->left = new TreeNode(a[i]); q.push(cur->left); } i++;\n        if (i < a.size() && a[i] != -1) { cur->right = new TreeNode(a[i]); q.push(cur->right); } i++;\n    }\n    return root;\n}\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> a(n); for (int i = 0; i < n; i++) cin >> a[i];\n    Solution sol;\n    cout << (sol.isValidBST(buildTree(a)) ? \"true\" : \"false\") << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "3\n2 1 3\n",
+              "expected": "true"
+            },
+            {
+              "input": "7\n5 1 4 -1 -1 3 6\n",
+              "expected": "false"
+            }
+          ],
+          "hintsJson": [
+            "Checking only immediate children fails — every node must stay within `(minVal, maxVal)` bounds.",
+            "Pass `long long low = LLONG_MIN, high = LLONG_MAX` down the recursion.",
+            "Left child narrows `high = node->val`, right child narrows `low = node->val`."
+          ]
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "slug": "graphs",
+      "title": "Step 11: Graphs (BFS, DFS, Topo Sort, Shortest Path)",
+      "playlistSlug": "striver-graphs",
+      "problems": [
+        {
+          "slug": "number-of-islands",
+          "title": "Number of Islands (Grid DFS/BFS)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Amazon",
+            "Google",
+            "Meta",
+            "Microsoft",
+            "Uber"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/number-of-islands/",
+          "tufUrl": "https://takeuforward.org/data-structure/number-of-islands/",
+          "statement": "Given an `m x n` 2D grid of `'1'`s (land) and `'0'`s (water), return the number of islands (horizontally or vertically connected land cells).\n\nExample:\nInput:\n11000\n11000\n00100\n00011\nOutput: 3",
+          "starterCpp": "class Solution {\npublic:\n    int numIslands(vector<vector<char>>& grid) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int m, n; if (!(cin >> m >> n)) return 0;\n    vector<vector<char>> grid(m, vector<char>(n));\n    for (int i = 0; i < m; i++) { string row; cin >> row; for (int j = 0; j < n; j++) grid[i][j] = row[j]; }\n    Solution sol;\n    cout << sol.numIslands(grid) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "4 5\n11000\n11000\n00100\n00011\n",
+              "expected": "3"
+            },
+            {
+              "input": "2 2\n11\n11\n",
+              "expected": "1"
+            }
+          ],
+          "hintsJson": [
+            "Iterate through all cells; whenever you find `'1'`, increment count and flood-fill its component.",
+            "Mark visited land cells as `'0'` during DFS/BFS to avoid extra visited matrix.",
+            "Explore 4 directions: `(-1,0), (1,0), (0,-1), (0,1)`."
+          ]
+        },
+        {
+          "slug": "rotting-oranges",
+          "title": "Rotting Oranges (Multi-Source BFS)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Amazon",
+            "Google",
+            "Microsoft",
+            "Flipkart"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/rotting-oranges/",
+          "tufUrl": "https://takeuforward.org/data-structure/rotten-oranges-min-time-to-rot-all-oranges-bfs/",
+          "statement": "In an `m x n` grid, `0` = empty, `1` = fresh orange, `2` = rotten orange. Every minute, any fresh orange 4-directionally adjacent to a rotten orange becomes rotten. Return the minimum minutes until no fresh orange remains, or `-1` if impossible.\n\nExample:\nInput: [[2,1,1],[1,1,0],[0,1,1]]\nOutput: 4",
+          "starterCpp": "class Solution {\npublic:\n    int orangesRotting(vector<vector<int>>& grid) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int m, n; if (!(cin >> m >> n)) return 0;\n    vector<vector<int>> g(m, vector<int>(n));\n    for (int i = 0; i < m; i++) for (int j = 0; j < n; j++) cin >> g[i][j];\n    Solution sol;\n    cout << sol.orangesRotting(g) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "3 3\n2 1 1\n1 1 0\n0 1 1\n",
+              "expected": "4"
+            },
+            {
+              "input": "3 3\n2 1 1\n0 1 1\n1 0 1\n",
+              "expected": "-1"
+            }
+          ],
+          "hintsJson": [
+            "Push ALL initially rotten cells (`2`) into a BFS queue at time 0 and count `fresh` oranges.",
+            "Process level by level; each level increments `minutes` by 1 if any fresh orange rots.",
+            "At the end, return `fresh == 0 ? minutes : -1`."
+          ]
+        },
+        {
+          "slug": "course-schedule-topo",
+          "title": "Course Schedule (Kahn's Topological Sort)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Google",
+            "Amazon",
+            "Meta",
+            "Uber"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/course-schedule/",
+          "tufUrl": "https://takeuforward.org/data-structure/course-schedule-i-and-ii-pre-requisite-tasks-topological-sort-g-24/",
+          "statement": "There are `numCourses` courses labeled `0` to `numCourses - 1`. Given `prerequisites[i] = [a, b]` meaning you must take `b` before `a`, return `true` if you can finish all courses (i.e. no cycle), else `false`.\n\nExample:\nInput: numCourses = 2, prerequisites = [[1,0],[0,1]]\nOutput: false",
+          "starterCpp": "class Solution {\npublic:\n    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, m; if (!(cin >> n >> m)) return 0;\n    vector<vector<int>> pre(m, vector<int>(2));\n    for (int i = 0; i < m; i++) cin >> pre[i][0] >> pre[i][1];\n    Solution sol;\n    cout << (sol.canFinish(n, pre) ? \"true\" : \"false\") << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "2 1\n1 0\n",
+              "expected": "true"
+            },
+            {
+              "input": "2 2\n1 0\n0 1\n",
+              "expected": "false"
+            }
+          ],
+          "hintsJson": [
+            "Build directed graph `b -> a` and compute `indegree[a]++`.",
+            "Push all nodes with `indegree == 0` into a queue and run Kahn's BFS.",
+            "Count processed nodes; return `processed == numCourses`."
+          ]
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "slug": "dynamic-programming-tries",
+      "title": "Step 12: Dynamic Programming & Tries",
+      "playlistSlug": "striver-dp",
+      "problems": [
+        {
+          "slug": "climbing-stairs",
+          "title": "Climbing Stairs (1D DP)",
+          "difficulty": "EASY",
+          "targetMinutes": 15,
+          "companyTags": [
+            "Amazon",
+            "Google",
+            "Adobe"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/climbing-stairs/",
+          "tufUrl": "https://takeuforward.org/data-structure/dynamic-programming-climbing-stairs/",
+          "statement": "You are climbing a staircase of `n` steps. Each time you can climb 1 or 2 steps. In how many distinct ways can you climb to the top?\n\nExample:\nInput: n = 5\nOutput: 8",
+          "starterCpp": "class Solution {\npublic:\n    int climbStairs(int n) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    Solution sol;\n    cout << sol.climbStairs(n) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "3\n",
+              "expected": "3"
+            },
+            {
+              "input": "5\n",
+              "expected": "8"
+            }
+          ],
+          "hintsJson": [
+            "Recurrence: `dp[i] = dp[i - 1] + dp[i - 2]`.",
+            "Base cases: `dp[1] = 1`, `dp[2] = 2`.",
+            "Space-optimize using just two variables `prev2` and `prev1`."
+          ]
+        },
+        {
+          "slug": "house-robber",
+          "title": "House Robber (Pick / Not-Pick DP)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 20,
+          "companyTags": [
+            "Google",
+            "Amazon",
+            "Cisco",
+            "Adobe"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/house-robber/",
+          "tufUrl": "https://takeuforward.org/data-structure/maximum-sum-of-non-adjacent-elements-dp-5/",
+          "statement": "Given an integer array `nums` representing money in each house, return the maximum amount you can rob tonight without robbing two adjacent houses.\n\nExample:\nInput: nums = [2,7,9,3,1]\nOutput: 12",
+          "starterCpp": "class Solution {\npublic:\n    int rob(vector<int>& nums) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<int> nums(n); for (int i = 0; i < n; i++) cin >> nums[i];\n    Solution sol;\n    cout << sol.rob(nums) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "5\n2 7 9 3 1\n",
+              "expected": "12"
+            },
+            {
+              "input": "4\n1 2 3 1\n",
+              "expected": "4"
+            }
+          ],
+          "hintsJson": [
+            "At house `i`, either rob it (`nums[i] + dp[i - 2]`) or skip it (`dp[i - 1]`).",
+            "Recurrence: `cur = max(prev1, prev2 + nums[i])`.",
+            "Runs in O(N) time and O(1) space."
+          ]
+        },
+        {
+          "slug": "coin-change-dp",
+          "title": "Coin Change (Unbounded Knapsack DP)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Amazon",
+            "Google",
+            "Microsoft",
+            "Atlassian"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/coin-change/",
+          "tufUrl": "https://takeuforward.org/data-structure/minimum-coins-dp-20/",
+          "statement": "Given an array of coin denominations `coins` and a total `amount`, return the fewest number of coins needed to make up that amount, or `-1` if impossible.\n\nExample:\nInput: coins = [1,2,5], amount = 11\nOutput: 3 (5 + 5 + 1)",
+          "starterCpp": "class Solution {\npublic:\n    int coinChange(vector<int>& coins, int amount) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, amount; if (!(cin >> n >> amount)) return 0;\n    vector<int> c(n); for (int i = 0; i < n; i++) cin >> c[i];\n    Solution sol;\n    cout << sol.coinChange(c, amount) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "3 11\n1 2 5\n",
+              "expected": "3"
+            },
+            {
+              "input": "1 3\n2\n",
+              "expected": "-1"
+            }
+          ],
+          "hintsJson": [
+            "Create `vector<int> dp(amount + 1, amount + 1); dp[0] = 0;`.",
+            "For each `a` from `1..amount`, try every coin `c <= a`: `dp[a] = min(dp[a], 1 + dp[a - c])`.",
+            "Return `dp[amount] > amount ? -1 : dp[amount]`."
+          ]
+        },
+        {
+          "slug": "longest-common-subsequence",
+          "title": "Longest Common Subsequence (2D DP on Strings)",
+          "difficulty": "MEDIUM",
+          "targetMinutes": 25,
+          "companyTags": [
+            "Amazon",
+            "Google",
+            "Meta",
+            "Microsoft"
+          ],
+          "leetcodeUrl": "https://leetcode.com/problems/longest-common-subsequence/",
+          "tufUrl": "https://takeuforward.org/data-structure/longest-common-subsequence-dp-25/",
+          "statement": "Given two strings `text1` and `text2`, return the length of their longest common subsequence (or `0` if none).\n\nExample:\nInput: text1 = \"abcde\", text2 = \"ace\"\nOutput: 3",
+          "starterCpp": "class Solution {\npublic:\n    int longestCommonSubsequence(string text1, string text2) {\n        \n    }\n};",
+          "harnessCpp": "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string a, b; if (!(cin >> a >> b)) return 0;\n    Solution sol;\n    cout << sol.longestCommonSubsequence(a, b) << \"\\n\";\n    return 0;\n}",
+          "testCasesJson": [
+            {
+              "input": "abcde ace\n",
+              "expected": "3"
+            },
+            {
+              "input": "abc def\n",
+              "expected": "0"
+            }
+          ],
+          "hintsJson": [
+            "Define `dp[i][j]` as LCS length of `text1[0..i-1]` and `text2[0..j-1]`.",
+            "If `text1[i-1] == text2[j-1]`, `dp[i][j] = 1 + dp[i-1][j-1]`.",
+            "Else `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`."
+          ]
+        }
+      ]
+    }
+  ]
+}
