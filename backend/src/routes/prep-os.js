@@ -48,47 +48,47 @@ async function markDailyProgress(prisma, userId, field) {
   }
 }
 
-// 1. GET /api/prep/dashboard — Today's mission, streak, recent sessions
-router.get("/dashboard", async (req, res) => {
-  const prisma = req.app.locals.prisma;
-  const userId =
-    req.user?.id ||
-    (await prisma.user.findFirst({ where: { email: "azim@iitp.ac.in" } }))?.id;
-  const dateKey = todayKey();
+// // 1. GET /api/prep/dashboard — Today's mission, streak, recent sessions
+// router.get("/dashboard", async (req, res) => {
+//   const prisma = req.app.locals.prisma;
+//   const userId =
+//     req.user?.id ||
+//     (await prisma.user.findFirst({ where: { email: "azim@iitp.ac.in" } }))?.id;
+//   const dateKey = todayKey();
 
-  const [mission, streak, tracks, recentSpeaking] = await Promise.all([
-    prisma.dailyMission.findUnique({
-      where: { userId_dateKey: { userId, dateKey } },
-    }),
-    prisma.streakState.findUnique({ where: { userId } }),
-    prisma.dsaTrack.findMany({
-      include: {
-        modules: {
-          orderBy: { order: "asc" },
-          include: {
-            problems: {
-              select: {
-                id: true,
-                slug: true,
-                title: true,
-                difficulty: true,
-                targetMinutes: true,
-                leetcodeUrl: true,
-              },
-            },
-          },
-        },
-      },
-    }),
-    prisma.speakingTurn.findMany({
-      where: { userId },
-      orderBy: { createdAt: "desc" },
-      take: 5,
-    }),
-  ]);
+//   const [mission, streak, tracks, recentSpeaking] = await Promise.all([
+//     prisma.dailyMission.findUnique({
+//       where: { userId_dateKey: { userId, dateKey } },
+//     }),
+//     prisma.streakState.findUnique({ where: { userId } }),
+//     prisma.dsaTrack.findMany({
+//       include: {
+//         modules: {
+//           orderBy: { order: "asc" },
+//           include: {
+//             problems: {
+//               select: {
+//                 id: true,
+//                 slug: true,
+//                 title: true,
+//                 difficulty: true,
+//                 targetMinutes: true,
+//                 leetcodeUrl: true,
+//               },
+//             },
+//           },
+//         },
+//       },
+//     }),
+//     prisma.speakingTurn.findMany({
+//       where: { userId },
+//       orderBy: { createdAt: "desc" },
+//       take: 5,
+//     }),
+//   ]);
 
-  res.json({ userId, dateKey, mission, streak, tracks, recentSpeaking });
-});
+//   res.json({ userId, dateKey, mission, streak, tracks, recentSpeaking });
+// });
 
 // 2. GET /api/prep/problems/:slug — Problem details + starter code + saved note
 router.get("/problems/:slug", async (req, res) => {
@@ -623,6 +623,285 @@ router.post("/playground/run", async (req, res) => {
   });
 
   res.json({ execResult });
+});
+
+function dsaSlugify(str, prefix = "dsa") {
+  const base = String(str || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+  return base || `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+}
+
+function cleanDsaText(str) {
+  return String(str || "")
+    .replace(/\u0000/g, "")
+    .trim();
+}
+
+// POST /api/prep/dsa/import-json — Bulk seed Striver 400+ batches, Company-wise, or Topic-wise DSA JSON
+router.post("/dsa/import-json", async (req, res) => {
+  const prisma = req.app.locals.prisma;
+  const {
+    rawJson,
+    targetTrackId = "",
+    targetModuleId = "",
+    defaultCompanyTag = "",
+  } = req.body;
+
+  let parsed;
+  try {
+    const cleaned =
+      typeof rawJson === "string"
+        ? rawJson
+            .trim()
+            .replace(/^```(?:json)?\s*/i, "")
+            .replace(/\s*```$/, "")
+            .trim()
+        : rawJson;
+    parsed = typeof cleaned === "string" ? JSON.parse(cleaned) : cleaned;
+  } catch (err) {
+    return res
+      .status(400)
+      .json({ error: `Invalid JSON syntax: ${err.message}` });
+  }
+
+  if (!parsed || typeof parsed !== "object") {
+    return res
+      .status(400)
+      .json({ error: "JSON must be an object or an array of problems." });
+  }
+
+  // Normalize all 4 supported shapes -> { trackMeta, modules: [{ slug, title, order, playlistSlug, problems }] }
+  let trackMeta = null;
+  let incomingModules = [];
+
+  if (Array.isArray(parsed.modules)) {
+    trackMeta = parsed.track || {
+      slug: parsed.slug,
+      title: parsed.title,
+      sourceUrl: parsed.sourceUrl,
+    };
+    incomingModules = parsed.modules;
+  } else if (Array.isArray(parsed.problems)) {
+    const modMeta = parsed.module || {
+      slug: parsed.moduleSlug || parsed.slug,
+      title: parsed.moduleTitle || parsed.title || "Imported DSA Problems",
+      order: parsed.order,
+      playlistSlug: parsed.playlistSlug,
+    };
+    trackMeta = parsed.track || null;
+    incomingModules = [{ ...modMeta, problems: parsed.problems }];
+  } else if (Array.isArray(parsed)) {
+    incomingModules = [
+      {
+        title: defaultCompanyTag
+          ? `${defaultCompanyTag} Practice Set`
+          : "Imported DSA Problems",
+        problems: parsed,
+      },
+    ];
+  } else {
+    return res.status(400).json({
+      error:
+        "Unrecognized JSON shape. Expected { track, modules: [...] }, { module, problems: [...] }, or a problems array [...].",
+    });
+  }
+
+  try {
+    // 1. Resolve or create target DsaTrack
+    let dbTrack = null;
+    if (targetTrackId) {
+      dbTrack = await prisma.dsaTrack.findUnique({
+        where: { id: targetTrackId },
+      });
+    }
+    if (!dbTrack && trackMeta?.title) {
+      const tSlug = trackMeta.slug
+        ? dsaSlugify(trackMeta.slug, "track")
+        : dsaSlugify(trackMeta.title, "track");
+      dbTrack = await prisma.dsaTrack.upsert({
+        where: { slug: tSlug },
+        create: {
+          slug: tSlug,
+          title: cleanDsaText(trackMeta.title),
+          sourceUrl: trackMeta.sourceUrl
+            ? cleanDsaText(trackMeta.sourceUrl)
+            : null,
+        },
+        update: {
+          title: cleanDsaText(trackMeta.title),
+          ...(trackMeta.sourceUrl
+            ? { sourceUrl: cleanDsaText(trackMeta.sourceUrl) }
+            : {}),
+        },
+      });
+    }
+    if (!dbTrack) {
+      dbTrack = await prisma.dsaTrack.findFirst({ orderBy: { id: "asc" } });
+    }
+    if (!dbTrack) {
+      dbTrack = await prisma.dsaTrack.create({
+        data: {
+          slug: "striver-a2z-placement-master",
+          title: "Striver A2Z DSA Sheet",
+        },
+      });
+    }
+
+    let modulesUpserted = 0;
+    let problemsUpserted = 0;
+    let firstProblemSlug = null;
+
+    // 2. Resolve/Upsert Modules & Problems
+    const existingModCount = await prisma.dsaModule.count({
+      where: { trackId: dbTrack.id },
+    });
+
+    for (let mIdx = 0; mIdx < incomingModules.length; mIdx++) {
+      const mod = incomingModules[mIdx];
+      const rawProblems = Array.isArray(mod?.problems) ? mod.problems : [];
+      if (!rawProblems.length) continue;
+
+      let dbMod = null;
+      if (incomingModules.length === 1 && targetModuleId) {
+        dbMod = await prisma.dsaModule.findUnique({
+          where: { id: targetModuleId },
+        });
+      }
+
+      if (!dbMod) {
+        const modTitle =
+          cleanDsaText(mod.title) || `Module ${existingModCount + mIdx + 1}`;
+        // Scope slug cleanly so different sheets can have same topic name (e.g. Arrays in Striver & Amazon)
+        const baseModSlug = mod.slug
+          ? dsaSlugify(mod.slug, "mod")
+          : dsaSlugify(`${dbTrack.slug}-${modTitle}`, "mod");
+
+        dbMod = await prisma.dsaModule.upsert({
+          where: { slug: baseModSlug },
+          create: {
+            slug: baseModSlug,
+            title: modTitle,
+            order: Number(mod.order) || existingModCount + mIdx + 1,
+            playlistSlug: mod.playlistSlug
+              ? cleanDsaText(mod.playlistSlug)
+              : null,
+            trackId: dbTrack.id,
+          },
+          update: {
+            title: modTitle,
+            ...(mod.order ? { order: Number(mod.order) } : {}),
+            ...(mod.playlistSlug
+              ? { playlistSlug: cleanDsaText(mod.playlistSlug) }
+              : {}),
+          },
+        });
+        modulesUpserted++;
+      }
+
+      for (let pIdx = 0; pIdx < rawProblems.length; pIdx++) {
+        const p = rawProblems[pIdx];
+        const title = cleanDsaText(p?.title);
+        if (!title) continue;
+
+        const rawDiff = String(p.difficulty || "MEDIUM").toUpperCase();
+        const difficulty = ["EASY", "MEDIUM", "HARD"].includes(rawDiff)
+          ? rawDiff
+          : "MEDIUM";
+        const slug = p.slug
+          ? dsaSlugify(p.slug, "prob")
+          : dsaSlugify(title, "prob");
+
+        const rawTags = Array.isArray(p.companyTags)
+          ? p.companyTags.map((t) => cleanDsaText(t)).filter(Boolean)
+          : [];
+        if (
+          defaultCompanyTag.trim() &&
+          !rawTags.includes(defaultCompanyTag.trim())
+        ) {
+          rawTags.push(defaultCompanyTag.trim());
+        }
+
+        const rawCases = Array.isArray(p.testCasesJson || p.testCases)
+          ? p.testCasesJson || p.testCases
+          : [];
+        const testCasesJson =
+          rawCases.length > 0
+            ? rawCases.map((tc) => ({
+                input: String(tc?.input ?? ""),
+                expected: String(tc?.expected ?? ""),
+              }))
+            : [{ input: "", expected: "" }];
+
+        const rawHints = Array.isArray(p.hintsJson || p.hints)
+          ? p.hintsJson || p.hints
+          : [];
+        const hintsJson =
+          rawHints.length > 0
+            ? rawHints.map((h) => cleanDsaText(h)).filter(Boolean)
+            : [
+                "Start with brute force, identify repeated work, then optimize time/space.",
+              ];
+
+        const starterCpp =
+          cleanDsaText(p.starterCpp) ||
+          "class Solution {\npublic:\n    // Write your C++20 solution here\n};\n";
+        const harnessCpp =
+          cleanDsaText(p.harnessCpp) ||
+          "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    return 0;\n}";
+
+        const dataPayload = {
+          title,
+          statement: cleanDsaText(p.statement),
+          companyTags: rawTags.length ? rawTags : ["Interview"],
+          playlistSlug: p.playlistSlug
+            ? cleanDsaText(p.playlistSlug)
+            : dbMod.playlistSlug || null,
+          moduleId: dbMod.id,
+          difficulty,
+          leetcodeUrl: p.leetcodeUrl ? cleanDsaText(p.leetcodeUrl) : null,
+          tufUrl: p.tufUrl ? cleanDsaText(p.tufUrl) : null,
+          targetMinutes:
+            Number(p.targetMinutes) ||
+            (difficulty === "EASY" ? 15 : difficulty === "HARD" ? 35 : 25),
+          starterCpp,
+          starterPy: p.starterPy ? cleanDsaText(p.starterPy) : null,
+          harnessCpp,
+          harnessPy: p.harnessPy ? cleanDsaText(p.harnessPy) : null,
+          testCasesJson,
+          hintsJson,
+        };
+
+        await prisma.dsaProblem.upsert({
+          where: { slug },
+          create: { slug, ...dataPayload },
+          update: dataPayload,
+        });
+
+        if (!firstProblemSlug) firstProblemSlug = slug;
+        problemsUpserted++;
+      }
+    }
+
+    if (problemsUpserted === 0) {
+      return res.status(400).json({
+        error:
+          "No valid problems found. Make sure each problem has a `title` inside `problems`.",
+      });
+    }
+
+    res.json({
+      ok: true,
+      track: { id: dbTrack.id, slug: dbTrack.slug, title: dbTrack.title },
+      modulesUpserted,
+      problemsUpserted,
+      firstProblemSlug,
+    });
+  } catch (err) {
+    res.status(500).json({ error: `DSA JSON import failed: ${err.message}` });
+  }
 });
 
 module.exports = router;

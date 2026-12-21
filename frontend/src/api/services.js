@@ -47,6 +47,8 @@ export const prepApi = {
     api.post("/prep/mentor/chat", payload).then((r) => r.data),
   runPlayground: (payload) =>
     api.post("/prep/playground/run", payload).then((r) => r.data),
+  importDsaJson: (payload) =>
+    api.post("/prep/dsa/import-json", payload).then((r) => r.data),
 };
 
 export const commApi = {

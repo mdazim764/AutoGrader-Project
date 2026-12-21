@@ -7,6 +7,7 @@ import CodeEditorBox from "../components/prep/CodeEditorBox";
 import VoiceCourseTab from "../components/prep/VoiceCourseTab";
 import BookReaderTab from "../components/prep/BookReaderTab";
 import MissionHubTab from "../components/prep/MissionHubTab";
+import DsaJsonImportPanel from "../components/prep/DsaJsonImportPanel";
 
 const VOICE = import.meta.env.VITE_VOICE_WORKER_URL || "http://127.0.0.1:8001";
 
@@ -31,6 +32,10 @@ function diffBadge(diff) {
 
 export default function PrepOsWorkspace() {
   const [tab, setTab] = useState("mission");
+
+  const [selectedTrackId, setSelectedTrackId] = useState("ALL");
+  const [showDsaImport, setShowDsaImport] = useState(false);
+
   const [dsaSubView, setDsaSubView] = useState("editor"); // "editor" | "sheet"
   const [leftTab, setLeftTab] = useState("statement"); // "statement" | "mentor" | "notes"
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -244,7 +249,12 @@ export default function PrepOsWorkspace() {
   }
 
   const solvedSet = useMemo(() => new Set(dash?.solvedProblemIds || []), [dash]);
-  const modules = useMemo(() => dash?.tracks?.flatMap((t) => t.modules) || [], [dash]);
+  const tracks = useMemo(() => dash?.tracks || [], [dash]);
+  const modules = useMemo(() => {
+  const sourceTracks =
+    selectedTrackId === "ALL" ? tracks : tracks.filter((t) => t.id === selectedTrackId);
+  return sourceTracks.flatMap((t) => t.modules || []);
+}, [tracks, selectedTrackId]);
   const allProblems = useMemo(() => modules.flatMap((m) => m.problems || []), [modules]);
 
   const stats = useMemo(() => {
@@ -362,6 +372,16 @@ export default function PrepOsWorkspace() {
               >
                 Sheet &amp; Progress
               </button>
+              <button
+                onClick={() => setShowDsaImport((s) => !s)}
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${
+                showDsaImport
+                 ? "border-emerald-400 bg-emerald-600 text-white"
+                 : "border-emerald-500/50 bg-emerald-600/15 text-emerald-200 hover:bg-emerald-600/25"
+                }`}
+              >
+              {showDsaImport ? "✕ Close Importer" : "📥 Import DSA JSON"}
+              </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-xs">
@@ -457,6 +477,50 @@ export default function PrepOsWorkspace() {
               </aside>
             </div>
           )}
+
+          {/* Multi-Sheet / Track Switcher (shows automatically when >1 sheets exist) */}
+{tracks.length > 1 && (
+  <div className="flex flex-wrap items-center gap-1.5">
+    <button
+      onClick={() => setSelectedTrackId("ALL")}
+      className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
+        selectedTrackId === "ALL"
+          ? "border-blue-500 bg-blue-600 text-white"
+          : "border-gray-800 bg-gray-900 text-gray-300 hover:bg-gray-800"
+      }`}
+    >
+      All Sheets ({tracks.reduce((a, t) => a + (t.modules || []).reduce((b, m) => b + (m.problems?.length || 0), 0), 0)})
+    </button>
+    {tracks.map((t) => {
+      const cnt = (t.modules || []).reduce((b, m) => b + (m.problems?.length || 0), 0);
+      return (
+        <button
+          key={t.id}
+          onClick={() => setSelectedTrackId(t.id)}
+          className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
+            selectedTrackId === t.id
+              ? "border-blue-500 bg-blue-600 text-white"
+              : "border-gray-800 bg-gray-900 text-gray-300 hover:bg-gray-800"
+          }`}
+        >
+          {t.title} ({cnt})
+        </button>
+      );
+    })}
+  </div>
+)}
+
+{showDsaImport && (
+  <DsaJsonImportPanel
+    tracks={tracks}
+    onClose={() => setShowDsaImport(false)}
+    onImported={async (res) => {
+      await loadDashboard();
+      if (res?.track?.id) setSelectedTrackId(res.track.id);
+      if (res?.firstProblemSlug) loadProblem(res.firstProblemSlug, false);
+    }}
+  />
+)}
 
           {/* SUB-VIEW A: SHEET & PROGRESS TABLE */}
           {dsaSubView === "sheet" && (
