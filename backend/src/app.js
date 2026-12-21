@@ -20,5 +20,6 @@ app.use("/api/prep/comm", require("./routes/comm-coach"));
 app.use("/api/prep", prepOsRouter);
 app.use("/api/prep/comm", require("./routes/comm-coach"));
 app.use("/api/prep/books", require("./routes/book-reader"));
+app.use("/api/prep/hub", require("./routes/mission-contest"));
 
 module.exports = app;

@@ -90,3 +90,33 @@ export const bookApi = {
       .then((r) => r.data),
   getAnalytics: () => api.get("/prep/books/analytics").then((r) => r.data),
 };
+
+export const hubApi = {
+  getOverview: () => api.get("/prep/hub/overview").then((r) => r.data),
+  updateMission: (payload) =>
+    api.put("/prep/hub/mission", payload).then((r) => r.data),
+  useStreakFreeze: () =>
+    api.post("/prep/hub/streak/freeze").then((r) => r.data),
+  getCoachBrief: (summary) =>
+    api.post("/prep/hub/coach-brief", { summary }).then((r) => r.data),
+  generateContest: (payload) =>
+    api.post("/prep/hub/contests/generate", payload).then((r) => r.data),
+  getContest: (contestId) =>
+    api.get(`/prep/hub/contests/${contestId}`).then((r) => r.data),
+  submitContestProblem: (contestId, payload) =>
+    api
+      .post(`/prep/hub/contests/${contestId}/submit`, payload)
+      .then((r) => r.data),
+  finishContest: (contestId, totalElapsedSec) =>
+    api
+      .post(`/prep/hub/contests/${contestId}/finish`, { totalElapsedSec })
+      .then((r) => r.data),
+  generateMockTest: (payload) =>
+    api.post("/prep/hub/mock-tests/generate", payload).then((r) => r.data),
+  submitMockTest: (testId, payload) =>
+    api
+      .post(`/prep/hub/mock-tests/${testId}/submit`, payload)
+      .then((r) => r.data),
+  generateMockInterview: (payload) =>
+    api.post("/prep/hub/mock-interviews/generate", payload).then((r) => r.data),
+};

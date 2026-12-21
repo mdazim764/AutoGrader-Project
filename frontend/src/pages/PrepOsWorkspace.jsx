@@ -6,6 +6,7 @@ import CustomPlaygroundTab from "../components/prep/CustomPlaygroundTab";
 import CodeEditorBox from "../components/prep/CodeEditorBox";
 import VoiceCourseTab from "../components/prep/VoiceCourseTab";
 import BookReaderTab from "../components/prep/BookReaderTab";
+import MissionHubTab from "../components/prep/MissionHubTab";
 
 const VOICE = import.meta.env.VITE_VOICE_WORKER_URL || "http://127.0.0.1:8001";
 
@@ -29,7 +30,7 @@ function diffBadge(diff) {
 }
 
 export default function PrepOsWorkspace() {
-  const [tab, setTab] = useState("dsa");
+  const [tab, setTab] = useState("mission");
   const [dsaSubView, setDsaSubView] = useState("editor"); // "editor" | "sheet"
   const [leftTab, setLeftTab] = useState("statement"); // "statement" | "mentor" | "notes"
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -303,6 +304,9 @@ export default function PrepOsWorkspace() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <button className={tabBtn("mission")} onClick={() => setTab("mission")}>
+            🏠 Home &amp; Contests
+          </button>
           <button className={tabBtn("dsa")} onClick={() => setTab("dsa")}>
             DSA &amp; Overtime
           </button>
@@ -318,9 +322,9 @@ export default function PrepOsWorkspace() {
           <button className={tabBtn("books")} onClick={() => setTab("books")}>
             Book Reading
           </button>
-          <button className={tabBtn("mission")} onClick={() => setTab("mission")}>
+          {/* <button className={tabBtn("mission")} onClick={() => setTab("mission")}>
             Mission &amp; Contest
-          </button>
+          </button> */}
         </div>
       </header>
 
@@ -835,16 +839,18 @@ export default function PrepOsWorkspace() {
       {tab === "books" && <BookReaderTab onActivityDone={loadDashboard} />}
 
       {/* TAB 5: MISSION & CONTEST */}
-      {tab === "mission" && (
-        <section className="space-y-2 rounded-xl border border-gray-800 bg-gray-900 p-4">
-          <h3 className="text-lg font-semibold">Today&apos;s Mission ({dash?.dateKey})</h3>
-          <ul className="list-disc space-y-1 pl-5 text-sm text-gray-300">
-            <li>DSA Done: <b>{dash?.mission?.dsaDone ? "Yes" : "No"}</b></li>
-            <li>Speaking Done: <b>{dash?.mission?.speakingDone ? "Yes" : "No"}</b></li>
-            <li>Book Reading Done: <b>{dash?.mission?.readingDone ? "Yes" : "No"}</b></li>
-          </ul>
-        </section>
-      )}
+     {tab === "mission" && (
+      <MissionHubTab
+        onNavigateTab={(nextTab) => setTab(nextTab)}
+        onJumpToProblem={(slug) => loadProblem(slug, true)}
+        onLaunchInterviewLesson={(lessonId) => {
+        localStorage.setItem("prepos_comm_lesson_id", lessonId);
+        localStorage.setItem("prepos_comm_stage", "SCRIPTED");
+        setTab("voice");
+        }}
+      onActivityDone={loadDashboard}
+      />
+  )}
     </div>
   );
 }

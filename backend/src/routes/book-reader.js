@@ -528,14 +528,40 @@ router.get("/:bookId/paragraph/:index", async (req, res) => {
 });
 
 // 6. POST /api/prep/books/paragraphs/:paragraphId/explain — Hinglish Meaning + Difficult Words (Cached in DB!)
+
 router.post("/paragraphs/:paragraphId/explain", async (req, res) => {
   const prisma = req.app.locals.prisma;
   const forceRefresh = Boolean(req.body?.force);
 
-  const para = await prisma.bookParagraph.findUnique({
-    where: { id: req.params.paragraphId },
-    include: { book: true },
-  });
+  async function fetchParaWithRetry() {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        return await prisma.bookParagraph.findUnique({
+          where: { id: req.params.paragraphId },
+          include: { book: true },
+        });
+      } catch (e) {
+        if (
+          attempt === 0 &&
+          (e.code === "P1001" || /Can't reach database/i.test(e.message))
+        ) {
+          await new Promise((r) => setTimeout(r, 600));
+          continue;
+        }
+        throw e;
+      }
+    }
+  }
+
+  let para;
+  try {
+    para = await fetchParaWithRetry();
+  } catch (err) {
+    return res.status(503).json({
+      error: `Database temporarily unreachable (${err.code || "DB"}). Check internet/Supabase and retry.`,
+    });
+  }
+
   if (!para) return res.status(404).json({ error: "Paragraph not found" });
 
   const existingMeta =
@@ -603,9 +629,11 @@ router.post("/paragraphs/:paragraphId/explain", async (req, res) => {
       explanation: mergedMeta,
     });
   } catch (err) {
-    res.status(502).json({
-      error: `Failed to generate Hinglish explanation: ${err.message}`,
-    });
+    res
+      .status(502)
+      .json({
+        error: `Failed to generate Hinglish explanation: ${err.message}`,
+      });
   }
 });
 
