@@ -119,4 +119,12 @@ export const hubApi = {
       .then((r) => r.data),
   generateMockInterview: (payload) =>
     api.post("/prep/hub/mock-interviews/generate", payload).then((r) => r.data),
+  importContestJson: (rawJson) =>
+    api.post("/prep/hub/contests/import-json", { rawJson }).then((r) => r.data),
+  getMockTest: (testId) =>
+    api.get(`/prep/hub/mock-tests/${testId}`).then((r) => r.data),
+  importMockInterviewJson: (payload) =>
+    api
+      .post("/prep/hub/mock-interviews/import-json", payload)
+      .then((r) => r.data),
 };

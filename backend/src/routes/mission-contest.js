@@ -696,6 +696,219 @@ router.post("/contests/generate", async (req, res) => {
   }
 });
 
+function slugify(str, prefix = "custom") {
+  const base = String(str || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 48);
+  return base || `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+}
+
+// 5b. POST /api/prep/hub/contests/import-json — Direct JSON Contest Seeder (External AI)
+router.post("/contests/import-json", async (req, res) => {
+  const prisma = req.app.locals.prisma;
+  const userId = await resolveUserId(req);
+  const { rawJson } = req.body;
+
+  let parsed;
+  try {
+    parsed =
+      typeof rawJson === "string"
+        ? JSON.parse(stripJsonFences(rawJson))
+        : rawJson;
+  } catch (e) {
+    return res.status(400).json({ error: `Invalid JSON syntax: ${e.message}` });
+  }
+
+  try {
+    let contestProblems = [];
+
+    // Shape 1: Reference existing DB problem slugs
+    if (
+      Array.isArray(parsed?.problemSlugs) &&
+      parsed.problemSlugs.length > 0 &&
+      !Array.isArray(parsed?.problems)
+    ) {
+      const found = await prisma.dsaProblem.findMany({
+        where: { slug: { in: parsed.problemSlugs.map(String) } },
+        include: { module: true },
+      });
+      const bySlug = Object.fromEntries(found.map((p) => [p.slug, p]));
+      contestProblems = parsed.problemSlugs
+        .map((s) => bySlug[s])
+        .filter(Boolean);
+    } else {
+      // Shape 2: Full new problems JSON ({ title, problems: [...] } or direct array [...])
+      const rawList = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed?.problems)
+          ? parsed.problems
+          : [];
+
+      if (!rawList.length) {
+        return res.status(400).json({
+          error: "Expected a `problems` array or `problemSlugs` array in JSON.",
+        });
+      }
+
+      // Ensure track + "Custom & Imported Contests" module exist
+      let track = await prisma.dsaTrack.findFirst({ orderBy: { id: "asc" } });
+      if (!track) {
+        track = await prisma.dsaTrack.create({
+          data: {
+            slug: "striver-a2z-placement-master",
+            title: "DSA Placement Master",
+          },
+        });
+      }
+
+      const customMod = await prisma.dsaModule.upsert({
+        where: { slug: "custom-imported-contests" },
+        create: {
+          slug: "custom-imported-contests",
+          title: "Custom & Imported Contests",
+          order: 99,
+          trackId: track.id,
+        },
+        update: {},
+      });
+
+      for (let i = 0; i < rawList.length; i++) {
+        const p = rawList[i];
+        if (!p || !String(p.title || "").trim()) continue;
+
+        const diff = ["EASY", "MEDIUM", "HARD"].includes(
+          String(p.difficulty || "").toUpperCase(),
+        )
+          ? String(p.difficulty).toUpperCase()
+          : "MEDIUM";
+        const pSlug = p.slug
+          ? slugify(p.slug, "prob")
+          : `custom-dsa-${slugify(p.title, "q")}-${Date.now()}-${i}`;
+
+        const starterCpp =
+          String(p.starterCpp || "").trim() ||
+          "class Solution {\npublic:\n    // Write your solution\n};\n";
+        const harnessCpp =
+          String(p.harnessCpp || "").trim() ||
+          "int main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    return 0;\n}";
+        const testCasesJson =
+          Array.isArray(p.testCasesJson || p.testCases) &&
+          (p.testCasesJson || p.testCases).length > 0
+            ? (p.testCasesJson || p.testCases).map((tc) => ({
+                input: String(tc.input ?? ""),
+                expected: String(tc.expected ?? ""),
+              }))
+            : [{ input: "", expected: "" }];
+        const hintsJson = Array.isArray(p.hintsJson || p.hints)
+          ? (p.hintsJson || p.hints).map(String)
+          : ["Break down the brute-force approach first, then optimize."];
+
+        const saved = await prisma.dsaProblem.upsert({
+          where: { slug: pSlug },
+          create: {
+            slug: pSlug,
+            title: String(p.title).trim(),
+            statement: String(p.statement || "").trim(),
+            companyTags: Array.isArray(p.companyTags)
+              ? p.companyTags.map(String)
+              : ["Custom OA"],
+            moduleId: customMod.id,
+            difficulty: diff,
+            leetcodeUrl: p.leetcodeUrl || null,
+            tufUrl: p.tufUrl || null,
+            targetMinutes:
+              Number(p.targetMinutes) ||
+              (diff === "EASY" ? 15 : diff === "HARD" ? 35 : 25),
+            starterCpp,
+            starterPy: p.starterPy || null,
+            harnessCpp,
+            harnessPy: p.harnessPy || null,
+            testCasesJson,
+            hintsJson,
+          },
+          update: {
+            title: String(p.title).trim(),
+            statement: String(p.statement || "").trim(),
+            companyTags: Array.isArray(p.companyTags)
+              ? p.companyTags.map(String)
+              : ["Custom OA"],
+            difficulty: diff,
+            targetMinutes:
+              Number(p.targetMinutes) ||
+              (diff === "EASY" ? 15 : diff === "HARD" ? 35 : 25),
+            starterCpp,
+            starterPy: p.starterPy || null,
+            harnessCpp,
+            harnessPy: p.harnessPy || null,
+            testCasesJson,
+            hintsJson,
+          },
+          include: { module: true },
+        });
+        contestProblems.push(saved);
+      }
+    }
+
+    if (!contestProblems.length) {
+      return res
+        .status(400)
+        .json({ error: "No valid problems could be imported from JSON." });
+    }
+
+    const difficultyMix = { EASY: 0, MEDIUM: 0, HARD: 0 };
+    for (const p of contestProblems) {
+      difficultyMix[p.difficulty] = (difficultyMix[p.difficulty] || 0) + 1;
+    }
+    const totalTargetSec =
+      Number(parsed?.totalTargetMin) > 0
+        ? Number(parsed.totalTargetMin) * 60
+        : contestProblems.reduce(
+            (acc, p) => acc + (p.targetMinutes || 20) * 60,
+            0,
+          );
+
+    const contestTitle =
+      String(parsed?.title || "").trim() ||
+      `Imported Contest (${contestProblems.length}Q · ${Math.round(totalTargetSec / 60)}m)`;
+
+    const contest = await prisma.contest.create({
+      data: {
+        userId,
+        title: contestTitle,
+        topicsJson: {
+          kind: "DSA_CONTEST",
+          strategy: "JSON_IMPORT",
+          problemSlugs: contestProblems.map((p) => p.slug),
+        },
+        difficultyMix,
+        totalTargetSec,
+      },
+    });
+
+    res.json({
+      contest,
+      problems: contestProblems.map((p) => ({
+        id: p.id,
+        slug: p.slug,
+        title: p.title,
+        difficulty: p.difficulty,
+        statement: p.statement,
+        companyTags: p.companyTags,
+        targetMinutes: p.targetMinutes,
+        starterCpp: p.starterCpp,
+        starterPy: p.starterPy,
+        moduleTitle: p.module?.title,
+      })),
+    });
+  } catch (err) {
+    res
+      .status(500)
+      .json({ error: `Contest JSON import failed: ${err.message}` });
+  }
+});
+
 // 6. GET /api/prep/hub/contests/:contestId — Load/Resume a Contest with its problems & sessions
 router.get("/contests/:contestId", async (req, res) => {
   const prisma = req.app.locals.prisma;
@@ -867,57 +1080,96 @@ router.post("/contests/:contestId/finish", async (req, res) => {
   });
 });
 
-// 9. POST /api/prep/hub/mock-tests/generate — CS Placement MCQ Mock Test (AI or Direct JSON Import)
+function resolveCorrectIndex(q, options) {
+  if (
+    typeof q.correctIndex === "number" &&
+    q.correctIndex >= 0 &&
+    q.correctIndex < options.length
+  ) {
+    return q.correctIndex;
+  }
+  const ans = q.correctAnswer ?? q.answer ?? q.correctOption;
+  if (typeof ans === "number" && ans >= 0 && ans < options.length) return ans;
+  if (typeof ans === "string") {
+    const trimmed = ans.trim();
+    if (/^[A-Da-d]$/.test(trimmed))
+      return trimmed.toUpperCase().charCodeAt(0) - 65;
+    if (/^[0-3]$/.test(trimmed)) return Number(trimmed);
+    const exactIdx = options.findIndex(
+      (o) => o.trim().toLowerCase() === trimmed.toLowerCase(),
+    );
+    if (exactIdx !== -1) return exactIdx;
+  }
+  return 0;
+}
+
+// 9. POST /api/prep/hub/mock-tests/generate — Aptitude, CS Core & 2nd Sem Quiz/Mid-Sem/End-Sem Mock Test (AI or JSON)
 router.post("/mock-tests/generate", async (req, res) => {
   const prisma = req.app.locals.prisma;
   const userId = await resolveUserId(req);
   const {
-    subject = "Operating Systems & DBMS",
+    subject = "Operating Systems",
+    customSubject = "",
+    topicFocus = "",
+    examStyle = "Placement OA", // "Placement OA" | "Mid-Sem / End-Sem Quiz" | "Aptitude Speed Drill" | "GATE Conceptual"
     difficulty = "MEDIUM",
     count = 5,
     rawJson = "",
   } = req.body;
 
+  const finalSubject = customSubject.trim() || subject;
   let parsed = null;
+
   if (rawJson && String(rawJson).trim()) {
     try {
-      parsed = JSON.parse(stripJsonFences(rawJson));
+      const cleaned = String(rawJson)
+        .trim()
+        .replace(/^```(?:json)?\s*/i, "")
+        .replace(/\s*```$/, "")
+        .trim();
+      parsed = JSON.parse(cleaned);
     } catch (e) {
       return res.status(400).json({ error: `Invalid JSON: ${e.message}` });
     }
   } else {
-    const qCount = Math.min(15, Math.max(3, Number(count) || 5));
+    const qCount = Math.min(20, Math.max(3, Number(count) || 5));
     const prompt = [
-      `Generate a high-quality M.Tech CSE placement MCQ mock test.`,
-      `Subject: ${subject}`,
+      `Generate a high-quality MCQ test for an M.Tech CSE student.`,
+      `Exam Style: ${examStyle}`,
+      `Subject: ${finalSubject}`,
+      topicFocus.trim()
+        ? `Specific Topics / Syllabus: ${topicFocus.trim()}`
+        : "",
       `Difficulty: ${difficulty}`,
-      `Questions: ${qCount}`,
-      `Return ONLY raw valid JSON (no markdown, no explanation):`,
+      `Number of Questions: ${qCount}`,
+      `Return ONLY raw valid JSON (no markdown fences, no commentary):`,
       `{`,
-      `  "title": "Short test title",`,
-      `  "subject": "${subject}",`,
+      `  "title": "Short crisp test title",`,
+      `  "subject": "${finalSubject}",`,
       `  "questions": [`,
       `    {`,
       `      "id": 1,`,
-      `      "topic": "Specific sub-topic (e.g., Deadlock / B+ Tree / TCP Congestion)",`,
-      `      "question": "Crisp interview/OA style MCQ question",`,
+      `      "topic": "Specific sub-topic name",`,
+      `      "question": "Clear, unambiguous MCQ question (include numerical/code/formula where appropriate)",`,
       `      "options": ["Option A", "Option B", "Option C", "Option D"],`,
       `      "correctIndex": 0,`,
-      `      "explanation": "1-2 sentence explanation of why this option is correct."`,
+      `      "explanation": "1-2 crisp sentences explaining the exact step/reason."`,
       `    }`,
       `  ]`,
       `}`,
-    ].join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     try {
       const out = await generateWithFallback({
         mode: "dsa",
-        maxTokens: 2000,
+        maxTokens: qCount > 10 ? 3200 : 2200,
         messages: [
           {
             role: "system",
             content:
-              "You create accurate GATE/SDE placement MCQ mock tests. Output strict valid JSON only.",
+              "You design accurate university quiz, mid-sem/end-sem, aptitude, and SDE placement MCQ mock tests. Output strict valid JSON only.",
           },
           { role: "user", content: prompt },
         ],
@@ -930,30 +1182,57 @@ router.post("/mock-tests/generate", async (req, res) => {
     }
   }
 
-  const questions = Array.isArray(parsed?.questions) ? parsed.questions : [];
-  if (!questions.length) {
-    return res.status(400).json({ error: "No valid `questions` array found." });
+  const rawQuestions = Array.isArray(parsed)
+    ? parsed
+    : Array.isArray(parsed?.questions)
+      ? parsed.questions
+      : [];
+
+  if (!rawQuestions.length) {
+    return res
+      .status(400)
+      .json({ error: "No valid `questions` array found in JSON." });
   }
 
-  const normalized = questions.map((q, i) => ({
-    id: q.id ?? i + 1,
-    topic: String(q.topic || subject),
-    question: String(q.question || "").trim(),
-    options: Array.isArray(q.options)
-      ? q.options.map(String)
-      : ["A", "B", "C", "D"],
-    correctIndex: Number(q.correctIndex) || 0,
-    explanation: String(q.explanation || ""),
-  }));
+  const normalized = rawQuestions
+    .map((q, i) => {
+      const text = String(
+        q.question || q.questionText || q.prompt || "",
+      ).trim();
+      if (!text) return null;
+      const options = Array.isArray(q.options || q.choices)
+        ? (q.options || q.choices).map(String)
+        : ["Option A", "Option B", "Option C", "Option D"];
+      return {
+        id: q.id ?? i + 1,
+        topic: String(q.topic || q.topicId || finalSubject),
+        question: text,
+        options,
+        correctIndex: resolveCorrectIndex(q, options),
+        explanation: String(q.explanation || q.solution || ""),
+      };
+    })
+    .filter(Boolean);
 
-  const targetSec = normalized.length * 90; // 1.5 min per MCQ
+  if (!normalized.length) {
+    return res
+      .status(400)
+      .json({ error: "Questions array had no readable question text." });
+  }
+
+  const targetSec = normalized.length * 90;
+  const resolvedSubject = parsed?.subject || parsed?.subjectId || finalSubject;
   const testRecord = await prisma.contest.create({
     data: {
       userId,
-      title: parsed.title || `${subject} Mock Test (${normalized.length}Q)`,
+      title:
+        parsed?.title ||
+        `${resolvedSubject} — ${examStyle} (${normalized.length}Q)`,
       topicsJson: {
         kind: "MOCK_TEST",
-        subject: parsed.subject || subject,
+        subject: resolvedSubject,
+        examStyle,
+        topicFocus: topicFocus.trim(),
         questions: normalized,
       },
       difficultyMix: { [difficulty]: normalized.length },
@@ -965,9 +1244,33 @@ router.post("/mock-tests/generate", async (req, res) => {
     mockTest: {
       id: testRecord.id,
       title: testRecord.title,
-      subject: parsed.subject || subject,
+      subject: resolvedSubject,
       totalTargetSec: targetSec,
       questions: normalized,
+    },
+  });
+});
+
+// 9b. GET /api/prep/hub/mock-tests/:testId — Reopen / Retake any past MCQ Mock Test
+router.get("/mock-tests/:testId", async (req, res) => {
+  const prisma = req.app.locals.prisma;
+  const record = await prisma.contest.findUnique({
+    where: { id: req.params.testId },
+  });
+  if (!record) return res.status(404).json({ error: "Mock test not found" });
+
+  const meta =
+    record.topicsJson && typeof record.topicsJson === "object"
+      ? record.topicsJson
+      : {};
+  res.json({
+    mockTest: {
+      id: record.id,
+      title: record.title,
+      subject: meta.subject || "CS Core",
+      totalTargetSec: record.totalTargetSec,
+      questions: Array.isArray(meta.questions) ? meta.questions : [],
+      previousSubmission: meta.submission || null,
     },
   });
 });
@@ -1122,6 +1425,159 @@ router.post("/mock-interviews/generate", async (req, res) => {
     res
       .status(502)
       .json({ error: `Mock interview generation failed: ${err.message}` });
+  }
+});
+
+// 12. POST /api/prep/hub/mock-interviews/import-json — Direct JSON Mock Interview Importer -> Voice Mirror
+router.post("/mock-interviews/import-json", async (req, res) => {
+  const prisma = req.app.locals.prisma;
+  const { rawJson, defaultLanguage = "en" } = req.body;
+
+  let parsed;
+  try {
+    const cleaned = String(rawJson || "")
+      .trim()
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/, "")
+      .trim();
+    parsed = typeof rawJson === "string" ? JSON.parse(cleaned) : rawJson;
+  } catch (e) {
+    return res.status(400).json({ error: `Invalid JSON syntax: ${e.message}` });
+  }
+
+  let incomingLessons = [];
+  if (Array.isArray(parsed?.courses)) {
+    incomingLessons = parsed.courses.flatMap((c) =>
+      (c.lessons || []).map((l) => ({
+        ...l,
+        language: l.language || c.language || defaultLanguage,
+      })),
+    );
+  } else if (Array.isArray(parsed?.lessons)) {
+    incomingLessons = parsed.lessons.map((l) => ({
+      ...l,
+      language: l.language || parsed.language || defaultLanguage,
+    }));
+  } else if (Array.isArray(parsed?.turns)) {
+    incomingLessons = [
+      { ...parsed, language: parsed.language || defaultLanguage },
+    ];
+  } else if (Array.isArray(parsed)) {
+    incomingLessons = parsed;
+  } else {
+    return res.status(400).json({
+      error:
+        "Expected { title, turns: [...] }, { lessons: [...] }, or { courses: [...] }.",
+    });
+  }
+
+  try {
+    const course = await prisma.commCourse.upsert({
+      where: { slug: "ai-mock-interviews-hub" },
+      create: {
+        slug: "ai-mock-interviews-hub",
+        title: "Unit 7: Personalized AI Mock Interviews",
+        language: defaultLanguage,
+        level: "Resume-Tailored Interview Simulator",
+        description:
+          "Custom spoken mock interviews generated from your target role and resume projects.",
+      },
+      update: {},
+    });
+
+    const baseCount = await prisma.commLesson.count({
+      where: { courseId: course.id },
+    });
+    let firstLesson = null;
+    let importedCount = 0;
+
+    for (let i = 0; i < incomingLessons.length; i++) {
+      const l = incomingLessons[i];
+      const rawTurns = Array.isArray(l.turns || l.turnsJson)
+        ? l.turns || l.turnsJson
+        : [];
+      const turns = rawTurns
+        .filter(
+          (t) =>
+            t &&
+            (t.speaker === "ai" || t.speaker === "user") &&
+            String(t.text || "").trim(),
+        )
+        .map((t) => ({
+          speaker: t.speaker,
+          text: String(t.text).trim(),
+          ...(t.hinglishHint
+            ? { hinglishHint: String(t.hinglishHint).trim() }
+            : {}),
+          ...(t.clozeText ? { clozeText: String(t.clozeText).trim() } : {}),
+          ...(t.clozeHint ? { clozeHint: String(t.clozeHint).trim() } : {}),
+          ...(Array.isArray(t.focusWords)
+            ? { focusWords: t.focusWords.map(String) }
+            : {}),
+          ...(t.tip ? { tip: String(t.tip).trim() } : {}),
+        }));
+
+      if (turns.length < 2 || !turns.some((t) => t.speaker === "user"))
+        continue;
+
+      const lang = l.language || defaultLanguage;
+      const slug = l.slug
+        ? slugify(l.slug, "mock-int")
+        : `mock-interview-${slugify(l.title, "round")}-${Date.now()}-${i}`;
+
+      const saved = await prisma.commLesson.upsert({
+        where: { slug },
+        create: {
+          slug,
+          courseId: course.id,
+          order: baseCount + i + 1,
+          title: String(
+            l.title || `Mock Interview ${baseCount + i + 1}`,
+          ).trim(),
+          category: "INTERVIEW",
+          difficulty: ["EASY", "MEDIUM", "HARD"].includes(
+            String(l.difficulty || "").toUpperCase(),
+          )
+            ? String(l.difficulty).toUpperCase()
+            : "HARD",
+          scenario: String(
+            l.scenario || l.title || "Personalized mock interview round",
+          ).trim(),
+          partnerRole: String(l.partnerRole || "Senior Interviewer").trim(),
+          userRole: String(l.userRole || "Candidate").trim(),
+          voiceName:
+            l.voiceName ||
+            (lang === "hi" ? "hi-IN-SwaraNeural" : "en-IN-PrabhatNeural"),
+          isCustom: true,
+          turnsJson: turns,
+        },
+        update: {
+          title: String(
+            l.title || `Mock Interview ${baseCount + i + 1}`,
+          ).trim(),
+          scenario: String(
+            l.scenario || l.title || "Personalized mock interview round",
+          ).trim(),
+          partnerRole: String(l.partnerRole || "Senior Interviewer").trim(),
+          turnsJson: turns,
+        },
+      });
+
+      if (!firstLesson) firstLesson = saved;
+      importedCount++;
+    }
+
+    if (!firstLesson) {
+      return res
+        .status(400)
+        .json({ error: "No valid interview turns found in JSON." });
+    }
+
+    res.json({ ok: true, course, lesson: firstLesson, importedCount });
+  } catch (err) {
+    res
+      .status(500)
+      .json({ error: `Mock interview JSON import failed: ${err.message}` });
   }
 });
 

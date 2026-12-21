@@ -23,14 +23,61 @@ function diffPill(d) {
   return "border-rose-500/40 bg-rose-500/15 text-rose-300";
 }
 
-const MCQ_SUBJECTS = [
-  "Operating Systems",
-  "DBMS & SQL",
-  "Computer Networks",
-  "DSA & Time Complexity",
-  "C++20 & STL",
-  "Machine Learning & Deep Learning",
-  "Full SDE Placement Mix (OS + DBMS + CN + DSA)",
+function cleanJsonString(raw) {
+  return String(raw || "")
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/, "")
+    .trim();
+}
+
+const MCQ_SUBJECT_GROUPS = [
+  {
+    group: "Aptitude & Placement OA",
+    items: [
+      "Quantitative Aptitude (Number System, P&C, Probability, Time & Work, Percentages)",
+      "Logical & Analytical Reasoning (Puzzles, Seating, Syllogisms, Blood Relations)",
+      "Verbal Ability & Reading Comprehension (Grammar, Para-jumbles, Vocabulary)",
+      "Data Interpretation & Quantitative Puzzles",
+      "C / C++ Output Prediction, Pointers & Debugging",
+    ],
+  },
+  {
+    group: "M.Tech 2nd Sem & AI/ML (Quizzes / Mid-Sem / End-Sem)",
+    items: [
+      "CS5202: Theory of Computation & Formal Languages (DFA, NFA, CFG, PDA, TM)",
+      "RM6201: Research Methodology & Applied Statistics (p-value, ANOVA, Hypothesis, Regression)",
+      "Machine Learning & Statistical Learning Theory",
+      "Deep Learning & Neural Networks (MLP, CNN, RNN, LSTM, GRU, Transformers)",
+      "Natural Language Processing (NLP) & Large Language Models",
+      "Advanced Algorithms & Complexity (NP-Completeness, Approximation, Randomized)",
+      "Distributed Systems & Cloud Computing",
+      "Information Security & Cryptography",
+    ],
+  },
+  {
+    group: "Core CS & SDE Placements",
+    items: [
+      "Operating Systems (Processes, Threads, Deadlock, Virtual Memory, Scheduling)",
+      "DBMS & SQL (Normalization, B+ Trees, Transactions, ACID, Concurrency)",
+      "Computer Networks (TCP/IP, Congestion Control, Routing, HTTP/DNS)",
+      "DSA & Time/Space Complexity Analysis",
+      "System Design & Scalable Backend (Caching, Sharding, Load Balancing, Queues)",
+      "OOP & Software Design Patterns (C++ / Java)",
+      "Full SDE Placement Mix (Aptitude + OS + DBMS + CN + DSA)",
+    ],
+  },
+  {
+    group: "Custom Subject / Course Code",
+    items: ["__CUSTOM__"],
+  },
+];
+
+const EXAM_STYLES = [
+  "Mid-Sem / End-Sem Quiz",
+  "Placement OA",
+  "Aptitude Speed Drill",
+  "GATE / Conceptual Deep-Dive",
 ];
 
 export default function MissionHubTab({
@@ -44,37 +91,45 @@ export default function MissionHubTab({
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState("");
   const [infoMsg, setInfoMsg] = useState("");
+  const [copiedKey, setCopiedKey] = useState("");
 
   // Daily Tasks & AI Brief
   const [newTask, setNewTask] = useState("");
   const [coachBrief, setCoachBrief] = useState("");
   const [briefBusy, setBriefBusy] = useState(false);
 
-  // DSA Contest Builder & Live Runner state
+  // DSA Contest Builder & JSON Import state
+  const [contestMode, setContestMode] = useState("generate"); // "generate" | "import"
   const [selectedModules, setSelectedModules] = useState([]);
   const [easyCount, setEasyCount] = useState(1);
   const [mediumCount, setMediumCount] = useState(2);
   const [hardCount, setHardCount] = useState(0);
   const [strategy, setStrategy] = useState("SMART_REVISION");
   const [contestTitle, setContestTitle] = useState("");
+  const [contestPromptHint, setContestPromptHint] = useState("Product-Based SDE OA: Arrays, Binary Search & DP (3 problems)");
+  const [contestRawJson, setContestRawJson] = useState("");
   const [creatingContest, setCreatingContest] = useState(false);
 
+  // Live DSA Contest Runner state
   const [activeContest, setActiveContest] = useState(null);
   const [contestProblems, setContestProblems] = useState([]);
   const [activeProbIdx, setActiveProbIdx] = useState(0);
   const [contestLang, setContestLang] = useState("cpp");
-  const [codeMap, setCodeMap] = useState({}); // { [slug]: code }
-  const [probTimeMap, setProbTimeMap] = useState({}); // { [slug]: sec }
+  const [codeMap, setCodeMap] = useState({});
+  const [probTimeMap, setProbTimeMap] = useState({});
   const [contestElapsed, setContestElapsed] = useState(0);
   const [contestRunning, setContestRunning] = useState(false);
   const [submittingProb, setSubmittingProb] = useState(false);
-  const [contestRuns, setContestRuns] = useState({}); // { [slug]: { passed, execResult } }
+  const [contestRuns, setContestRuns] = useState({});
   const [contestReport, setContestReport] = useState(null);
 
-  // Mock Test (MCQ) state
-  const [mcqSubject, setMcqSubject] = useState(MCQ_SUBJECTS[0]);
+  // MCQ Mock Test state
+  const [mcqSubject, setMcqSubject] = useState(MCQ_SUBJECT_GROUPS[0].items[0]);
+  const [mcqCustomSubject, setMcqCustomSubject] = useState("");
+  const [mcqTopicFocus, setMcqTopicFocus] = useState("");
+  const [mcqExamStyle, setMcqExamStyle] = useState(EXAM_STYLES[0]);
   const [mcqDiff, setMcqDiff] = useState("MEDIUM");
-  const [mcqCount, setMcqCount] = useState(5);
+  const [mcqCount, setMcqCount] = useState(10);
   const [mcqJsonMode, setMcqJsonMode] = useState(false);
   const [mcqRawJson, setMcqRawJson] = useState("");
   const [generatingMcq, setGeneratingMcq] = useState(false);
@@ -83,12 +138,14 @@ export default function MissionHubTab({
   const [mcqElapsed, setMcqElapsed] = useState(0);
   const [mcqResult, setMcqResult] = useState(null);
 
-  // Mock Interview Generator state
+  // Mock Interview Generator & JSON Import state
+  const [intMode, setIntMode] = useState("generate"); // "generate" | "import"
   const [intRole, setIntRole] = useState("Software Engineer (Backend & Applied AI)");
   const [intRound, setIntRound] = useState("Technical + Project Deep-Dive");
   const [intCompany, setIntCompany] = useState("Product-Based Tech Company");
   const [intResume, setIntResume] = useState("");
   const [intLang, setIntLang] = useState("en");
+  const [intRawJson, setIntRawJson] = useState("");
   const [generatingInt, setGeneratingInt] = useState(false);
 
   async function loadOverview() {
@@ -126,10 +183,193 @@ export default function MissionHubTab({
     return () => clearInterval(id);
   }, [activeMcq, mcqResult]);
 
+  // --- LIVE JSON VALIDATORS ---
+  const contestJsonPreview = useMemo(() => {
+    const raw = cleanJsonString(contestRawJson);
+    if (!raw) return null;
+    try {
+      const obj = JSON.parse(raw);
+      if (Array.isArray(obj?.problemSlugs) && obj.problemSlugs.length > 0 && !obj.problems) {
+        return { valid: true, title: obj.title || "Slug Contest", count: obj.problemSlugs.length, kind: "existing slugs" };
+      }
+      const list = Array.isArray(obj) ? obj : Array.isArray(obj?.problems) ? obj.problems : null;
+      if (!list || !list.length) return { error: "Missing non-empty `problems` or `problemSlugs` array." };
+      return { valid: true, title: obj.title || "Imported DSA Contest", count: list.length, kind: "executable problems" };
+    } catch (e) {
+      return { error: e.message };
+    }
+  }, [contestRawJson]);
+
+  const mcqJsonPreview = useMemo(() => {
+    const raw = cleanJsonString(mcqRawJson);
+    if (!raw) return null;
+    try {
+      const obj = JSON.parse(raw);
+      const qs = Array.isArray(obj) ? obj : Array.isArray(obj?.questions) ? obj.questions : null;
+      if (!qs || !qs.length) return { error: "Missing non-empty `questions` array." };
+      return { valid: true, title: obj.title || "Imported MCQ Mock Test", count: qs.length };
+    } catch (e) {
+      return { error: e.message };
+    }
+  }, [mcqRawJson]);
+
+  const intJsonPreview = useMemo(() => {
+    const raw = cleanJsonString(intRawJson);
+    if (!raw) return null;
+    try {
+      const obj = JSON.parse(raw);
+      if (Array.isArray(obj?.turns) && obj.turns.length >= 2) {
+        return { valid: true, title: obj.title || "Imported Mock Interview", lessons: 1, turns: obj.turns.length };
+      }
+      if (Array.isArray(obj?.lessons) && obj.lessons.length > 0) {
+        const turns = obj.lessons.reduce((a, l) => a + (l.turns?.length || 0), 0);
+        return { valid: true, title: obj.title || "Imported Interview Set", lessons: obj.lessons.length, turns };
+      }
+      if (Array.isArray(obj?.courses) && obj.courses.length > 0) {
+        const lessons = obj.courses.reduce((a, c) => a + (c.lessons?.length || 0), 0);
+        return { valid: true, title: obj.courses[0]?.title || "Imported Interview Course", lessons, turns: lessons * 6 };
+      }
+      return { error: "Expected `{ title, turns: [...] }`, `{ lessons: [...] }`, or `{ courses: [...] }`." };
+    } catch (e) {
+      return { error: e.message };
+    }
+  }, [intRawJson]);
+
+  // --- DYNAMIC READY-TO-USE EXTERNAL AI PROMPTS ---
+  async function copyPrompt(key, text) {
+    await navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(""), 2200);
+  }
+
+  function handleJsonFileRead(e, setter) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => setter(String(reader.result || ""));
+    reader.readAsText(file);
+  }
+
+  function buildDsaContestPrompt() {
+    return `Generate a PrepOS Timed C++20 DSA Contest as STRICT RAW JSON ONLY (no markdown prose, no comments).
+
+CONTEST GOAL: ${contestPromptHint.trim() || "Product-Based Company OA (3 Problems)"}
+DIFFICULTY MIX: ${easyCount} EASY, ${mediumCount} MEDIUM, ${hardCount} HARD
+
+CRITICAL HARNESS RULES:
+- PrepOS compiles \`#include <bits/stdc++.h> using namespace std;\` + \`starterCpp\` (with user's code) + \`harnessCpp\` using g++ -std=c++20.
+- \`starterCpp\` MUST define \`class Solution { public: ... };\`.
+- \`harnessCpp\` MUST define \`int main()\` that reads stdin, calls \`Solution\`, and prints the exact expected stdout (newline terminated).
+- Every problem MUST have 2 to 3 verified \`testCasesJson\` entries where \`input\` matches \`harnessCpp\` and \`expected\` matches stdout cleanly.
+
+OUTPUT EXACTLY THIS JSON SCHEMA:
+{
+  "title": "Contest Title (e.g. Amazon OA Drill)",
+  "totalTargetMin": 60,
+  "problems": [
+    {
+      "slug": "unique-kebab-case-slug",
+      "title": "Problem Title",
+      "difficulty": "MEDIUM",
+      "targetMinutes": 20,
+      "companyTags": ["Amazon", "Google"],
+      "statement": "Full problem statement with constraints and sample input/output.",
+      "starterCpp": "class Solution {\\npublic:\\n    int solve(vector<int>& nums) {\\n        \\n    }\\n};",
+      "harnessCpp": "int main() {\\n    ios::sync_with_stdio(false); cin.tie(nullptr);\\n    int n; if (!(cin >> n)) return 0;\\n    vector<int> a(n); for (int i = 0; i < n; i++) cin >> a[i];\\n    Solution sol;\\n    cout << sol.solve(a) << \\"\\\\n\\";\\n    return 0;\\n}",
+      "testCasesJson": [
+        { "input": "4\\n1 2 3 4\\n", "expected": "10" },
+        { "input": "3\\n-1 5 2\\n", "expected": "6" }
+      ],
+      "hintsJson": [
+        "Hint 1: Pattern observation",
+        "Hint 2: Data structure choice",
+        "Hint 3: Optimal complexity"
+      ]
+    }
+  ]
+}`;
+  }
+
+  function buildMcqPrompt() {
+    const subj = mcqSubject === "__CUSTOM__" ? mcqCustomSubject.trim() || "[YOUR SUBJECT / COURSE CODE]" : mcqSubject;
+    return `Generate a PrepOS MCQ Mock Test as STRICT RAW JSON ONLY (no markdown prose, no comments).
+
+EXAM STYLE: ${mcqExamStyle}
+SUBJECT: ${subj}
+SPECIFIC TOPICS / SYLLABUS: ${mcqTopicFocus.trim() || "Cover high-yield exam & interview topics across this subject"}
+DIFFICULTY: ${mcqDiff}
+QUESTIONS COUNT: ${mcqCount}
+
+RULES:
+- Include conceptual, numerical, and trick/debugging MCQs appropriate for ${mcqExamStyle}.
+- Every question MUST have exactly 4 distinct options and a 0-based \`correctIndex\` (0, 1, 2, or 3).
+- Give a crisp 1-2 sentence \`explanation\` with formula/reasoning.
+
+OUTPUT EXACTLY THIS JSON SCHEMA:
+{
+  "title": "${subj} — ${mcqExamStyle} (${mcqCount}Q)",
+  "subject": "${subj}",
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Exact sub-topic",
+      "question": "Clear question text",
+      "options": ["Option A", "Option B", "Option C", "Option D"],
+      "correctIndex": 0,
+      "explanation": "Concise explanation of why the answer is correct."
+    }
+  ]
+}`;
+  }
+
+  function buildInterviewPrompt() {
+    const voiceId = intLang === "hi" ? "hi-IN-SwaraNeural" : "en-IN-PrabhatNeural";
+    return `Generate a PrepOS Spoken Mock Interview as STRICT RAW JSON ONLY (no markdown prose, no comments).
+
+TARGET ROLE: ${intRole}
+COMPANY STYLE: ${intCompany}
+ROUND TYPE: ${intRound}
+LANGUAGE: ${intLang} (${intLang === "hi" ? "Natural polite Hindi Devanagari in text, Roman-Hindi in hinglishHint" : "Natural spoken English in text, simple Hinglish meaning in hinglishHint"})
+RESUME / PROJECT HIGHLIGHTS:
+${intResume.trim() || "M.Tech CSE student at IIT Patna; built AutoGrader/PrepOS (WSL2 C++ sandbox, Express/Prisma/PostgreSQL, FastAPI voice AI), Gate Guide AI (2,200+ PYQs), PyTorch MLP/LSTM/GRU projects, React Native internship."}
+
+RULES:
+- Generate 8 strictly alternating turns (4 interviewer questions + 4 strong candidate answers): ai, user, ai, user, ai, user, ai, user.
+- Every "user" line should be natural, confident, and speakable in 15-28 words (no robotic essays).
+- Include \`clozeText\` (2-3 key phrases replaced with ___), \`clozeHint\`, \`focusWords\`, and 1 delivery \`tip\` on every "user" turn.
+
+OUTPUT EXACTLY THIS JSON SCHEMA:
+{
+  "title": "Mock Interview: ${intRound} (${intCompany})",
+  "language": "${intLang}",
+  "difficulty": "HARD",
+  "scenario": "1-sentence interview round setting.",
+  "partnerRole": "Senior Interviewer",
+  "userRole": "Candidate",
+  "voiceName": "${voiceId}",
+  "turns": [
+    {
+      "speaker": "ai",
+      "text": "Interviewer question grounded in the candidate's resume/role.",
+      "hinglishHint": "Simple Hinglish meaning."
+    },
+    {
+      "speaker": "user",
+      "text": "Strong, concrete spoken answer with metrics/trade-offs.",
+      "hinglishHint": "Simple Hinglish meaning.",
+      "clozeText": "Same line with 2-3 key phrases replaced by ___.",
+      "clozeHint": "Short cue for Stage 2 fill-in-the-blanks.",
+      "focusWords": ["architecture", "latency", "trade-off"],
+      "tip": "1 crisp pacing or interview delivery tip."
+    }
+  ]
+}`;
+  }
+
+  // --- OVERVIEW ACTIONS ---
   async function handleToggleMission(field) {
     if (!overview) return;
-    const nextVal = !overview.todayMission[field];
-    await hubApi.updateMission({ [field]: nextVal });
+    await hubApi.updateMission({ [field]: !overview.todayMission[field] });
     await loadOverview();
     if (onActivityDone) onActivityDone();
   }
@@ -204,34 +444,43 @@ export default function MissionHubTab({
     );
   }
 
+  function launchContestArena(data) {
+    const initCodes = {};
+    (data.problems || []).forEach((p) => {
+      initCodes[p.slug] = p.starterCpp || "";
+    });
+    setActiveContest(data.contest);
+    setContestProblems(data.problems || []);
+    setActiveProbIdx(0);
+    setCodeMap(initCodes);
+    setProbTimeMap({});
+    setContestRuns({});
+    setContestElapsed(0);
+    setContestRunning(true);
+    setContestReport(null);
+    setSubTab("contest");
+  }
+
   async function handleStartContest(e) {
     e.preventDefault();
     setCreatingContest(true);
     setErrorMsg("");
-    setContestReport(null);
     try {
-      const data = await hubApi.generateContest({
-        title: contestTitle,
-        moduleSlugs: selectedModules,
-        easyCount,
-        mediumCount,
-        hardCount,
-        strategy,
-      });
-      const initCodes = {};
-      (data.problems || []).forEach((p) => {
-        initCodes[p.slug] = p.starterCpp || "";
-      });
-      setActiveContest(data.contest);
-      setContestProblems(data.problems || []);
-      setActiveProbIdx(0);
-      setCodeMap(initCodes);
-      setProbTimeMap({});
-      setContestRuns({});
-      setContestElapsed(0);
-      setContestRunning(true);
-      setSubTab("contest");
+      const data =
+        contestMode === "import"
+          ? await hubApi.importContestJson(contestRawJson)
+          : await hubApi.generateContest({
+              title: contestTitle,
+              moduleSlugs: selectedModules,
+              easyCount,
+              mediumCount,
+              hardCount,
+              strategy,
+            });
+      if (contestMode === "import") setContestRawJson("");
+      launchContestArena(data);
       await loadOverview();
+      if (onActivityDone) onActivityDone();
     } catch (err) {
       setErrorMsg(err?.response?.data?.error || err.message);
     } finally {
@@ -313,7 +562,10 @@ export default function MissionHubTab({
     setMcqResult(null);
     try {
       const data = await hubApi.generateMockTest({
-        subject: mcqSubject,
+        subject: mcqSubject === "__CUSTOM__" ? "Custom Subject" : mcqSubject,
+        customSubject: mcqSubject === "__CUSTOM__" ? mcqCustomSubject : "",
+        topicFocus: mcqTopicFocus,
+        examStyle: mcqExamStyle,
         difficulty: mcqDiff,
         count: mcqCount,
         rawJson: mcqJsonMode ? mcqRawJson : "",
@@ -326,6 +578,20 @@ export default function MissionHubTab({
       setErrorMsg(err?.response?.data?.error || err.message);
     } finally {
       setGeneratingMcq(false);
+    }
+  }
+
+  async function handleReopenMockTest(testId) {
+    setErrorMsg("");
+    try {
+      const data = await hubApi.getMockTest(testId);
+      setActiveMcq(data.mockTest);
+      setMcqAnswers({});
+      setMcqElapsed(0);
+      setMcqResult(null);
+      setSubTab("mocks");
+    } catch (err) {
+      setErrorMsg(err?.response?.data?.error || err.message);
     }
   }
 
@@ -344,19 +610,23 @@ export default function MissionHubTab({
     }
   }
 
-  // --- MOCK INTERVIEW HANDLER ---
-  async function handleGenerateMockInterview(e) {
+  // --- MOCK INTERVIEW HANDLER (AI OR JSON IMPORT) ---
+  async function handleLaunchMockInterview(e) {
     e.preventDefault();
     setGeneratingInt(true);
     setErrorMsg("");
     try {
-      const res = await hubApi.generateMockInterview({
-        role: intRole,
-        roundType: intRound,
-        company: intCompany,
-        resumeHighlights: intResume,
-        language: intLang,
-      });
+      const res =
+        intMode === "import"
+          ? await hubApi.importMockInterviewJson({ rawJson: intRawJson, defaultLanguage: intLang })
+          : await hubApi.generateMockInterview({
+              role: intRole,
+              roundType: intRound,
+              company: intCompany,
+              resumeHighlights: intResume,
+              language: intLang,
+            });
+      if (intMode === "import") setIntRawJson("");
       setInfoMsg(`Mock Interview "${res.lesson.title}" ready — launching Voice Mirror!`);
       await loadOverview();
       if (onLaunchInterviewLesson && res.lesson?.id) {
@@ -395,7 +665,7 @@ export default function MissionHubTab({
           {[
             ["overview", "🏠 Home & Daily Missions"],
             ["contest", `⚡ DSA Revision Contest${activeContest && !contestReport ? " (Live)" : ""}`],
-            ["mocks", "🎯 Placement Tests & Mock Interviews"],
+            ["mocks", "🎯 Quizzes, Aptitude & Mock Interviews"],
           ].map(([key, label]) => (
             <button
               key={key}
@@ -449,7 +719,10 @@ export default function MissionHubTab({
 
               <div>
                 <h2 className="text-xl font-bold text-white">
-                  {getGreeting()}, Azim — {coreDoneCount === 3 ? "All 3 Core Missions Crushed! 🏆" : `${3 - coreDoneCount} Core Mission(s) Left Today`}
+                  {getGreeting()}, Azim —{" "}
+                  {coreDoneCount === 3
+                    ? "All 3 Core Missions Crushed! 🏆"
+                    : `${3 - coreDoneCount} Core Mission(s) Left Today`}
                 </h2>
                 <p className="mt-1 text-xs text-gray-300">
                   Daily consistency beats weekend cramming. Complete your DSA, Voice, and Book targets to keep your chain alive.
@@ -474,7 +747,7 @@ export default function MissionHubTab({
                   onClick={() => setSubTab("mocks")}
                   className="rounded-lg border border-emerald-500/50 bg-emerald-600/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-600/25"
                 >
-                  🎯 Mock Test / Interview
+                  🎯 Quiz / Aptitude / Mock Interview
                 </button>
                 {overview.streak.freezesLeft > 0 && (
                   <button
@@ -493,7 +766,6 @@ export default function MissionHubTab({
               )}
             </div>
 
-            {/* Right: 7-Day Activity Strip + Readiness Meter */}
             <div className="flex flex-col justify-between gap-3 rounded-xl border border-gray-800 bg-gray-950/80 p-4">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
@@ -539,7 +811,6 @@ export default function MissionHubTab({
 
           {/* 4-Pillar Live Progress Cards */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {/* DSA Card */}
             <div className="flex flex-col justify-between space-y-3 rounded-xl border border-gray-800 bg-gray-900 p-4">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
@@ -575,7 +846,6 @@ export default function MissionHubTab({
               </button>
             </div>
 
-            {/* Voice Mirror Card */}
             <div className="flex flex-col justify-between space-y-3 rounded-xl border border-gray-800 bg-gray-900 p-4">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
@@ -605,7 +875,6 @@ export default function MissionHubTab({
               </button>
             </div>
 
-            {/* Book Reading Card */}
             <div className="flex flex-col justify-between space-y-3 rounded-xl border border-gray-800 bg-gray-900 p-4">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
@@ -633,7 +902,6 @@ export default function MissionHubTab({
               </button>
             </div>
 
-            {/* Video Hub Card */}
             <div className="flex flex-col justify-between space-y-3 rounded-xl border border-gray-800 bg-gray-900 p-4">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
@@ -663,9 +931,8 @@ export default function MissionHubTab({
             </div>
           </div>
 
-          {/* 50/50 Split: Today's Checklist + Custom Goals | Upcoming Missions Queue */}
+          {/* 50/50 Split: Today's Checklist + Custom Goals | Upcoming Missions & Recent Tests */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            {/* Left: Today's Core Missions & Custom Daily Goals */}
             <div className="space-y-3 rounded-xl border border-gray-800 bg-gray-900 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
                 <h3 className="text-sm font-bold text-white">Today&apos;s Mission Checklist</h3>
@@ -720,14 +987,13 @@ export default function MissionHubTab({
                 })}
               </div>
 
-              {/* Personal Custom Tasks */}
               <div className="space-y-2 border-t border-gray-800 pt-3">
                 <span className="text-xs font-semibold text-gray-300">Personal Study Goals</span>
                 <form onSubmit={handleAddCustomTask} className="flex gap-2">
                   <input
                     value={newTask}
                     onChange={(e) => setNewTask(e.target.value)}
-                    placeholder="Add custom goal (e.g., Revise DBMS Normalization, Push DP to GitHub)..."
+                    placeholder="Add custom goal (e.g., CS5202 Mid-Sem Quiz, Quant Aptitude drill)..."
                     className="flex-1 rounded-lg border border-gray-700 bg-gray-950 px-3 py-1.5 text-xs text-gray-100"
                   />
                   <button
@@ -767,13 +1033,12 @@ export default function MissionHubTab({
               </div>
             </div>
 
-            {/* Right: Upcoming Missions Queue + Recent Contests */}
             <div className="space-y-4">
               <div className="space-y-2.5 rounded-xl border border-gray-800 bg-gray-900 p-4">
                 <h3 className="text-sm font-bold text-white">Upcoming Recommended Missions</h3>
                 {overview.upcomingMissions.length === 0 ? (
                   <p className="text-xs text-emerald-400">
-                    All daily missions done! Run a Mock Contest or Interview to level up faster.
+                    All daily missions done! Launch a Contest, Aptitude Quiz, or Mock Interview to level up faster.
                   </p>
                 ) : (
                   overview.upcomingMissions.map((m) => (
@@ -803,10 +1068,9 @@ export default function MissionHubTab({
                 )}
               </div>
 
-              {/* Recent Contests & Mock Tests */}
               <div className="space-y-2 rounded-xl border border-gray-800 bg-gray-900 p-4 text-xs">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-white">Recent Contests &amp; Tests</h3>
+                  <h3 className="text-sm font-bold text-white">Recent Contests &amp; Mock Tests</h3>
                   <button
                     onClick={() => setSubTab("contest")}
                     className="text-[11px] text-blue-400 underline"
@@ -840,20 +1104,23 @@ export default function MissionHubTab({
                         </button>
                       </div>
                     ))}
-                    {overview.recentMockTests.slice(0, 3).map((t) => (
+                    {overview.recentMockTests.slice(0, 4).map((t) => (
                       <div
                         key={t.id}
                         className="flex items-center justify-between rounded-lg border border-gray-800 bg-gray-950 px-3 py-2"
                       >
-                        <div>
-                          <p className="font-semibold text-gray-100">{t.title}</p>
+                        <div className="min-w-0 pr-2">
+                          <p className="truncate font-semibold text-gray-100">{t.title}</p>
                           <p className="text-[11px] text-gray-400">
-                            MCQ · {t.subject}
+                            MCQ · {t.subject} {t.score !== null ? `· Last: ${t.score}/${t.totalQuestions}` : ""}
                           </p>
                         </div>
-                        <span className="font-bold text-emerald-400">
-                          {t.score !== null ? `${t.score}/${t.totalQuestions}` : "Started"}
-                        </span>
+                        <button
+                          onClick={() => handleReopenMockTest(t.id)}
+                          className="shrink-0 rounded border border-gray-700 px-2.5 py-1 text-[11px] text-emerald-300 hover:bg-gray-800"
+                        >
+                          Retake
+                        </button>
                       </div>
                     ))}
                   </div>
@@ -864,7 +1131,7 @@ export default function MissionHubTab({
         </div>
       )}
 
-      {/* ==================== SUB-TAB 2: DYNAMIC DSA REVISION CONTEST ==================== */}
+      {/* ==================== SUB-TAB 2: DYNAMIC DSA CONTEST (AI OR DIRECT JSON) ==================== */}
       {subTab === "contest" && (
         <div className="space-y-4">
           {!activeContest ? (
@@ -872,109 +1139,194 @@ export default function MissionHubTab({
               onSubmit={handleStartContest}
               className="space-y-4 rounded-xl border border-gray-800 bg-gray-900 p-5 text-xs"
             >
-              <div>
-                <h3 className="text-base font-bold text-white">
-                  Generate Dynamic Weekly AI Revision Contest
-                </h3>
-                <p className="text-gray-400">
-                  Simulate real Online Assessment (OA) pressure with dynamic timers and Overtime tracking.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <label className="mb-1 block text-gray-400">Contest Name (optional)</label>
-                  <input
-                    value={contestTitle}
-                    onChange={(e) => setContestTitle(e.target.value)}
-                    placeholder="e.g., Sunday Amazon OA Drill"
-                    className="w-full rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-gray-100"
-                  />
+                  <h3 className="text-base font-bold text-white">
+                    Dynamic DSA Revision Contest &amp; JSON OA Importer
+                  </h3>
+                  <p className="text-gray-400">
+                    Generate from your Striver A2Z sheet OR paste custom OA problems directly from Gemini / GPT / Claude.
+                  </p>
                 </div>
-                <div>
-                  <label className="mb-1 block text-gray-400">Selection Strategy</label>
-                  <select
-                    value={strategy}
-                    onChange={(e) => setStrategy(e.target.value)}
-                    className="w-full rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-gray-100"
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setContestMode("generate")}
+                    className={`rounded-lg border px-3 py-1.5 font-semibold ${
+                      contestMode === "generate"
+                        ? "border-blue-500 bg-blue-600 text-white"
+                        : "border-gray-700 text-gray-300 hover:bg-gray-800"
+                    }`}
                   >
-                    <option value="SMART_REVISION">Smart Revision (Weak Confidence + Unsolved First)</option>
-                    <option value="UNSOLVED_FIRST">Brand New Unsolved Problems First</option>
-                    <option value="RANDOM">Pure Random Mix</option>
-                  </select>
+                    ⚡ Smart Generate
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setContestMode("import")}
+                    className={`rounded-lg border px-3 py-1.5 font-semibold ${
+                      contestMode === "import"
+                        ? "border-emerald-500 bg-emerald-600 text-white"
+                        : "border-gray-700 text-gray-300 hover:bg-gray-800"
+                    }`}
+                  >
+                    📥 Import Contest JSON
+                  </button>
                 </div>
               </div>
 
-              {/* Difficulty Mix */}
-              <div className="grid grid-cols-3 gap-3">
-                {[
-                  ["Easy Questions", easyCount, setEasyCount, "text-emerald-300"],
-                  ["Medium Questions", mediumCount, setMediumCount, "text-amber-300"],
-                  ["Hard Questions", hardCount, setHardCount, "text-rose-300"],
-                ].map(([label, val, setter, color]) => (
-                  <div key={label} className="rounded-lg border border-gray-800 bg-gray-950 p-3">
-                    <label className={`block font-semibold ${color}`}>{label}</label>
-                    <input
-                      type="number"
-                      min={0}
-                      max={4}
-                      value={val}
-                      onChange={(e) => setter(Number(e.target.value) || 0)}
-                      className="mt-1.5 w-full rounded border border-gray-700 bg-gray-900 px-2.5 py-1.5 text-sm font-bold text-white"
-                    />
+              {contestMode === "generate" ? (
+                <>
+                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                    <div>
+                      <label className="mb-1 block text-gray-400">Contest Name (optional)</label>
+                      <input
+                        value={contestTitle}
+                        onChange={(e) => setContestTitle(e.target.value)}
+                        placeholder="e.g., Sunday Amazon OA Drill"
+                        className="w-full rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-gray-100"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-gray-400">Selection Strategy</label>
+                      <select
+                        value={strategy}
+                        onChange={(e) => setStrategy(e.target.value)}
+                        className="w-full rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-gray-100"
+                      >
+                        <option value="SMART_REVISION">Smart Revision (Weak Confidence + Unsolved First)</option>
+                        <option value="UNSOLVED_FIRST">Brand New Unsolved Problems First</option>
+                        <option value="RANDOM">Pure Random Mix</option>
+                      </select>
+                    </div>
                   </div>
-                ))}
-              </div>
 
-              {/* Topic Multi-Select */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-gray-300">
-                    Filter Topics (leave unselected for ALL 12 Striver Modules)
-                  </span>
-                  {selectedModules.length > 0 && (
+                  <div className="grid grid-cols-3 gap-3">
+                    {[
+                      ["Easy Questions", easyCount, setEasyCount, "text-emerald-300"],
+                      ["Medium Questions", mediumCount, setMediumCount, "text-amber-300"],
+                      ["Hard Questions", hardCount, setHardCount, "text-rose-300"],
+                    ].map(([label, val, setter, color]) => (
+                      <div key={label} className="rounded-lg border border-gray-800 bg-gray-950 p-3">
+                        <label className={`block font-semibold ${color}`}>{label}</label>
+                        <input
+                          type="number"
+                          min={0}
+                          max={4}
+                          value={val}
+                          onChange={(e) => setter(Number(e.target.value) || 0)}
+                          className="mt-1.5 w-full rounded border border-gray-700 bg-gray-900 px-2.5 py-1.5 text-sm font-bold text-white"
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-gray-300">
+                        Filter Topics (leave unselected for ALL Modules)
+                      </span>
+                      {selectedModules.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedModules([])}
+                          className="text-blue-400 underline"
+                        >
+                          Clear ({selectedModules.length})
+                        </button>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(overview?.modules || []).map((m) => {
+                        const picked = selectedModules.includes(m.slug);
+                        return (
+                          <button
+                            key={m.id}
+                            type="button"
+                            onClick={() => toggleModule(m.slug)}
+                            className={`rounded-lg border px-2.5 py-1.5 text-[11px] transition ${
+                              picked
+                                ? "border-blue-500 bg-blue-600/25 font-semibold text-blue-200"
+                                : "border-gray-800 bg-gray-950 text-gray-300 hover:border-gray-700"
+                            }`}
+                          >
+                            {m.title} ({m.solvedCount}/{m.problemCount})
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={creatingContest || easyCount + mediumCount + hardCount === 0}
+                    className="rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-40"
+                  >
+                    {creatingContest ? "Building Contest..." : "⚡ Launch Timed Contest Arena"}
+                  </button>
+                </>
+              ) : (
+                /* DIRECT DSA CONTEST JSON IMPORT */
+                <div className="space-y-3">
+                  <div className="grid grid-cols-1 gap-2 md:grid-cols-[1fr_auto_auto]">
+                    <input
+                      value={contestPromptHint}
+                      onChange={(e) => setContestPromptHint(e.target.value)}
+                      placeholder="Prompt goal (e.g., Google OA: Graphs + Trees, 3 problems)"
+                      className="rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-gray-100"
+                    />
                     <button
                       type="button"
-                      onClick={() => setSelectedModules([])}
-                      className="text-blue-400 underline"
+                      onClick={() => copyPrompt("dsa", buildDsaContestPrompt())}
+                      className="rounded-lg border border-blue-500/50 bg-blue-600/20 px-3 py-2 font-semibold text-blue-200 hover:bg-blue-600/30"
                     >
-                      Clear ({selectedModules.length})
+                      {copiedKey === "dsa" ? "✓ Prompt Copied!" : "📋 Copy Ready DSA Prompt"}
                     </button>
-                  )}
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {(overview?.modules || []).map((m) => {
-                    const picked = selectedModules.includes(m.slug);
-                    return (
-                      <button
-                        key={m.id}
-                        type="button"
-                        onClick={() => toggleModule(m.slug)}
-                        className={`rounded-lg border px-2.5 py-1.5 text-[11px] transition ${
-                          picked
-                            ? "border-blue-500 bg-blue-600/25 font-semibold text-blue-200"
-                            : "border-gray-800 bg-gray-950 text-gray-300 hover:border-gray-700"
-                        }`}
-                      >
-                        {m.title} ({m.solvedCount}/{m.problemCount})
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+                    <label className="cursor-pointer rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-center text-gray-200 hover:bg-gray-800">
+                      📁 Upload .json
+                      <input
+                        type="file"
+                        accept=".json,application/json"
+                        onChange={(e) => handleJsonFileRead(e, setContestRawJson)}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
 
-              <button
-                type="submit"
-                disabled={creatingContest || easyCount + mediumCount + hardCount === 0}
-                className="rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-40"
-              >
-                {creatingContest ? "Building Contest..." : "⚡ Launch Timed Contest Arena"}
-              </button>
+                  <textarea
+                    rows={8}
+                    spellCheck={false}
+                    value={contestRawJson}
+                    onChange={(e) => setContestRawJson(e.target.value)}
+                    placeholder='Paste JSON from Gemini / ChatGPT / Claude here: { "title": "Amazon OA", "problems": [{ "title": "...", "difficulty": "MEDIUM", "statement": "...", "starterCpp": "...", "harnessCpp": "...", "testCasesJson": [...] }] }'
+                    className="w-full rounded-lg border border-gray-700 bg-gray-950 p-3 font-mono text-[11px] text-emerald-200 focus:border-emerald-500 focus:outline-none"
+                  />
+
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="text-[11px]">
+                      {contestJsonPreview?.valid && (
+                        <span className="text-emerald-400">
+                          ✓ Valid JSON: <b>{contestJsonPreview.title}</b> ({contestJsonPreview.count}{" "}
+                          {contestJsonPreview.kind})
+                        </span>
+                      )}
+                      {contestJsonPreview?.error && (
+                        <span className="text-rose-400">✗ JSON Error: {contestJsonPreview.error}</span>
+                      )}
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={creatingContest || !contestJsonPreview?.valid}
+                      className="rounded-lg bg-emerald-600 px-5 py-2 font-bold text-white hover:bg-emerald-500 disabled:opacity-40"
+                    >
+                      {creatingContest ? "Seeding & Launching..." : "⚡ Seed Problems & Launch Contest"}
+                    </button>
+                  </div>
+                </div>
+              )}
             </form>
           ) : (
             /* LIVE CONTEST ARENA (40% Left Statement | 60% Right Editor + Bottom Output) */
             <div className="space-y-3">
-              {/* Arena Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-500/40 bg-gray-900 px-4 py-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-bold text-white">{activeContest.title}</span>
@@ -1038,7 +1390,6 @@ export default function MissionHubTab({
                 </div>
               </div>
 
-              {/* Post-Contest Analytics Report */}
               {contestReport && (
                 <div className="space-y-2 rounded-xl border border-emerald-500/40 bg-emerald-950/20 p-4 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1055,7 +1406,6 @@ export default function MissionHubTab({
                 </div>
               )}
 
-              {/* 40% Statement / 60% Code Editor */}
               {currentContestProb && (
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-10">
                   <div className="h-[68vh] space-y-3 overflow-y-auto rounded-xl border border-gray-800 bg-gray-900 p-4 lg:col-span-4">
@@ -1096,7 +1446,7 @@ export default function MissionHubTab({
                         disabled={submittingProb}
                         className="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
                       >
-                        {submittingProb ? "Testing..." : "▶ Submit Q" + (activeProbIdx + 1) + " (Ctrl+Enter)"}
+                        {submittingProb ? "Testing..." : `▶ Submit Q${activeProbIdx + 1} (Ctrl+Enter)`}
                       </button>
                     </div>
 
@@ -1109,7 +1459,6 @@ export default function MissionHubTab({
                       language={contestLang}
                     />
 
-                    {/* Contest Result Box */}
                     {contestRuns[currentContestProb.slug]?.execResult && (
                       <div className="max-h-36 overflow-y-auto rounded-lg border border-gray-800 bg-gray-950 p-2.5 font-mono text-xs">
                         {contestRuns[currentContestProb.slug].execResult.compileError ? (
@@ -1152,15 +1501,19 @@ export default function MissionHubTab({
         </div>
       )}
 
-      {/* ==================== SUB-TAB 3: CS MOCK TESTS & SPOKEN MOCK INTERVIEWS ==================== */}
+      {/* ==================== SUB-TAB 3: QUIZZES, APTITUDE, 2ND SEM & MOCK INTERVIEWS ==================== */}
       {subTab === "mocks" && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          {/* LEFT: CS Core Placement MCQ Mock Test */}
+          {/* LEFT: Aptitude, 2nd Sem & Placement MCQ Mock Test */}
           <div className="space-y-3 rounded-xl border border-gray-800 bg-gray-900 p-4 text-xs">
             <div className="flex items-center justify-between border-b border-gray-800 pb-2">
               <div>
-                <h3 className="text-sm font-bold text-white">📝 CS Placement MCQ Mock Test</h3>
-                <p className="text-[11px] text-gray-400">OS, DBMS, CN, C++, DSA, ML/DL timed quizzes</p>
+                <h3 className="text-sm font-bold text-white">
+                  📝 Aptitude, 2nd Sem &amp; CS MCQ Mock Tests
+                </h3>
+                <p className="text-[11px] text-gray-400">
+                  Quizzes, Mid-Sem / End-Sem, Quant/Reasoning, Core CS + Direct JSON Import
+                </p>
               </div>
               {activeMcq && (
                 <button
@@ -1177,7 +1530,7 @@ export default function MissionHubTab({
 
             {!activeMcq ? (
               <form onSubmit={handleGenerateMcq} className="space-y-3">
-                <div className="flex gap-1.5">
+                <div className="flex flex-wrap gap-1.5">
                   <button
                     type="button"
                     onClick={() => setMcqJsonMode(false)}
@@ -1194,66 +1547,135 @@ export default function MissionHubTab({
                       mcqJsonMode ? "border-emerald-500 bg-emerald-600 text-white" : "border-gray-700 text-gray-400"
                     }`}
                   >
-                    📥 Import JSON (External AI)
+                    📥 Import MCQ JSON (External AI)
                   </button>
                 </div>
 
+                {/* Shared Subject / Exam Style / Syllabus controls (power BOTH AI Generator and Copy Prompt!) */}
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  <select
+                    value={mcqSubject}
+                    onChange={(e) => setMcqSubject(e.target.value)}
+                    className="rounded-lg border border-gray-700 bg-gray-950 px-2.5 py-2 text-gray-100 sm:col-span-3"
+                  >
+                    {MCQ_SUBJECT_GROUPS.map((g) => (
+                      <optgroup key={g.group} label={g.group}>
+                        {g.items.map((item) => (
+                          <option key={item} value={item}>
+                            {item === "__CUSTOM__" ? "➕ Custom Subject / 2nd Sem Course Code..." : item}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
+
+                  {mcqSubject === "__CUSTOM__" && (
+                    <input
+                      value={mcqCustomSubject}
+                      onChange={(e) => setMcqCustomSubject(e.target.value)}
+                      placeholder="Enter subject / course code (e.g., CS5205 Compiler Design)"
+                      className="rounded-lg border border-blue-500/50 bg-gray-950 px-3 py-2 text-gray-100 sm:col-span-3"
+                    />
+                  )}
+
+                  <input
+                    value={mcqTopicFocus}
+                    onChange={(e) => setMcqTopicFocus(e.target.value)}
+                    placeholder="Specific syllabus topics for quiz/mid-sem (optional, e.g., Pumping Lemma, PDA, CFG)..."
+                    className="rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-gray-100 sm:col-span-3"
+                  />
+
+                  <select
+                    value={mcqExamStyle}
+                    onChange={(e) => setMcqExamStyle(e.target.value)}
+                    className="rounded-lg border border-gray-700 bg-gray-950 px-2.5 py-2 text-gray-100"
+                  >
+                    {EXAM_STYLES.map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    value={mcqDiff}
+                    onChange={(e) => setMcqDiff(e.target.value)}
+                    className="rounded-lg border border-gray-700 bg-gray-950 px-2.5 py-2 text-gray-100"
+                  >
+                    <option value="EASY">EASY</option>
+                    <option value="MEDIUM">MEDIUM</option>
+                    <option value="HARD">HARD</option>
+                  </select>
+
+                  <select
+                    value={mcqCount}
+                    onChange={(e) => setMcqCount(Number(e.target.value))}
+                    className="rounded-lg border border-gray-700 bg-gray-950 px-2.5 py-2 text-gray-100"
+                  >
+                    <option value={5}>5 Questions</option>
+                    <option value={10}>10 Questions</option>
+                    <option value={15}>15 Questions</option>
+                    <option value={20}>20 Questions</option>
+                  </select>
+                </div>
+
                 {!mcqJsonMode ? (
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                    <select
-                      value={mcqSubject}
-                      onChange={(e) => setMcqSubject(e.target.value)}
-                      className="rounded-lg border border-gray-700 bg-gray-950 px-2.5 py-2 text-gray-100 sm:col-span-3"
-                    >
-                      {MCQ_SUBJECTS.map((s) => (
-                        <option key={s} value={s}>
-                          {s}
-                        </option>
-                      ))}
-                    </select>
-                    <select
-                      value={mcqDiff}
-                      onChange={(e) => setMcqDiff(e.target.value)}
-                      className="rounded-lg border border-gray-700 bg-gray-950 px-2.5 py-2 text-gray-100"
-                    >
-                      <option value="EASY">EASY</option>
-                      <option value="MEDIUM">MEDIUM</option>
-                      <option value="HARD">HARD</option>
-                    </select>
-                    <select
-                      value={mcqCount}
-                      onChange={(e) => setMcqCount(Number(e.target.value))}
-                      className="rounded-lg border border-gray-700 bg-gray-950 px-2.5 py-2 text-gray-100"
-                    >
-                      <option value={5}>5 Questions</option>
-                      <option value={10}>10 Questions</option>
-                      <option value={15}>15 Questions</option>
-                    </select>
-                    <button
-                      type="submit"
-                      disabled={generatingMcq}
-                      className="rounded-lg bg-blue-600 px-3 py-2 font-semibold text-white hover:bg-blue-500 disabled:opacity-50"
-                    >
-                      {generatingMcq ? "Generating..." : "Start Test →"}
-                    </button>
-                  </div>
+                  <button
+                    type="submit"
+                    disabled={generatingMcq || (mcqSubject === "__CUSTOM__" && !mcqCustomSubject.trim())}
+                    className="w-full rounded-lg bg-blue-600 py-2 font-bold text-white hover:bg-blue-500 disabled:opacity-40"
+                  >
+                    {generatingMcq ? "Generating Quiz..." : `⚡ Generate & Start ${mcqCount}Q Test →`}
+                  </button>
                 ) : (
-                  <div className="space-y-2">
+                  <div className="space-y-2 border-t border-gray-800 pt-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => copyPrompt("mcq", buildMcqPrompt())}
+                        className="rounded-lg border border-blue-500/50 bg-blue-600/20 px-3 py-1.5 font-semibold text-blue-200 hover:bg-blue-600/30"
+                      >
+                        {copiedKey === "mcq" ? "✓ MCQ Prompt Copied!" : "📋 Copy Ready MCQ Prompt"}
+                      </button>
+                      <label className="cursor-pointer rounded-lg border border-gray-700 bg-gray-950 px-3 py-1.5 text-gray-200 hover:bg-gray-800">
+                        📁 Upload .json
+                        <input
+                          type="file"
+                          accept=".json,application/json"
+                          onChange={(e) => handleJsonFileRead(e, setMcqRawJson)}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+
                     <textarea
                       rows={6}
                       spellCheck={false}
                       value={mcqRawJson}
                       onChange={(e) => setMcqRawJson(e.target.value)}
-                      placeholder='Paste JSON: { "title": "OS Mock", "subject": "OS", "questions": [{ "topic": "Deadlock", "question": "...", "options": ["A","B","C","D"], "correctIndex": 0, "explanation": "..." }] }'
+                      placeholder='Paste JSON from Gemini / GPT / Claude (supports `questions: [{ question / questionText, options, correctIndex / correctAnswer, explanation }]`)...'
                       className="w-full rounded-lg border border-gray-700 bg-gray-950 p-2.5 font-mono text-[11px] text-emerald-200"
                     />
-                    <button
-                      type="submit"
-                      disabled={generatingMcq || !mcqRawJson.trim()}
-                      className="rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white hover:bg-emerald-500 disabled:opacity-40"
-                    >
-                      {generatingMcq ? "Importing..." : "⚡ Import & Start Mock Test"}
-                    </button>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="text-[11px]">
+                        {mcqJsonPreview?.valid && (
+                          <span className="text-emerald-400">
+                            ✓ Valid JSON: <b>{mcqJsonPreview.title}</b> ({mcqJsonPreview.count} Qs)
+                          </span>
+                        )}
+                        {mcqJsonPreview?.error && (
+                          <span className="text-rose-400">✗ {mcqJsonPreview.error}</span>
+                        )}
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={generatingMcq || !mcqJsonPreview?.valid}
+                        className="rounded-lg bg-emerald-600 px-4 py-2 font-bold text-white hover:bg-emerald-500 disabled:opacity-40"
+                      >
+                        {generatingMcq ? "Importing..." : "⚡ Seed & Start MCQ Test"}
+                      </button>
+                    </div>
                   </div>
                 )}
               </form>
@@ -1294,7 +1716,7 @@ export default function MissionHubTab({
                           </span>
                         )}
                       </div>
-                      <p className="text-xs font-medium text-gray-100">{q.question}</p>
+                      <p className="whitespace-pre-wrap text-xs font-medium text-gray-100">{q.question}</p>
                       <div className="space-y-1.5">
                         {q.options.map((opt, oIdx) => {
                           const selected = mcqAnswers[idx] === oIdx;
@@ -1341,18 +1763,40 @@ export default function MissionHubTab({
             )}
           </div>
 
-          {/* RIGHT: Resume-Aware Spoken Mock Interview Generator */}
+          {/* RIGHT: Resume-Aware Spoken Mock Interview (AI Generator + Direct JSON Import) */}
           <form
-            onSubmit={handleGenerateMockInterview}
+            onSubmit={handleLaunchMockInterview}
             className="space-y-3 rounded-xl border border-gray-800 bg-gray-900 p-4 text-xs"
           >
-            <div className="border-b border-gray-800 pb-2">
-              <h3 className="text-sm font-bold text-white">
-                🎙️ Personalized Spoken Mock Interview Generator
-              </h3>
-              <p className="text-[11px] text-gray-400">
-                Paste your resume / project bullets — AI builds a realistic 8-turn voice interview and launches it directly in Voice Mirror!
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
+              <div>
+                <h3 className="text-sm font-bold text-white">
+                  🎙️ Personalized Spoken Mock Interview
+                </h3>
+                <p className="text-[11px] text-gray-400">
+                  Generate with AI or paste Resume-tailored JSON from Gemini / GPT / Claude → launches in Voice Mirror!
+                </p>
+              </div>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setIntMode("generate")}
+                  className={`rounded-lg border px-2.5 py-1 font-semibold ${
+                    intMode === "generate" ? "border-indigo-500 bg-indigo-600 text-white" : "border-gray-700 text-gray-400"
+                  }`}
+                >
+                  AI Generate
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIntMode("import")}
+                  className={`rounded-lg border px-2.5 py-1 font-semibold ${
+                    intMode === "import" ? "border-emerald-500 bg-emerald-600 text-white" : "border-gray-700 text-gray-400"
+                  }`}
+                >
+                  📥 Import JSON
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -1383,7 +1827,7 @@ export default function MissionHubTab({
                   <option value="DSA Approach & Complexity Walkthrough">DSA Walkthrough</option>
                   <option value="System Design & Backend Scalability">System Design &amp; Backend</option>
                   <option value="HR & Behavioral (STAR Method)">HR &amp; Behavioral (STAR)</option>
-                  <option value="M.Tech ML / Deep Learning Viva">M.Tech ML / DL Viva</option>
+                  <option value="M.Tech 2nd Sem Viva / Research Defense">M.Tech 2nd Sem Viva / Defense</option>
                 </select>
               </div>
               <div>
@@ -1401,26 +1845,78 @@ export default function MissionHubTab({
 
             <div>
               <label className="mb-1 block text-gray-400">
-                Resume / Project Highlights (optional — leave blank to use your default M.Tech + Full-Stack profile)
+                Resume / Project Highlights (used by BOTH AI Generator &amp; Copy Prompt)
               </label>
               <textarea
-                rows={6}
+                rows={intMode === "import" ? 3 : 5}
                 value={intResume}
                 onChange={(e) => setIntResume(e.target.value)}
-                placeholder="Paste key projects (e.g., AutoGrader WSL2 Sandbox, Gate Guide AI with 2,200+ PYQs, PyTorch LSTM/GRU assignment, React Native internship)..."
-                className="w-full rounded-lg border border-gray-700 bg-gray-950 p-3 text-xs leading-relaxed text-gray-100"
+                placeholder="Paste key projects (e.g., PrepOS/AutoGrader WSL2 Sandbox, Gate Guide AI, PyTorch LSTM/GRU, React Native internship)..."
+                className="w-full rounded-lg border border-gray-700 bg-gray-950 p-2.5 text-xs leading-relaxed text-gray-100"
               />
             </div>
 
-            <button
-              type="submit"
-              disabled={generatingInt}
-              className="w-full rounded-lg bg-indigo-600 py-2.5 text-xs font-bold text-white hover:bg-indigo-500 disabled:opacity-50"
-            >
-              {generatingInt
-                ? "AI Generating Personalized Interview..."
-                : "🎙️ Generate & Launch Spoken Mock Interview →"}
-            </button>
+            {intMode === "import" ? (
+              <div className="space-y-2 border-t border-gray-800 pt-2.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => copyPrompt("interview", buildInterviewPrompt())}
+                    className="rounded-lg border border-blue-500/50 bg-blue-600/20 px-3 py-1.5 font-semibold text-blue-200 hover:bg-blue-600/30"
+                  >
+                    {copiedKey === "interview" ? "✓ Interview Prompt Copied!" : "📋 Copy Ready Interview Prompt"}
+                  </button>
+                  <label className="cursor-pointer rounded-lg border border-gray-700 bg-gray-950 px-3 py-1.5 text-gray-200 hover:bg-gray-800">
+                    📁 Upload .json
+                    <input
+                      type="file"
+                      accept=".json,application/json"
+                      onChange={(e) => handleJsonFileRead(e, setIntRawJson)}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+
+                <textarea
+                  rows={5}
+                  spellCheck={false}
+                  value={intRawJson}
+                  onChange={(e) => setIntRawJson(e.target.value)}
+                  placeholder='Paste Mock Interview JSON from Gemini / GPT / Claude ({ "title": "...", "turns": [...] })...'
+                  className="w-full rounded-lg border border-gray-700 bg-gray-950 p-2.5 font-mono text-[11px] text-emerald-200"
+                />
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-[11px]">
+                    {intJsonPreview?.valid && (
+                      <span className="text-emerald-400">
+                        ✓ Valid JSON: <b>{intJsonPreview.title}</b> ({intJsonPreview.turns} turns)
+                      </span>
+                    )}
+                    {intJsonPreview?.error && (
+                      <span className="text-rose-400">✗ {intJsonPreview.error}</span>
+                    )}
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={generatingInt || !intJsonPreview?.valid}
+                    className="rounded-lg bg-emerald-600 px-4 py-2 font-bold text-white hover:bg-emerald-500 disabled:opacity-40"
+                  >
+                    {generatingInt ? "Importing..." : "⚡ Import & Launch in Voice Mirror →"}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="submit"
+                disabled={generatingInt}
+                className="w-full rounded-lg bg-indigo-600 py-2.5 text-xs font-bold text-white hover:bg-indigo-500 disabled:opacity-50"
+              >
+                {generatingInt
+                  ? "AI Generating Personalized Interview..."
+                  : "🎙️ Generate & Launch Spoken Mock Interview →"}
+              </button>
+            )}
           </form>
         </div>
       )}
