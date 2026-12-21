@@ -340,3 +340,68 @@ model StreakState {
   freezesLeft    Int      @default(1)
   updatedAt      DateTime @updatedAt
 }
+
+model CommCourse {
+  id          String       @id @default(cuid())
+  slug        String       @unique
+  title       String
+  language    String       // "en" | "hi" | "bilingual"
+  level       String
+  description String       @default("")
+  lessons     CommLesson[]
+  createdAt   DateTime     @default(now())
+}
+
+model CommLesson {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  courseId    String
+  course      CommCourse    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  order       Int
+  title       String
+  category    String        // "FOUNDATION" | "INTERVIEW" | "ACADEMIC" | "WORKPLACE" | "BRIDGE"
+  difficulty  String        // "EASY" | "MEDIUM" | "HARD"
+  scenario    String
+  partnerRole String
+  userRole    String
+  voiceName   String        // "en-IN-PrabhatNeural" | "en-IN-NeerjaNeural" | "hi-IN-MadhurNeural" | "hi-IN-SwaraNeural"
+  isCustom    Boolean       @default(false)
+  turnsJson   Json          // [{ speaker: "ai"|"user", text, hinglishHint?, clozeText?, clozeHint?, focusWords?, tip? }]
+  sessions    CommSession[]
+  createdAt   DateTime      @default(now())
+}
+
+model CommSession {
+  id             String            @id @default(cuid())
+  userId         String
+  lessonId       String
+  lesson         CommLesson        @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  stage          String            @default("SCRIPTED") // "SCRIPTED" | "CLOZE" | "FREE"
+  currentTurnIdx Int               @default(0)
+  status         String            @default("IN_PROGRESS") // "IN_PROGRESS" | "COMPLETED"
+  avgAccuracy    Float?
+  avgWpm         Int?
+  totalPauses    Int               @default(0)
+  attempts       CommTurnAttempt[]
+  createdAt      DateTime          @default(now())
+  completedAt    DateTime?
+}
+
+model CommTurnAttempt {
+  id              String      @id @default(cuid())
+  sessionId       String
+  session         CommSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  turnIdx         Int
+  stage           String
+  expectedText    String
+  transcript      String
+  wordAccuracy    Float
+  diffJson        Json        // [{ word, ok }]
+  missedWordsJson Json        // [word, ...]
+  wpm             Int         @default(0)
+  pauseCount      Int         @default(0)
+  maxPauseMs      Int         @default(0)
+  audioAssetId    String?
+  coachFeedback   String?
+  createdAt       DateTime    @default(now())
+}

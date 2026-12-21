@@ -1,0 +1,1585 @@
+{
+  "version": "2.0",
+  "courses": [
+    {
+      "slug": "daily-use-sentences-en",
+      "title": "Unit 1: Daily Use English Sentences (Duolingo Core)",
+      "language": "en",
+      "level": "Beginner → Everyday Fluency",
+      "description": "High-frequency everyday sentences for hostel life, errands, phone calls, and casual conversations — build automatic speaking reflexes.",
+      "lessons": [
+        {
+          "slug": "daily-morning-hostel-routine",
+          "order": 1,
+          "title": "1. Morning, Hostel & Everyday Small Talk",
+          "category": "DAILY_SENTENCES",
+          "difficulty": "EASY",
+          "scenario": "Casual morning chat with your hostel neighbor before heading to class or the library.",
+          "partnerRole": "Kabir (Hostel Friend)",
+          "userRole": "You",
+          "voiceName": "en-IN-PrabhatNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Morning! You're up early today. Did you get enough sleep last night?",
+              "hinglishHint": "Good morning! Aaj jaldi uth gaye. Kal raat theek se neend aayi?"
+            },
+            {
+              "speaker": "user",
+              "text": "Good morning! Honestly, I slept a bit late, so I really need a strong cup of tea right now.",
+              "hinglishHint": "Good morning! Sach boloon to thoda late soya tha, to abhi ek kadak chai ki zaroorat hai.",
+              "clozeText": "Good morning! Honestly, I ___, so I really need ___ right now.",
+              "clozeHint": "Mention sleep + what you need right now.",
+              "focusWords": [
+                "honestly",
+                "slept",
+                "strong"
+              ],
+              "tip": "Say 'Honestly,' with a slight pause — it makes daily speech sound super natural."
+            },
+            {
+              "speaker": "ai",
+              "text": "Same here! Are you heading to the central library after breakfast?",
+              "hinglishHint": "Mera bhi wahi haal hai! Breakfast ke baad central library ja rahe ho kya?"
+            },
+            {
+              "speaker": "user",
+              "text": "Yes, I plan to finish two coding problems there before my eleven o'clock lecture.",
+              "hinglishHint": "Haan, 11 baje ke lecture se pehle wahan do coding problems khatam karne ka plan hai.",
+              "clozeText": "Yes, I plan to finish ___ before my ___.",
+              "clozeHint": "Use 'I plan to...' for near-future plans.",
+              "focusWords": [
+                "finish",
+                "eleven",
+                "lecture"
+              ],
+              "tip": "Pronounce 'eleven' clearly with 3 beats: eh-LEV-en."
+            },
+            {
+              "speaker": "ai",
+              "text": "Wait five minutes, I'll grab my laptop and walk over with you.",
+              "hinglishHint": "Paanch minute ruko, main laptop utha ke tumhare saath chalta hoon."
+            },
+            {
+              "speaker": "user",
+              "text": "No rush at all! Take your time, I'll wait right outside by the stairs.",
+              "hinglishHint": "Koi jaldi nahi hai! Aaram se aao, main seedhiyon ke paas bahar wait kar raha hoon.",
+              "clozeText": "No rush at all! ___, I'll wait ___.",
+              "clozeHint": "Friendly everyday phrase: 'No rush at all!'",
+              "focusWords": [
+                "rush",
+                "outside",
+                "stairs"
+              ],
+              "tip": "'No rush at all' is a great everyday phrase instead of 'No problem, come slowly'."
+            }
+          ]
+        },
+        {
+          "slug": "daily-ordering-and-errands",
+          "order": 2,
+          "title": "2. Ordering Food, Shopping & Polite Requests",
+          "category": "DAILY_SENTENCES",
+          "difficulty": "EASY",
+          "scenario": "Ordering at a cafe or asking a shopkeeper for a specific item smoothly.",
+          "partnerRole": "Cafe Staff",
+          "userRole": "Customer",
+          "voiceName": "en-IN-NeerjaNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Hi there! What can I get started for you today?",
+              "hinglishHint": "Hello! Aaj aapke liye kya le kar aaoon?"
+            },
+            {
+              "speaker": "user",
+              "text": "Hi, could I please get a cold coffee with less sugar and a toasted vegetable sandwich?",
+              "hinglishHint": "Hi, kya mujhe kam cheeni wali cold coffee aur ek toasted vegetable sandwich mil sakta hai?",
+              "clozeText": "Hi, could I please get ___ and ___?",
+              "clozeHint": "Use 'Could I please get...' for polite ordering.",
+              "focusWords": [
+                "please",
+                "sugar",
+                "vegetable"
+              ],
+              "tip": "Say 'VEJ-tuh-bul' (3 syllables), not 've-ji-tay-bul'."
+            },
+            {
+              "speaker": "ai",
+              "text": "Sure thing! Would you like that for here or to go?",
+              "hinglishHint": "Zaroor! Yahin khayenge ya pack karwana hai?"
+            },
+            {
+              "speaker": "user",
+              "text": "To go, please. Also, could you check how long it will take? I'm running a little short on time.",
+              "hinglishHint": "Pack kar dijiye, please. Aur kitna time lagega? Mere paas thoda kam samay hai.",
+              "clozeText": "To go, please. Also, could you check ___? I'm running ___.",
+              "clozeHint": "Phrase: 'running a little short on time'.",
+              "focusWords": [
+                "check",
+                "running",
+                "short"
+              ],
+              "tip": "'Running a little short on time' sounds polite and natural when you are in a hurry."
+            },
+            {
+              "speaker": "ai",
+              "text": "It'll be ready in about five minutes. You can pay by UPI right here.",
+              "hinglishHint": "Paanch minute mein ready ho jayega. Aap yahin UPI se pay kar sakte hain."
+            },
+            {
+              "speaker": "user",
+              "text": "Perfect, I just scanned the code and paid. Thanks a lot!",
+              "hinglishHint": "Perfect, maine code scan karke pay kar diya. Bahut dhanyavaad!",
+              "clozeText": "Perfect, I just ___ and ___. Thanks a lot!",
+              "clozeHint": "Confirm payment briefly and thank them.",
+              "focusWords": [
+                "perfect",
+                "scanned",
+                "thanks"
+              ],
+              "tip": "Make sure the 'd' ending on 'scanned' and 'paid' is softly audible."
+            }
+          ]
+        },
+        {
+          "slug": "daily-phone-call-and-scheduling",
+          "order": 3,
+          "title": "3. Phone Calls, Rescheduling & Quick Follow-ups",
+          "category": "DAILY_SENTENCES",
+          "difficulty": "EASY",
+          "scenario": "Handling an unexpected phone call when the signal is weak or you need to reschedule.",
+          "partnerRole": "Recruiter / Coordinator",
+          "userRole": "You",
+          "voiceName": "en-IN-NeerjaNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Hello, am I speaking with Azim? I'm calling regarding tomorrow's discussion slot.",
+              "hinglishHint": "Hello, kya meri baat Azim se ho rahi hai? Kal ke discussion slot ke liye call kar rahi hoon."
+            },
+            {
+              "speaker": "user",
+              "text": "Yes, speaking! Your voice broke up for a second — could you please repeat the timing?",
+              "hinglishHint": "Ji, main bol raha hoon! Ek second ke liye aapki aawaz kat gayi — kya aap timing repeat kar sakti hain?",
+              "clozeText": "Yes, speaking! Your voice ___ — could you please ___?",
+              "clozeHint": "Natural phone phrase: 'Yes, speaking!' + 'broke up for a second'.",
+              "focusWords": [
+                "speaking",
+                "broke",
+                "timing"
+              ],
+              "tip": "'Yes, speaking!' is the crispest way to answer a formal call."
+            },
+            {
+              "speaker": "ai",
+              "text": "Of course. We currently have you scheduled for three PM tomorrow. Does that work for you?",
+              "hinglishHint": "Bilkul. Abhi kal 3 baje ka slot rakha hai. Kya woh theek rahega?"
+            },
+            {
+              "speaker": "user",
+              "text": "I have a lab class until three thirty. Would it be possible to shift it to four PM instead?",
+              "hinglishHint": "Meri 3:30 tak lab class hai. Kya isse 4 baje shift karna possible hoga?",
+              "clozeText": "I have ___ until ___. Would it be possible to shift it to ___?",
+              "clozeHint": "Give brief reason + propose an exact alternative time.",
+              "focusWords": [
+                "possible",
+                "shift",
+                "instead"
+              ],
+              "tip": "Always suggest a concrete alternative time right after saying you're unavailable."
+            },
+            {
+              "speaker": "ai",
+              "text": "Four PM works fine! I'll send an updated calendar invite shortly.",
+              "hinglishHint": "4 baje bilkul theek hai! Main thodi der mein updated invite bhej dungi."
+            },
+            {
+              "speaker": "user",
+              "text": "Thank you so much for adjusting the time. I'll keep an eye out for the invite.",
+              "hinglishHint": "Time adjust karne ke liye bahut shukriya. Main invite check karta rahunga.",
+              "clozeText": "Thank you so much for ___. I'll keep an eye out for ___.",
+              "clozeHint": "Warm closing + natural idiom 'keep an eye out'.",
+              "focusWords": [
+                "adjusting",
+                "invite",
+                "thank"
+              ],
+              "tip": "'Keep an eye out for...' sounds fluent and attentive."
+            }
+          ]
+        },
+        {
+          "slug": "daily-opinions-and-conversations",
+          "order": 4,
+          "title": "4. Sharing Opinions & Keeping Conversations Going",
+          "category": "DAILY_SENTENCES",
+          "difficulty": "MEDIUM",
+          "scenario": "Having a natural evening conversation about habits, productivity, and learning new skills.",
+          "partnerRole": "Dev (Classmate)",
+          "userRole": "You",
+          "voiceName": "en-IN-PrabhatNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Do you prefer watching long video lectures or learning directly by building small projects?",
+              "hinglishHint": "Tumhe lambe video lectures dekhna pasand hai ya chhote projects bana kar seekhna?"
+            },
+            {
+              "speaker": "user",
+              "text": "To be honest, long theory videos make me lose focus. I learn much faster when I build something hands-on and debug real errors.",
+              "hinglishHint": "Sach kahoon to lambe theory videos mein focus chala jaata hai. Haath se bana kar aur real errors debug karke jaldi seekhta hoon.",
+              "clozeText": "To be honest, ___ make me lose focus. I learn much faster when ___.",
+              "clozeHint": "State preference + clear reason.",
+              "focusWords": [
+                "honest",
+                "focus",
+                "hands-on"
+              ],
+              "tip": "Use 'To be honest' or 'Personally' to open opinion answers smoothly."
+            },
+            {
+              "speaker": "ai",
+              "text": "That makes sense. How do you stay consistent when college assignments pile up?",
+              "hinglishHint": "Baat to sahi hai. Jab college assignments badh jaate hain to consistent kaise rehte ho?"
+            },
+            {
+              "speaker": "user",
+              "text": "Instead of aiming for three hours, I set a small daily minimum like twenty-five minutes so I never break the chain.",
+              "hinglishHint": "Teen ghante ka target rakhne ke bajaye main roz ka chhota minimum jaise 25 minute rakhta hoon taaki chain na toote.",
+              "clozeText": "Instead of aiming for ___, I set a small daily minimum so ___.",
+              "clozeHint": "Contrast structure: 'Instead of X, I do Y so Z'.",
+              "focusWords": [
+                "instead",
+                "minimum",
+                "chain"
+              ],
+              "tip": "'Instead of X, I do Y' is one of the strongest sentence frames in English."
+            },
+            {
+              "speaker": "ai",
+              "text": "That's a really practical habit. I should probably try that for my DSA prep too!",
+              "hinglishHint": "Kaafi practical habit hai. Mujhe bhi DSA prep ke liye try karna chahiye!"
+            },
+            {
+              "speaker": "user",
+              "text": "Definitely give it a shot! Even solving one medium problem a day adds up fast over a month.",
+              "hinglishHint": "Zaroor try karo! Roz ek medium problem bhi mahine bhar mein kaafi add up ho jaata hai.",
+              "clozeText": "Definitely give it a shot! Even ___ adds up fast ___.",
+              "clozeHint": "Encouraging idiom: 'give it a shot' + 'adds up fast'.",
+              "focusWords": [
+                "definitely",
+                "medium",
+                "month"
+              ],
+              "tip": "Pronounce 'definitely' clearly: DEF-uh-nit-lee."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "vocab-power-builder-en",
+      "title": "Unit 2: Vocabulary & Word Power in Context",
+      "language": "en",
+      "level": "Everyday → Sharp Articulation",
+      "description": "Don't memorize dry word lists — practice high-impact everyday, tech, and academic words directly inside natural spoken sentences.",
+      "lessons": [
+        {
+          "slug": "vocab-daily-connectors-and-clarity",
+          "order": 1,
+          "title": "1. Everyday Power Words (Clarify, Convenient, Appreciate)",
+          "category": "VOCAB",
+          "difficulty": "EASY",
+          "scenario": "Replacing basic repetitive words ('good', 'tell', 'ok') with crisp, natural vocabulary.",
+          "partnerRole": "Maya (Vocab Coach)",
+          "userRole": "You",
+          "voiceName": "en-IN-NeerjaNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Let's practice three golden daily words: clarify, convenient, and appreciate. First, ask someone to clarify a deadline.",
+              "hinglishHint": "Teen golden daily words practice karte hain: clarify, convenient, appreciate. Pehle deadline clarify karne wala sentence bolo."
+            },
+            {
+              "speaker": "user",
+              "text": "Could you clarify whether the final report is due tonight or tomorrow morning?",
+              "hinglishHint": "Kya aap clear kar sakte hain ki final report aaj raat deni hai ya kal subah?",
+              "clozeText": "Could you ___ whether the final report is due ___?",
+              "clozeHint": "Use the word 'clarify' + 'whether'.",
+              "focusWords": [
+                "clarify",
+                "whether",
+                "tomorrow"
+              ],
+              "tip": "'Clarify whether...' instantly upgrades 'Tell me if...'."
+            },
+            {
+              "speaker": "ai",
+              "text": "Smooth! Now use 'convenient' to ask if a meeting time suits someone.",
+              "hinglishHint": "Ab 'convenient' use karke poocho ki meeting ka time theek hai ya nahi."
+            },
+            {
+              "speaker": "user",
+              "text": "Would six PM be convenient for you, or should we pick another slot?",
+              "hinglishHint": "Kya shaam 6 baje aapke liye suvidhajanak rahega, ya koi aur slot rakhein?",
+              "clozeText": "Would six PM be ___ for you, or should we ___?",
+              "clozeHint": "Use 'convenient' (kuhn-VEE-nyuhnt).",
+              "focusWords": [
+                "convenient",
+                "another",
+                "slot"
+              ],
+              "tip": "Stress the second syllable: kuhn-VEE-nyuhnt."
+            },
+            {
+              "speaker": "ai",
+              "text": "Awesome. Last one — use 'appreciate' to thank a teammate warmly.",
+              "hinglishHint": "Aakhri — teammate ko thank karne ke liye 'appreciate' use karo."
+            },
+            {
+              "speaker": "user",
+              "text": "I really appreciate you taking the time to review my code so carefully.",
+              "hinglishHint": "Aapne itne dhyaan se mera code review karne ke liye time nikala, main iski sach mein qadr karta hoon.",
+              "clozeText": "I really ___ you taking the time to ___.",
+              "clozeHint": "Use 'I really appreciate you + verb-ing'.",
+              "focusWords": [
+                "appreciate",
+                "review",
+                "carefully"
+              ],
+              "tip": "Pronounce 'appreciate' with a crisp 'sh' sound: uh-PREE-shee-ayt."
+            }
+          ]
+        },
+        {
+          "slug": "vocab-workplace-and-tech-precision",
+          "order": 2,
+          "title": "2. Tech & Workplace Verbs (Prioritize, Bottleneck, Feasible)",
+          "category": "VOCAB",
+          "difficulty": "MEDIUM",
+          "scenario": "Sounding sharp and senior during technical discussions, standups, and system design rounds.",
+          "partnerRole": "Maya (Vocab Coach)",
+          "userRole": "You",
+          "voiceName": "en-IN-NeerjaNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "In engineering meetings, 'prioritize', 'bottleneck', and 'feasible' come up constantly. Let's use 'prioritize' first.",
+              "hinglishHint": "Engineering meetings mein 'prioritize', 'bottleneck' aur 'feasible' bahut use hote hain. Pehle 'prioritize' bolo."
+            },
+            {
+              "speaker": "user",
+              "text": "Since we have limited time, we should prioritize stability and security before adding extra visual features.",
+              "hinglishHint": "Kyunki time kam hai, hume extra visual features se pehle stability aur security ko priority deni chahiye.",
+              "clozeText": "Since we have limited time, we should ___ before adding ___.",
+              "clozeHint": "Use 'prioritize' (pry-OR-uh-tize).",
+              "focusWords": [
+                "limited",
+                "prioritize",
+                "stability"
+              ],
+              "tip": "Say 'pry-OR-uh-tize' steadily without rushing the middle syllables."
+            },
+            {
+              "speaker": "ai",
+              "text": "Now use 'bottleneck' to explain why an API feels slow.",
+              "hinglishHint": "Ab 'bottleneck' word use karke batao ki API slow kyun chal rahi hai."
+            },
+            {
+              "speaker": "user",
+              "text": "The main bottleneck is our unindexed database query, which scans the entire table on every request.",
+              "hinglishHint": "Main rukawat hamari unindexed database query hai, jo har request par poora table scan karti hai.",
+              "clozeText": "The main ___ is our ___, which scans ___.",
+              "clozeHint": "Use 'bottleneck' to identify the exact slowdown.",
+              "focusWords": [
+                "bottleneck",
+                "unindexed",
+                "entire"
+              ],
+              "tip": "'Bottleneck' immediately signals systems-level thinking in interviews."
+            },
+            {
+              "speaker": "ai",
+              "text": "Great. Finally, use 'feasible' to evaluate a tight deadline.",
+              "hinglishHint": "Ab tight deadline ke baare mein 'feasible' use karke bolo."
+            },
+            {
+              "speaker": "user",
+              "text": "Delivering the core prototype by Friday is feasible, provided we freeze the scope today.",
+              "hinglishHint": "Friday tak core prototype dena sambhav hai, basharte aaj scope freeze kar dein.",
+              "clozeText": "Delivering ___ by Friday is ___, provided we ___.",
+              "clozeHint": "Combine 'feasible' (FEE-zuh-bul) + 'provided we...'.",
+              "focusWords": [
+                "prototype",
+                "feasible",
+                "provided"
+              ],
+              "tip": "'Provided we...' is a polished alternative to 'if we...'."
+            }
+          ]
+        },
+        {
+          "slug": "vocab-concise-articulate-tradeoff",
+          "order": 3,
+          "title": "3. High-Score Interview Words (Concise, Trade-off, Robust)",
+          "category": "VOCAB",
+          "difficulty": "HARD",
+          "scenario": "Explaining design choices and answers with clarity and maturity.",
+          "partnerRole": "Vikram (Senior Interviewer)",
+          "userRole": "Candidate",
+          "voiceName": "en-IN-PrabhatNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "How do you decide between caching data in memory versus fetching fresh rows from the database?",
+              "hinglishHint": "Memory mein cache rakhne aur database se fresh rows laane ke beech kaise decide karte ho?"
+            },
+            {
+              "speaker": "user",
+              "text": "It comes down to a clear trade-off between lower latency and strict data consistency.",
+              "hinglishHint": "Yeh kam latency aur strict data consistency ke beech ka seedha trade-off hai.",
+              "clozeText": "It comes down to a clear ___ between ___ and ___.",
+              "clozeHint": "Use 'comes down to a clear trade-off between A and B'.",
+              "focusWords": [
+                "trade-off",
+                "latency",
+                "consistency"
+              ],
+              "tip": "'It comes down to...' is a smooth anchor phrase when answering tough questions."
+            },
+            {
+              "speaker": "ai",
+              "text": "And how do you make sure your pipeline stays reliable when external APIs fail?",
+              "hinglishHint": "Jab external APIs fail hon to pipeline ko reliable kaise rakhte ho?"
+            },
+            {
+              "speaker": "user",
+              "text": "To keep the system robust, I add timeouts, fallback providers, and graceful error messages instead of crashing.",
+              "hinglishHint": "System ko majboot rakhne ke liye main timeouts, fallback providers aur graceful error messages add karta hoon.",
+              "clozeText": "To keep the system ___, I add ___ instead of crashing.",
+              "clozeHint": "Use 'robust' (roh-BUST) and 'graceful'.",
+              "focusWords": [
+                "robust",
+                "fallback",
+                "graceful"
+              ],
+              "tip": "Stress the second syllable of 'roh-BUST'."
+            },
+            {
+              "speaker": "ai",
+              "text": "Can you summarize that philosophy in one concise line?",
+              "hinglishHint": "Kya is philosophy ko ek chhote concise line mein summarize kar sakte ho?"
+            },
+            {
+              "speaker": "user",
+              "text": "In concise terms, I design for the common fast path while always preparing a clean fallback for failure.",
+              "hinglishHint": "Sankshipt mein, main fast path ke liye design karta hoon aur failure ke liye hamesha clean fallback rakhta hoon.",
+              "clozeText": "In ___ terms, I design for ___ while always preparing ___.",
+              "clozeHint": "Use 'concise' (kuhn-SYSE).",
+              "focusWords": [
+                "concise",
+                "common",
+                "failure"
+              ],
+              "tip": "'Concise' rhymes with 'nice' — kuhn-SYSE."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pronunciation-clarity-drills-en",
+      "title": "Unit 3: Pronunciation & Sound Clarity Drills",
+      "language": "en",
+      "level": "Indian English → Crisp Global Clarity",
+      "description": "Targeted pronunciation workouts for silent letters, V vs W, S vs SH, and tech words frequently mispronounced in interviews.",
+      "lessons": [
+        {
+          "slug": "pron-silent-letters-and-tech-words",
+          "order": 1,
+          "title": "1. Tech & Silent-Letter Traps (Cache, Queue, Archive, Subtle)",
+          "category": "PRONUNCIATION",
+          "difficulty": "EASY",
+          "scenario": "Mastering 6 words that immediately stand out when pronounced cleanly in tech interviews.",
+          "partnerRole": "Pronunciation Coach",
+          "userRole": "You",
+          "voiceName": "en-IN-NeerjaNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Listen carefully to 'cache' (sounds like cash) and 'queue' (sounds like the letter Q). Now read the full sentence clearly.",
+              "hinglishHint": "'Cache' ko 'cash' aur 'queue' ko 'Q' bolte hain ('kay-shay' ya 'kyoo-ee' nahi). Ab poora sentence saaf bolo."
+            },
+            {
+              "speaker": "user",
+              "text": "We cleared the browser cache and pushed the background job into a message queue.",
+              "hinglishHint": "Humne browser cache clear kiya aur background job ko message queue mein push kar diya.",
+              "clozeText": "We cleared the browser ___ and pushed the job into a message ___.",
+              "clozeHint": "cache = 'cash', queue = 'Q'.",
+              "focusWords": [
+                "cache",
+                "browser",
+                "queue"
+              ],
+              "tip": "Cache = 'cash' (1 syllable). Queue = 'Q' (1 syllable)."
+            },
+            {
+              "speaker": "ai",
+              "text": "Nice! Next up: 'archive' (AR-kive, with a K sound) and 'subtle' (SUT-ul, silent B). Try it!",
+              "hinglishHint": "'Archive' mein 'ch' ka sound 'k' hota hai (AR-kive), aur 'subtle' mein 'b' silent hota hai (SUT-ul)."
+            },
+            {
+              "speaker": "user",
+              "text": "There was a subtle bug hidden inside the old project archive.",
+              "hinglishHint": "Purane project archive ke andar ek chhota subtle bug chhupa tha.",
+              "clozeText": "There was a ___ bug hidden inside the old project ___.",
+              "clozeHint": "subtle = 'SUT-ul' (silent b), archive = 'AR-kive'.",
+              "focusWords": [
+                "subtle",
+                "hidden",
+                "archive"
+              ],
+              "tip": "Never pronounce the 'b' in 'subtle' or 'debt' — say SUT-ul."
+            },
+            {
+              "speaker": "ai",
+              "text": "Great! Now practice 'Wednesday' (WENZ-day) and 'receipt' (ri-SEET, silent P).",
+              "hinglishHint": "'Wednesday' ko 'WENZ-day' aur 'receipt' ko 'ri-SEET' (silent P) bolte hain."
+            },
+            {
+              "speaker": "user",
+              "text": "I'll submit the hostel fee receipt before Wednesday afternoon.",
+              "hinglishHint": "Main Wednesday dopahar se pehle hostel fee receipt submit kar dunga.",
+              "clozeText": "I'll submit the ___ before ___ afternoon.",
+              "clozeHint": "receipt = 'ri-SEET', Wednesday = 'WENZ-day'.",
+              "focusWords": [
+                "submit",
+                "receipt",
+                "Wednesday"
+              ],
+              "tip": "Skip the 'p' in receipt and the first 'd' in Wednesday."
+            }
+          ]
+        },
+        {
+          "slug": "pron-v-vs-w-and-s-vs-sh",
+          "order": 2,
+          "title": "2. V vs W & S vs SH Clarity Drill",
+          "category": "PRONUNCIATION",
+          "difficulty": "MEDIUM",
+          "scenario": "Distinguishing crisp V (top teeth touch lower lip) from round W (rounded lips), and S from SH.",
+          "partnerRole": "Pronunciation Coach",
+          "userRole": "You",
+          "voiceName": "en-IN-PrabhatNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Remember: for V, gently touch your upper teeth to your lower lip; for W, round your lips like whistling. Ready for the first line?",
+              "hinglishHint": "V ke liye upar ke daant neeche ke honth se touch karo; W ke liye honth gol karo. Ready?"
+            },
+            {
+              "speaker": "user",
+              "text": "We verified every single value before we deployed the new web version.",
+              "hinglishHint": "Naya web version deploy karne se pehle humne har ek value verify ki.",
+              "clozeText": "We ___ every single ___ before we deployed the new ___.",
+              "clozeHint": "Contrast W (we, web) vs V (verified, every, value, version).",
+              "focusWords": [
+                "verified",
+                "value",
+                "web",
+                "version"
+              ],
+              "tip": "Feel the gentle vibration on 'verified', 'value', and 'version'."
+            },
+            {
+              "speaker": "ai",
+              "text": "Awesome! Now let's drill S vs SH — keep 'session' and 'sheet' crisp without mixing them.",
+              "hinglishHint": "Ab S aur SH ki clarity: 'session', 'sheet', 'sure' aur 'same' ko alag-alag saaf bolo."
+            },
+            {
+              "speaker": "user",
+              "text": "She shared the same study sheet during our short morning session.",
+              "hinglishHint": "Unhone hamare chhote morning session mein wahi study sheet share ki.",
+              "clozeText": "She ___ the same ___ during our short ___.",
+              "clozeHint": "SH = she, shared, sheet, short; S = same, study, session.",
+              "focusWords": [
+                "shared",
+                "same",
+                "sheet",
+                "session"
+              ],
+              "tip": "Don't rush — slow and crisp beats fast and mumbled every single time."
+            },
+            {
+              "speaker": "ai",
+              "text": "Final tongue-smart sentence combining both V/W and S/SH!",
+              "hinglishHint": "Aakhri sentence dono V/W aur S/SH ko ek saath test karega!"
+            },
+            {
+              "speaker": "user",
+              "text": "I'm very sure this visual walkthrough will save everyone several hours of work.",
+              "hinglishHint": "Mujhe pakka bharosa hai ki yeh visual walkthrough sabke kai ghante bachayega.",
+              "clozeText": "I'm ___ sure this ___ walkthrough will ___ several hours of ___.",
+              "clozeHint": "very/visual/save/several (V) vs walkthrough/will/work (W).",
+              "focusWords": [
+                "very",
+                "sure",
+                "visual",
+                "several",
+                "work"
+              ],
+              "tip": "Take a tiny breath after 'walkthrough' so the second half stays effortless."
+            }
+          ]
+        },
+        {
+          "slug": "pron-word-stress-and-rhythm",
+          "order": 3,
+          "title": "3. Syllable Stress in Tech & Daily Words",
+          "category": "PRONUNCIATION",
+          "difficulty": "MEDIUM",
+          "scenario": "Putting stress on the right syllable transforms how clear and confident your English sounds.",
+          "partnerRole": "Pronunciation Coach",
+          "userRole": "You",
+          "voiceName": "en-IN-NeerjaNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Stress changes everything: say 'de-VEL-op' (not DE-ve-lop) and 'com-PO-nent' (not COM-po-nent). Give this line a try!",
+              "hinglishHint": "Stress par dhyaan do: 'de-VEL-op' aur 'com-PO-nent'. Ab yeh line bolo!"
+            },
+            {
+              "speaker": "user",
+              "text": "We need to develop a reusable component before we test the full workflow.",
+              "hinglishHint": "Full workflow test karne se pehle hume ek reusable component develop karna hoga.",
+              "clozeText": "We need to ___ a reusable ___ before we test ___.",
+              "clozeHint": "de-VEL-op, re-USE-able, com-PO-nent.",
+              "focusWords": [
+                "develop",
+                "reusable",
+                "component"
+              ],
+              "tip": "Lift your voice slightly on VEL in 'de-VEL-op' and PO in 'com-PO-nent'."
+            },
+            {
+              "speaker": "ai",
+              "text": "Great rhythm! Now try 'ar-CHI-tec-ture' (stress AR) and 'al-GO-rithm' (stress AL).",
+              "hinglishHint": "Ab 'AR-ki-tek-cher' aur 'AL-guh-ri-thm' ki practice karo."
+            },
+            {
+              "speaker": "user",
+              "text": "Good software architecture matters just as much as choosing the right algorithm.",
+              "hinglishHint": "Sahi algorithm chunne jitna hi achha software architecture bhi zaroori hota hai.",
+              "clozeText": "Good software ___ matters just as much as choosing the right ___.",
+              "clozeHint": "AR-ki-tek-cher + AL-guh-ri-thm.",
+              "focusWords": [
+                "architecture",
+                "matters",
+                "algorithm"
+              ],
+              "tip": "Stress the first syllable on both 'AR-chitecture' and 'AL-gorithm'."
+            },
+            {
+              "speaker": "ai",
+              "text": "Last one: 'pro-NUN-ci-a-tion' (not pro-NOUN-ci-a-tion) and 'de-TER-mine'.",
+              "hinglishHint": "'Pronunciation' mein 'NUN' bolte hain ('noun' nahi), aur 'de-TER-mine'."
+            },
+            {
+              "speaker": "user",
+              "text": "Clear pronunciation and steady pacing determine how easily people understand your ideas.",
+              "hinglishHint": "Saaf uchcharan aur steady speed decide karti hai ki log aapke ideas kitni aasani se samajhte hain.",
+              "clozeText": "Clear ___ and steady pacing ___ how easily people understand ___.",
+              "clozeHint": "pro-NUN-ci-a-tion + de-TER-mine.",
+              "focusWords": [
+                "pronunciation",
+                "steady",
+                "determine"
+              ],
+              "tip": "Say 'pro-nun-see-AY-shun' and 'di-TUR-min' smoothly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "spoken-english-core-to-interview",
+      "title": "Unit 4: Placement Interviews & M.Tech Viva Mastery",
+      "language": "en",
+      "level": "Intermediate → Interview Ready",
+      "description": "Guided roleplay dialogues designed so you never blank out. Start by reading natural lines aloud, then fill in blanks, then answer freely.",
+      "lessons": [
+        {
+          "slug": "en-campus-casual-intro",
+          "order": 1,
+          "title": "1. Natural Self-Intro (Hostel & Campus)",
+          "category": "FOUNDATION",
+          "difficulty": "EASY",
+          "scenario": "Meeting a new senior or teammate in the campus canteen for the first time.",
+          "partnerRole": "Rohan (Senior)",
+          "userRole": "You",
+          "voiceName": "en-IN-PrabhatNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Hey! Are you from the new M.Tech CSE batch? I haven't seen you around the lab before.",
+              "hinglishHint": "Arre, tum naye M.Tech CSE batch se ho kya? Lab ke aas-paas pehle nahi dekha."
+            },
+            {
+              "speaker": "user",
+              "text": "Yeah, I joined this semester. I'm Azim, staying in Aryabhatta Hostel. Nice to meet you!",
+              "hinglishHint": "Haan, isi semester join kiya hai. Main Azim hoon, Aryabhatta Hostel mein rehta hoon. Milkar achha laga!",
+              "clozeText": "Yeah, I joined ___. I'm ___, staying in ___. Nice to meet you!",
+              "clozeHint": "Mention when you joined, your name, and your hostel.",
+              "focusWords": [
+                "semester",
+                "hostel",
+                "meet"
+              ],
+              "tip": "Pause briefly after 'Yeah,' and smile while saying 'Nice to meet you' — it sounds relaxed, not memorized."
+            },
+            {
+              "speaker": "ai",
+              "text": "Oh nice! How are you settling in? Did you do your B.Tech in Computer Science as well?",
+              "hinglishHint": "Bahut badhiya! Yahan adjust ho gaya? B.Tech bhi CS mein kiya tha?"
+            },
+            {
+              "speaker": "user",
+              "text": "Yes, I finished my B.Tech in CSE and worked as a mobile app developer intern before coming here.",
+              "hinglishHint": "Haan, B.Tech CSE kiya tha aur yahan aane se pehle mobile app developer intern tha.",
+              "clozeText": "Yes, I finished my ___ and worked as a ___ before coming here.",
+              "clozeHint": "State your degree and previous work/internship.",
+              "focusWords": [
+                "finished",
+                "developer",
+                "intern"
+              ],
+              "tip": "Say 'worked as a' smoothly without rushing 'worked'."
+            },
+            {
+              "speaker": "ai",
+              "text": "That's cool! What kind of projects are you hoping to work on during your M.Tech?",
+              "hinglishHint": "Mast hai! M.Tech mein kis type ke projects karna chahte ho?"
+            },
+            {
+              "speaker": "user",
+              "text": "Right now I'm really interested in backend systems and machine learning, so I'm trying to build practical tools that solve real problems.",
+              "hinglishHint": "Abhi mujhe backend systems aur ML mein interest hai, to real problems solve karne wale practical tools bana raha hoon.",
+              "clozeText": "Right now I'm really interested in ___ and ___, so I'm trying to build ___.",
+              "clozeHint": "Share two focus areas and one goal.",
+              "focusWords": [
+                "interested",
+                "practical",
+                "problems"
+              ],
+              "tip": "Stress 'practical' and 'real' slightly so your answer sounds confident and purposeful."
+            }
+          ]
+        },
+        {
+          "slug": "en-polite-requests-and-clarification",
+          "order": 2,
+          "title": "2. Asking to Repeat & Polite Follow-ups",
+          "category": "FOUNDATION",
+          "difficulty": "EASY",
+          "scenario": "You missed part of what a professor or interviewer said — how to stay calm and ask politely without sounding nervous.",
+          "partnerRole": "Ananya (Project Mentor)",
+          "userRole": "You",
+          "voiceName": "en-IN-NeerjaNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Before Friday's demo, make sure you benchmark the baseline model against the regularized pipeline with stratified splits.",
+              "hinglishHint": "Friday ke demo se pehle baseline model ko regularized pipeline aur stratified splits ke saath compare kar lena."
+            },
+            {
+              "speaker": "user",
+              "text": "Sorry, could you repeat that last part a little more slowly? I want to make sure I note down the exact requirement.",
+              "hinglishHint": "Sorry, kya aap aakhri hissa thoda dheere repeat kar sakte hain? Main exact requirement note karna chahta hoon.",
+              "clozeText": "Sorry, could you ___ that last part ___? I want to make sure I note down ___.",
+              "clozeHint": "Politely ask to slow down/repeat and explain why.",
+              "focusWords": [
+                "repeat",
+                "slowly",
+                "requirement"
+              ],
+              "tip": "Use 'could you' instead of 'can you repeat?' — it sounds much more polite and professional."
+            },
+            {
+              "speaker": "ai",
+              "text": "Sure! Run both models using stratified five-fold splits and log the precision and recall side by side.",
+              "hinglishHint": "Zaroor! Dono models stratified 5-fold splits par chalao aur precision/recall side-by-side log karo."
+            },
+            {
+              "speaker": "user",
+              "text": "Got it, thank you. Just to confirm, should I share the comparison table before the meeting or walk through it live?",
+              "hinglishHint": "Samajh gaya, thank you. Bas confirm karna tha — comparison table meeting se pehle bhejoon ya live dikhaoon?",
+              "clozeText": "Got it, thank you. Just to confirm, should I ___ or ___?",
+              "clozeHint": "Use 'Just to confirm' and offer two clear options.",
+              "focusWords": [
+                "confirm",
+                "comparison",
+                "through"
+              ],
+              "tip": "'Just to confirm' is a golden phrase for meetings and interviews whenever you want clarity."
+            },
+            {
+              "speaker": "ai",
+              "text": "Sending it an hour early would be great, then we can jump straight into discussion.",
+              "hinglishHint": "Ek ghanta pehle bhej doge to badhiya hoga, phir seedha discussion start kar sakte hain."
+            },
+            {
+              "speaker": "user",
+              "text": "Sounds good. I'll send the summary table by Thursday evening and flag any unusual numbers.",
+              "hinglishHint": "Theek hai. Main Thursday evening tak summary table bhej dunga aur unusual numbers highlight kar dunga.",
+              "clozeText": "Sounds good. I'll send ___ by ___ and ___.",
+              "clozeHint": "Commit to a deliverable and timeline.",
+              "focusWords": [
+                "summary",
+                "evening",
+                "unusual"
+              ],
+              "tip": "Keep the ending crisp and downward in tone so you sound decisive."
+            }
+          ]
+        },
+        {
+          "slug": "en-hr-tell-me-about-yourself",
+          "order": 3,
+          "title": "3. Placement HR: Tell Me About Yourself",
+          "category": "INTERVIEW",
+          "difficulty": "MEDIUM",
+          "scenario": "Opening 90 seconds of a software engineering placement interview.",
+          "partnerRole": "Vikram (Hiring Manager)",
+          "userRole": "Candidate",
+          "voiceName": "en-IN-PrabhatNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Thanks for joining today. To kick things off, could you walk me through your background and what you're currently working on?",
+              "hinglishHint": "Join karne ke liye thanks. Shuru karte hain — apna background aur abhi kya kaam kar rahe ho, batao."
+            },
+            {
+              "speaker": "user",
+              "text": "Sure! I'm currently pursuing my M.Tech in Computer Science at IIT Patna. Before this, I worked as an Android and React Native developer intern.",
+              "hinglishHint": "Zaroor! Main abhi IIT Patna se M.Tech CS kar raha hoon. Isse pehle maine Android aur React Native intern ke roop mein kaam kiya.",
+              "clozeText": "Sure! I'm currently pursuing my ___ at ___. Before this, I worked as ___.",
+              "clozeHint": "State current program + past hands-on role.",
+              "focusWords": [
+                "pursuing",
+                "currently",
+                "developer"
+              ],
+              "tip": "Avoid saying 'Myself Azim'. Start directly with 'Sure!' or 'I'm currently pursuing...'."
+            },
+            {
+              "speaker": "ai",
+              "text": "Great. What project from your portfolio are you most proud of, and why?",
+              "hinglishHint": "Badhiya. Apne portfolio ka kaunsa project sabse proud lagta hai aur kyun?"
+            },
+            {
+              "speaker": "user",
+              "text": "I built a full-stack exam prep platform called Gate Guide AI using Node.js, PostgreSQL, and Prisma. It supports over two thousand previous-year questions and mock tests.",
+              "hinglishHint": "Maine Gate Guide AI naam ka full-stack platform banaya Node.js, PostgreSQL aur Prisma se, jisme 2,000+ PYQs aur mock tests hain.",
+              "clozeText": "I built ___ using ___. It supports ___.",
+              "clozeHint": "Name the project, tech stack, and one concrete number/impact.",
+              "focusWords": [
+                "architecture",
+                "thousand",
+                "previous"
+              ],
+              "tip": "Saying numbers clearly ('over two thousand') immediately builds credibility in interviews."
+            },
+            {
+              "speaker": "ai",
+              "text": "Nice impact. What kind of role are you aiming for after completing your M.Tech?",
+              "hinglishHint": "Achha impact hai. M.Tech ke baad kis type ka role target kar rahe ho?"
+            },
+            {
+              "speaker": "user",
+              "text": "I'm looking for a software engineering role where I can combine strong DSA fundamentals with scalable backend development and applied AI.",
+              "hinglishHint": "Main aisa SWE role dhoondh raha hoon jahan DSA fundamentals ke saath scalable backend aur applied AI par kaam kar sakoon.",
+              "clozeText": "I'm looking for a ___ role where I can combine ___ with ___.",
+              "clozeHint": "Connect your strengths to the role.",
+              "focusWords": [
+                "engineering",
+                "fundamentals",
+                "scalable"
+              ],
+              "tip": "Slow down slightly on 'scalable backend development' so every word stays distinct."
+            }
+          ]
+        },
+        {
+          "slug": "en-technical-dsa-explanation",
+          "order": 4,
+          "title": "4. Explaining Your DSA Solution Aloud",
+          "category": "INTERVIEW",
+          "difficulty": "MEDIUM",
+          "scenario": "Walking an interviewer through Two Sum and justifying why you switched from brute force to a hash map.",
+          "partnerRole": "Meera (Tech Interviewer)",
+          "userRole": "Candidate",
+          "voiceName": "en-IN-NeerjaNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Let's talk through your approach for Two Sum. How would you start if you had to solve it cleanly?",
+              "hinglishHint": "Two Sum ki approach batao. Clean tarike se solve karna ho to kaise start karoge?"
+            },
+            {
+              "speaker": "user",
+              "text": "First, a brute-force approach checks every pair using two nested loops, which takes quadratic time and constant space.",
+              "hinglishHint": "Pehle brute force mein do nested loops se har pair check karte hain — quadratic time, constant space.",
+              "clozeText": "First, a brute-force approach ___, which takes ___ time and ___ space.",
+              "clozeHint": "State brute-force logic + time/space complexity.",
+              "focusWords": [
+                "brute-force",
+                "nested",
+                "quadratic"
+              ],
+              "tip": "Always state the brute-force baseline first — interviewers score communication clarity, not just optimal code."
+            },
+            {
+              "speaker": "ai",
+              "text": "Right. How can we cut down that time complexity?",
+              "hinglishHint": "Sahi. Time complexity kam kaise kar sakte hain?"
+            },
+            {
+              "speaker": "user",
+              "text": "Instead of scanning twice, I store each number and its index in a hash map. For every new element, I check if its complement already exists.",
+              "hinglishHint": "Do baar scan karne ke bajaye har number aur uska index hash map mein rakhte hain, aur complement check karte hain.",
+              "clozeText": "Instead of scanning twice, I store ___ in a ___. For every element, I check if ___.",
+              "clozeHint": "Explain the trade-off and lookup logic.",
+              "focusWords": [
+                "instead",
+                "complement",
+                "already"
+              ],
+              "tip": "Pronounce 'complement' clearly (COM-pluh-ment)."
+            },
+            {
+              "speaker": "ai",
+              "text": "And what's one edge case you'd make sure to handle?",
+              "hinglishHint": "Aur ek edge case jo tum zaroor handle karoge?"
+            },
+            {
+              "speaker": "user",
+              "text": "I look up the complement before inserting the current element. That guarantees I never pair an element with itself, and overall it runs in linear time.",
+              "hinglishHint": "Current element insert karne se pehle complement check karta hoon, taaki same element khud se pair na ho. Overall linear time.",
+              "clozeText": "I look up ___ before ___. That prevents ___ and runs in ___ time.",
+              "clozeHint": "Describe ordering guard + final complexity.",
+              "focusWords": [
+                "guarantees",
+                "before",
+                "linear"
+              ],
+              "tip": "Clear structure: Guard -> Why it matters -> Final complexity."
+            }
+          ]
+        },
+        {
+          "slug": "en-viva-ml-defense",
+          "order": 5,
+          "title": "5. M.Tech Viva & Research Defense",
+          "category": "ACADEMIC",
+          "difficulty": "HARD",
+          "scenario": "Defending your model choices and evaluation metrics calmly during an IIT professor viva.",
+          "partnerRole": "Dr. Sharma (Examiner)",
+          "userRole": "Student",
+          "voiceName": "en-IN-PrabhatNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "In your sequence translation experiment, why did you compare GRU against LSTM instead of only training one model?",
+              "hinglishHint": "Translation experiment mein sirf ek model train karne ke bajaye GRU aur LSTM compare kyun kiye?"
+            },
+            {
+              "speaker": "user",
+              "text": "We wanted to measure the trade-off between model capacity and training speed. GRU has fewer gates, so it trains faster while often matching LSTM accuracy.",
+              "hinglishHint": "Hum model capacity aur training speed ka trade-off dekhna chahte the. GRU mein kam gates hote hain, isliye fast train hota hai.",
+              "clozeText": "We wanted to measure the trade-off between ___ and ___. GRU has ___, so it ___.",
+              "clozeHint": "Explain motivation + key architectural difference.",
+              "focusWords": [
+                "trade-off",
+                "capacity",
+                "fewer"
+              ],
+              "tip": "'Trade-off' and 'fewer gates' sound crisp and research-grade."
+            },
+            {
+              "speaker": "ai",
+              "text": "Fair point. And why did you keep teacher forcing enabled during training?",
+              "hinglishHint": "Sahi point hai. Training mein teacher forcing on kyun rakha?"
+            },
+            {
+              "speaker": "user",
+              "text": "Teacher forcing feeds the true previous token instead of the model's prediction, which stabilizes gradients and speeds up early convergence.",
+              "hinglishHint": "Teacher forcing model ke prediction ke bajaye actual pichhla token deta hai, jisse gradients stable rehte hain aur convergence fast hoti hai.",
+              "clozeText": "Teacher forcing feeds ___ instead of ___, which stabilizes ___.",
+              "clozeHint": "Define what it does and why it helps training.",
+              "focusWords": [
+                "stabilizes",
+                "gradients",
+                "convergence"
+              ],
+              "tip": "Pause briefly right after the comma before 'which stabilizes gradients'."
+            },
+            {
+              "speaker": "ai",
+              "text": "What would happen if you relied on accuracy alone instead of checking error rates across noisy inputs?",
+              "hinglishHint": "Agar sirf accuracy dekhoge aur noisy inputs par check nahi karoge to kya issue aayega?"
+            },
+            {
+              "speaker": "user",
+              "text": "Raw accuracy can hide class imbalance or poor robustness. Checking precision, recall, and noisy validation splits tells us how well the model generalizes.",
+              "hinglishHint": "Sirf accuracy class imbalance ya weak robustness chhupa sakti hai. Precision, recall aur noisy splits batate hain ki model kitna generalize karta hai.",
+              "clozeText": "Raw accuracy can hide ___. Checking ___ tells us how well ___.",
+              "clozeHint": "Highlight limitation of accuracy + better metrics.",
+              "focusWords": [
+                "imbalance",
+                "robustness",
+                "generalizes"
+              ],
+              "tip": "Deliver this calmly in three short beats — don't rush the final word 'generalizes'."
+            }
+          ]
+        },
+        {
+          "slug": "en-workplace-standup-and-blocker",
+          "order": 6,
+          "title": "6. Daily Engineering Standup & Escalating a Blocker",
+          "category": "WORKPLACE",
+          "difficulty": "MEDIUM",
+          "scenario": "Giving a crisp 30-second update in a remote engineering team standup.",
+          "partnerRole": "Neha (Tech Lead)",
+          "userRole": "Engineer",
+          "voiceName": "en-IN-NeerjaNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Morning! Ready with your quick update — what did you wrap up yesterday and anything blocking you?",
+              "hinglishHint": "Morning! Apna quick update do — kal kya finish kiya aur koi blocker hai kya?"
+            },
+            {
+              "speaker": "user",
+              "text": "Yesterday I finished wiring the multi-language sandbox API and tested it across C++ and Python inputs. Today I'm integrating the automated voice scoring flow.",
+              "hinglishHint": "Kal maine multi-language sandbox API complete kiya aur C++/Python test kiya. Aaj voice scoring integrate kar raha hoon.",
+              "clozeText": "Yesterday I finished ___. Today I'm focusing on ___.",
+              "clozeHint": "1 completed item + 1 active item.",
+              "focusWords": [
+                "finished",
+                "sandbox",
+                "integrating"
+              ],
+              "tip": "Great standups stay under 20 seconds: Past -> Today -> Blocker."
+            },
+            {
+              "speaker": "ai",
+              "text": "Awesome. Any blockers we should unblock together right after this call?",
+              "hinglishHint": "Badhiya. Koi blocker hai jo call ke baad resolve karna chahiye?"
+            },
+            {
+              "speaker": "user",
+              "text": "One small blocker: the staging API key is throwing a 404 due to a duplicate base path. I've isolated the issue and just need ten minutes to verify the fix.",
+              "hinglishHint": "Ek chhota blocker hai: staging API key duplicate path ki wajah se 404 de rahi hai. Issue mil gaya hai, fix verify karne mein 10 minute lagenge.",
+              "clozeText": "One small blocker: ___. I've isolated the issue and just need ___.",
+              "clozeHint": "State the bug clearly + your ETA/next step.",
+              "focusWords": [
+                "duplicate",
+                "isolated",
+                "verify"
+              ],
+              "tip": "Pairing a problem with an ETA shows ownership instead of just complaining."
+            },
+            {
+              "speaker": "ai",
+              "text": "Clean catch. Drop a quick message in the channel once it's green!",
+              "hinglishHint": "Achha pakda. Green hote hi channel pe message daal dena!"
+            },
+            {
+              "speaker": "user",
+              "text": "Will do! I'll post the test results in Slack as soon as it passes.",
+              "hinglishHint": "Zaroor! Pass hote hi test results Slack pe daal dunga.",
+              "clozeText": "Will do! I'll post ___ as soon as ___.",
+              "clozeHint": "Short confirmation + clear action.",
+              "focusWords": [
+                "results",
+                "passes",
+                "soon"
+              ],
+              "tip": "Short, energetic closing — 'Will do!' sounds very natural in global teams."
+            }
+          ]
+        },
+        {
+          "slug": "en-behavioral-star-tough-bug",
+          "order": 7,
+          "title": "7. Behavioral STAR: Solving a Tough Production Bug",
+          "category": "INTERVIEW",
+          "difficulty": "HARD",
+          "scenario": "Answering 'Tell me about a time something broke right before a deadline' using the STAR framework.",
+          "partnerRole": "Ritu (Engineering Manager)",
+          "userRole": "Candidate",
+          "voiceName": "en-IN-NeerjaNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Tell me about a time a critical bug showed up right before a demo or deadline. How did you handle it?",
+              "hinglishHint": "Aisa koi waqt batao jab demo ya deadline se just pehle critical bug aa gaya. Tumne kaise handle kiya?"
+            },
+            {
+              "speaker": "user",
+              "text": "During my Android app release, a memory alignment error broke builds on newer devices just two days before submission.",
+              "hinglishHint": "Meri Android app release ke dauran, submission se sirf 2 din pehle memory alignment error ki wajah se naye devices par build toot gayi.",
+              "clozeText": "During my ___, a ___ broke builds just ___ before submission.",
+              "clozeHint": "Set the Situation clearly in one crisp sentence.",
+              "focusWords": [
+                "alignment",
+                "devices",
+                "submission"
+              ],
+              "tip": "Keep the Situation under 15 seconds — set the stakes without rambling."
+            },
+            {
+              "speaker": "ai",
+              "text": "That sounds stressful. What steps did you take to isolate and fix it?",
+              "hinglishHint": "Stressful raha hoga. Isolate aur fix karne ke liye kya steps liye?"
+            },
+            {
+              "speaker": "user",
+              "text": "I reproduced the crash on an emulator, audited our native dependencies, upgraded the incompatible library, and added an automated build check.",
+              "hinglishHint": "Maine emulator par crash reproduce kiya, native dependencies audit ki, purani library upgrade ki, aur automated build check add kiya.",
+              "clozeText": "I reproduced ___, audited ___, upgraded ___, and added ___.",
+              "clozeHint": "Use strong action verbs: reproduced, audited, upgraded, added.",
+              "focusWords": [
+                "reproduced",
+                "audited",
+                "incompatible",
+                "automated"
+              ],
+              "tip": "Pause briefly at each comma so your four actions sound structured and methodical."
+            },
+            {
+              "speaker": "ai",
+              "text": "And what was the outcome from that fix?",
+              "hinglishHint": "Aur us fix ka final result kya raha?"
+            },
+            {
+              "speaker": "user",
+              "text": "The update shipped on schedule with zero crash reports, and the checklist saved our team hours on every release after that.",
+              "hinglishHint": "Update time par ship ho gaya bina kisi crash ke, aur us checklist ne aage har release par team ke ghante bachaye.",
+              "clozeText": "The update shipped ___ with ___, and the checklist saved ___.",
+              "clozeHint": "Close with measurable Result + long-term impact.",
+              "focusWords": [
+                "schedule",
+                "reports",
+                "checklist"
+              ],
+              "tip": "Pronounce 'schedule' steadily and finish on a confident downward pitch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hinglish-to-english-bridge",
+      "title": "Unit 5: Hinglish → Natural Global English Bridge",
+      "language": "bilingual",
+      "level": "Bridge (Daily Indian English → Fluent)",
+      "description": "Eliminate direct Hindi-to-English translation mistakes by practicing natural paired lines — speak the Hindi thought first, then immediately read the natural English phrasing.",
+      "lessons": [
+        {
+          "slug": "bridge-common-office-upgrades",
+          "order": 1,
+          "title": "1. Everyday Phrase Upgrades (Cut Awkward Translations)",
+          "category": "BRIDGE",
+          "difficulty": "EASY",
+          "scenario": "Replacing direct literal translations ('do one thing', 'revert back', 'myself') with natural global English.",
+          "partnerRole": "Sam (Communication Coach)",
+          "userRole": "You",
+          "voiceName": "en-IN-PrabhatNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "Instead of saying 'Myself Azim and I am having one doubt', let's practice the crisp version. Ready?",
+              "hinglishHint": "'Myself' aur 'having one doubt' ki jagah natural English bolte hain. Ready?"
+            },
+            {
+              "speaker": "user",
+              "text": "Hi, I'm Azim. I have a quick question about this requirement whenever you have a minute.",
+              "hinglishHint": "Hi, main Azim hoon. Mujhe is requirement ke baare mein ek chhota doubt hai jab bhi aapke paas time ho.",
+              "clozeText": "Hi, I'm ___. I have a ___ about ___ whenever you have a minute.",
+              "clozeHint": "Natural intro + polite question framing.",
+              "focusWords": [
+                "quick",
+                "question",
+                "requirement"
+              ],
+              "tip": "Use 'have a quick question' instead of 'have one doubt' — sounds instantly polished globally."
+            },
+            {
+              "speaker": "ai",
+              "text": "Nice! Now try replacing 'Please revert back ASAP' when following up on an email.",
+              "hinglishHint": "Ab 'revert back ASAP' ko natural email follow-up mein badalte hain."
+            },
+            {
+              "speaker": "user",
+              "text": "Looking forward to your reply whenever you get a chance. Please let me know if you need anything else from my side.",
+              "hinglishHint": "Jab bhi mauka mile reply ka intezaar rahega. Aur kuch chahiye ho to batayiyega.",
+              "clozeText": "Looking forward to your ___ whenever you ___. Please let me know if ___.",
+              "clozeHint": "Polite follow-up without 'revert back'.",
+              "focusWords": [
+                "forward",
+                "chance",
+                "anything"
+              ],
+              "tip": "'Revert' already means return/reply, so you never need 'revert back'."
+            },
+            {
+              "speaker": "ai",
+              "text": "And finally, replace 'Do one thing, send me the file' when coordinating with teammates.",
+              "hinglishHint": "Aur aakhri: 'Do one thing' ko friendly suggestion me badlo."
+            },
+            {
+              "speaker": "user",
+              "text": "How about you send over the file first, and I'll review it before our evening call?",
+              "hinglishHint": "Ek kaam karo, file bhej do, aur main shaam ki call se pehle dekh loonga.",
+              "clozeText": "How about you ___, and I'll ___ before ___?",
+              "clozeHint": "Collaborative phrasing instead of giving orders.",
+              "focusWords": [
+                "about",
+                "review",
+                "evening"
+              ],
+              "tip": "'How about you...' turns a blunt order into teamwork."
+            }
+          ]
+        },
+        {
+          "slug": "bridge-softening-requests-and-disagreement",
+          "order": 2,
+          "title": "2. Softening Direct Hindi Commands Into Polite English",
+          "category": "BRIDGE",
+          "difficulty": "MEDIUM",
+          "scenario": "Turning blunt Hindi-style English ('Tell me fast', 'This is wrong', 'Give me 5 minutes') into smooth collaborative English.",
+          "partnerRole": "Sam (Communication Coach)",
+          "userRole": "You",
+          "voiceName": "en-IN-PrabhatNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "In Hindi we casually say 'Yeh galat hai, aise mat karo'. How do we say that politely to a teammate in English?",
+              "hinglishHint": "Direct 'This is wrong, don't do it like this' bolne ke bajaye polite English mein kaise bolenge?"
+            },
+            {
+              "speaker": "user",
+              "text": "I see what you're going for, though I think this edge case might break. Could we try a slightly safer approach?",
+              "hinglishHint": "Main samajh raha hoon tum kya karna chahte ho, par shayad yeh edge case toot jaye. Kya thoda safer approach try karein?",
+              "clozeText": "I see what you're ___, though I think ___. Could we try ___?",
+              "clozeHint": "Validate first, then raise the concern gently.",
+              "focusWords": [
+                "though",
+                "slightly",
+                "approach"
+              ],
+              "tip": "Using 'though' and 'Could we try' softens disagreement immediately."
+            },
+            {
+              "speaker": "ai",
+              "text": "Nice! Now upgrade 'Wait, give me five minutes, I am busy right now'.",
+              "hinglishHint": "Ab 'Wait, give me five minutes, I am busy' ko professional banao."
+            },
+            {
+              "speaker": "user",
+              "text": "I'm right in the middle of something — could I call you back in five minutes?",
+              "hinglishHint": "Main abhi ek kaam ke beech mein hoon — kya main paanch minute mein wapas call karoon?",
+              "clozeText": "I'm right in the ___ — could I ___ in five minutes?",
+              "clozeHint": "Natural idiom: 'right in the middle of something'.",
+              "focusWords": [
+                "middle",
+                "something",
+                "minutes"
+              ],
+              "tip": "Keep the tone warm; 'in the middle of something' sounds much friendlier than 'I am busy'."
+            },
+            {
+              "speaker": "ai",
+              "text": "Last one: instead of 'I didn't understand anything', what should you say in class or a meeting?",
+              "hinglishHint": "'Mujhe kuch samajh nahi aaya' ko confident tarike se English mein bolo."
+            },
+            {
+              "speaker": "user",
+              "text": "I followed the first half, but I got a bit lost on the transition step. Could you walk through that part once more?",
+              "hinglishHint": "Pehla hissa samajh aa gaya, par transition step par thoda confuse ho gaya. Kya woh part ek baar phir samjha sakte hain?",
+              "clozeText": "I followed ___, but I got a bit lost on ___. Could you walk through ___?",
+              "clozeHint": "Pinpoint the exact spot where you got lost.",
+              "focusWords": [
+                "followed",
+                "transition",
+                "through"
+              ],
+              "tip": "Pinpointing what you DID understand makes you sound sharp, not confused."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "spoken-hindi-professional-and-social",
+      "title": "Unit 6: Spoken Hindi (Daily to Professional)",
+      "language": "hi",
+      "level": "Progressive (Polite Daily → Presentations)",
+      "description": "Practice clear, articulate, polite Hindi for presentations, client conversations, faculty discussions, and everyday confidence — with full Devanagari reading + voice scoring.",
+      "lessons": [
+        {
+          "slug": "hi-polite-self-intro",
+          "order": 1,
+          "title": "1. प्रभावी परिचय (Polite Formal Intro)",
+          "category": "FOUNDATION",
+          "difficulty": "EASY",
+          "scenario": "किसी सेमिनार या औपचारिक कार्यक्रम में एक नए व्यक्ति को अपना परिचय देना।",
+          "partnerRole": "राजेश (वरिष्ठ सहकर्मी)",
+          "userRole": "आप",
+          "voiceName": "hi-IN-MadhurNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "नमस्ते! मैंने आपको पहले यहाँ नहीं देखा। क्या आप भी आज के टेक्निकल सेशन के लिए आए हैं?",
+              "hinglishHint": "Namaste! Maine aapko pehle yahan nahi dekha. Kya aap bhi aaj ke technical session ke liye aaye hain?"
+            },
+            {
+              "speaker": "user",
+              "text": "नमस्ते सर, जी हाँ! मेरा नाम अज़ीम है और मैं आईआईटी पटना से कंप्यूटर साइंस में एमटेक कर रहा हूँ।",
+              "hinglishHint": "Namaste sir, ji haan! Mera naam Azim hai aur main IIT Patna se Computer Science mein M.Tech kar raha hoon.",
+              "clozeText": "नमस्ते सर, जी हाँ! मेरा नाम ___ है और मैं ___ से ___ कर रहा हूँ।",
+              "clozeHint": "Apna naam, sanstha aur course batayein.",
+              "focusWords": [
+                "नमस्ते",
+                "कंप्यूटर",
+                "एमटेक"
+              ],
+              "tip": "वाक्य को साफ़ लय में बोलें और 'जी हाँ' के बाद हल्का विराम लें।"
+            },
+            {
+              "speaker": "ai",
+              "text": "बहुत बढ़िया! आपकी रुचि किन विषयों या परियोजनाओं में ज़्यादा है?",
+              "hinglishHint": "Bahut badhiya! Aapki ruchi kin vishayon ya pariyojanaon mein zyada hai?"
+            },
+            {
+              "speaker": "user",
+              "text": "मेरी मुख्य रुचि सॉफ्टवेयर डेवलपमेंट और मशीन लर्निंग में है। हाल ही में मैंने छात्रों के लिए एक अभ्यास प्लेटफ़ॉर्म बनाया है।",
+              "hinglishHint": "Meri mukhya ruchi software development aur machine learning mein hai. Haal hi mein maine students ke liye ek practice platform banaya hai.",
+              "clozeText": "मेरी मुख्य रुचि ___ में है। हाल ही में मैंने ___ बनाया है।",
+              "clozeHint": "Apni ruchi aur ek haal ka project batayein.",
+              "focusWords": [
+                "मुख्य",
+                "अभ्यास",
+                "प्लेटफ़ॉर्म"
+              ],
+              "tip": "'मुख्य' और 'अभ्यास' के उच्चारण पर ध्यान दें, जल्दबाज़ी न करें।"
+            },
+            {
+              "speaker": "ai",
+              "text": "यह सुनकर अच्छा लगा। कार्यक्रम के बाद उस प्रोजेक्ट के बारे में ज़रूर बताइएगा।",
+              "hinglishHint": "Yeh sunkar achha laga. Karyakram ke baad us project ke baare mein zaroor batayiyega."
+            },
+            {
+              "speaker": "user",
+              "text": "बिल्कुल सर, मुझे अपने काम के बारे में साझा करके बहुत खुशी होगी। धन्यवाद!",
+              "hinglishHint": "Bilkul sir, mujhe apne kaam ke baare mein share karke bahut khushi hogi. Dhanyavaad!",
+              "clozeText": "बिल्कुल सर, मुझे ___ बहुत खुशी होगी। धन्यवाद!",
+              "clozeHint": "Vinamra samapti aur dhanyavaad.",
+              "focusWords": [
+                "बिल्कुल",
+                "साझा",
+                "धन्यवाद"
+              ],
+              "tip": "'धन्यवाद' स्पष्ट और शांत स्वर में बोलें।"
+            }
+          ]
+        },
+        {
+          "slug": "hi-office-project-update",
+          "order": 2,
+          "title": "2. टीम मीटिंग में प्रोजेक्ट अपडेट (Workplace Hindi)",
+          "category": "WORKPLACE",
+          "difficulty": "MEDIUM",
+          "scenario": "प्रोजेक्ट लीड के साथ साप्ताहिक प्रगति और एक तकनीकी बाधा पर चर्चा करना।",
+          "partnerRole": "प्रिया (टीम लीड)",
+          "userRole": "आप",
+          "voiceName": "hi-IN-SwaraNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "इस सप्ताह के काम का क्या अपडेट है? क्या बैकएंड और डेटाबेस वाला हिस्सा पूरा हो गया?",
+              "hinglishHint": "Is saptaah ke kaam ka kya update hai? Kya backend aur database wala hissa poora ho gaya?"
+            },
+            {
+              "speaker": "user",
+              "text": "जी, डेटाबेस सेटअप और मुख्य एपीआई पूरा हो चुका है। सभी टेस्ट केस सही ढंग से पास हो रहे हैं।",
+              "hinglishHint": "Ji, database setup aur mukhya API poora ho chuka hai. Sabhi test cases sahi dhang se pass ho rahe hain.",
+              "clozeText": "जी, ___ पूरा हो चुका है। सभी ___ सही ढंग से ___।",
+              "clozeHint": "Completed task aur testing result batayein.",
+              "focusWords": [
+                "सेटअप",
+                "मुख्य",
+                "तरीके"
+              ],
+              "tip": "छोटे और सटीक वाक्य प्रोफ़ेशनल बातचीत में ज़्यादा असरदार लगते हैं।"
+            },
+            {
+              "speaker": "ai",
+              "text": "अच्छा काम! क्या आगे बढ़ने में कोई तकनीकी परेशानी आ रही है?",
+              "hinglishHint": "Achha kaam! Kya aage badhne mein koi technical pareshani aa rahi hai?"
+            },
+            {
+              "speaker": "user",
+              "text": "एक छोटा विषय है — ऑडियो प्रोसेसिंग की गति थोड़ी धीमी थी, लेकिन मैंने एक बेहतर विकल्प खोज लिया है और आज शाम तक सुधार हो जाएगा।",
+              "hinglishHint": "Ek chhota vishay hai — audio processing thodi slow thi, lekin maine better option dhoondh liya hai aur aaj shaam tak fix ho jayega.",
+              "clozeText": "एक छोटा विषय है — ___, लेकिन मैंने ___ और ___ तक सुधार हो जाएगा।",
+              "clozeHint": "Samasya + samadhan + samay seema.",
+              "focusWords": [
+                "समस्या",
+                "बेहतर",
+                "विकल्प"
+              ],
+              "tip": "'लेकिन मैंने' पर थोड़ा ज़ोर दें ताकि समाधान-केंद्रित रवैया दिखे।"
+            },
+            {
+              "speaker": "ai",
+              "text": "बहुत बढ़िया, सुधार होने पर एक बार पूरी टीम के साथ साझा कर देना।",
+              "hinglishHint": "Bahut badhiya, fix hone par ek baar poori team ke saath share kar dena."
+            },
+            {
+              "speaker": "user",
+              "text": "ठीक है, पूरा होते ही मैं विस्तृत नोट्स और परिणाम ग्रुप में भेज दूँगा।",
+              "hinglishHint": "Theek hai, poora hote hi main detailed notes aur results group mein bhej dunga.",
+              "clozeText": "ठीक है, पूरा होते ही मैं ___ भेज दूँगा।",
+              "clozeHint": "Follow-up commitment batayein.",
+              "focusWords": [
+                "विस्तृत",
+                "परिणाम"
+              ],
+              "tip": "'विस्तृत' (vis-trit) साफ़-साफ़ बोलें।"
+            }
+          ]
+        },
+        {
+          "slug": "hi-presenting-complex-idea-simply",
+          "order": 3,
+          "title": "3. कठिन विषय को सरल शब्दों में समझाना",
+          "category": "PRESENTATION",
+          "difficulty": "MEDIUM",
+          "scenario": "किसी जूनियर छात्र या गैर-तकनीकी व्यक्ति को एल्गोरिदम या डेटाबेस का महत्व सरल हिंदी में समझाना।",
+          "partnerRole": "अमित (नया छात्र)",
+          "userRole": "मेंटोर",
+          "voiceName": "hi-IN-MadhurNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "भैया, बाइनरी सर्च आख़िर सामान्य सर्च से इतना तेज़ क्यों होता है?",
+              "hinglishHint": "Bhaiya, binary search aakhir normal search se itna fast kyun hota hai?"
+            },
+            {
+              "speaker": "user",
+              "text": "इसे एक किताब के उदाहरण से समझो। अगर शब्दकोश में कोई शब्द खोजना हो, तो हम हर पन्ना नहीं पलटते, बल्कि बीच से खोलकर आधा हिस्सा छोड़ देते हैं।",
+              "hinglishHint": "Ise ek kitaab ke example se samjho. Dictionary mein word dhoondhna ho to har page nahi dekhte, beech se kholkar aadha chhod dete hain.",
+              "clozeText": "इसे ___ के उदाहरण से समझो। हम हर पन्ना नहीं पलटते, बल्कि ___।",
+              "clozeHint": "Ek aasan rozmarra ka udaharan dein.",
+              "focusWords": [
+                "उदाहरण",
+                "शब्दकोश",
+                "हिस्सा"
+              ],
+              "tip": "उदाहरण देते समय गति थोड़ी धीमी रखें ताकि सुनने वाला कल्पना कर सके।"
+            },
+            {
+              "speaker": "ai",
+              "text": "अच्छा, यानी हर कदम पर काम आधा होता जाता है! क्या यह हर लिस्ट पर काम करता है?",
+              "hinglishHint": "Achha, yaani har step par kaam aadha hota jaata hai! Kya yeh har list par kaam karta hai?"
+            },
+            {
+              "speaker": "user",
+              "text": "नहीं, इसकी सबसे ज़रूरी शर्त यही है कि डेटा पहले से सही क्रम में यानी सॉर्टेड होना चाहिए।",
+              "hinglishHint": "Nahi, iski sabse zaroori shart yahi hai ki data pehle se sahi order mein yaani sorted hona chahiye.",
+              "clozeText": "नहीं, इसकी सबसे ज़रूरी शर्त यही है कि ___।",
+              "clozeHint": "Mukhya shart batayein.",
+              "focusWords": [
+                "ज़रूरी",
+                "शर्त",
+                "क्रम"
+              ],
+              "tip": "'शर्त' और 'क्रम' को साफ़ उच्चारण के साथ बोलें।"
+            },
+            {
+              "speaker": "ai",
+              "text": "बढ़िया समझ में आया! धन्यवाद।",
+              "hinglishHint": "Badhiya samajh mein aaya! Dhanyavaad."
+            },
+            {
+              "speaker": "user",
+              "text": "कोई बात नहीं! एक छोटा सवाल अपने हाथ से लिखकर अभ्यास ज़रूर करना, इससे अवधारणा पक्की हो जाएगी।",
+              "hinglishHint": "Koi baat nahi! Ek chhota sawaal khud se likhkar practice zaroor karna, concept pakka ho jayega.",
+              "clozeText": "कोई बात नहीं! एक छोटा सवाल ___ अभ्यास ज़रूर करना।",
+              "clozeHint": "Protsahan bhara agla kadam batayein.",
+              "focusWords": [
+                "अभ्यास",
+                "अवधारणा"
+              ],
+              "tip": "मुस्कान और शांत लय के साथ समाप्त करें।"
+            }
+          ]
+        },
+        {
+          "slug": "hi-disagreeing-politely",
+          "order": 4,
+          "title": "4. विनम्रता से असहमत होना (Respectful Disagreement)",
+          "category": "COMMUNICATION",
+          "difficulty": "HARD",
+          "scenario": "समूह चर्चा या प्रोजेक्ट मीटिंग में बिना टकराव के अपना अलग विचार रखना।",
+          "partnerRole": "कविता (सहकर्मी)",
+          "userRole": "आप",
+          "voiceName": "hi-IN-SwaraNeural",
+          "turns": [
+            {
+              "speaker": "ai",
+              "text": "मेरा मानना है कि हमें सारे फीचर्स एक ही बार में लॉन्च कर देने चाहिए, इससे ज़्यादा उपयोगकर्ता आकर्षित होंगे।",
+              "hinglishHint": "Mera maanna hai ki hume saare features ek hi baar mein launch kar dene chahiye."
+            },
+            {
+              "speaker": "user",
+              "text": "आपका विचार बहुत अच्छा है, लेकिन मेरा सुझाव है कि पहले हम मुख्य फीचर को मज़बूत करके जारी करें और प्रतिक्रिया के आधार पर सुधार करें।",
+              "hinglishHint": "Aapka vichaar bahut achha hai, lekin mera sujhaav hai ki pehle core feature strong karke launch karein aur feedback ke hisaab se sudhaar karein.",
+              "clozeText": "आपका विचार बहुत अच्छा है, लेकिन मेरा सुझाव है कि ___।",
+              "clozeHint": "Pehle sahmati dikhayein, phir apna sujhaav rakhein.",
+              "focusWords": [
+                "सुझाव",
+                "मज़बूत",
+                "प्रतिक्रिया"
+              ],
+              "tip": "असहमति से पहले हमेशा सामने वाले के विचार का सम्मान करें — इससे बहस रचनात्मक बनती है।"
+            },
+            {
+              "speaker": "ai",
+              "text": "क्या इससे शुरुआती प्रभाव कम नहीं पड़ेगा?",
+              "hinglishHint": "Kya isse shuruati impact kam nahi padega?"
+            },
+            {
+              "speaker": "user",
+              "text": "असली प्रभाव गुणवत्ता से बनता है। अगर पहले अनुभव में कोई बड़ी त्रुटि आ गई, तो उपयोगकर्ता वापस नहीं आएँगे।",
+              "hinglishHint": "Asli impact quality se banta hai. Agar pehle experience mein badi galti aa gayi to users wapas nahi aayenge.",
+              "clozeText": "असली प्रभाव ___ से बनता है। अगर ___ तो ___।",
+              "clozeHint": "Tark ke saath apni baat spasht karein.",
+              "focusWords": [
+                "गुणवत्ता",
+                "अनुभव",
+                "त्रुटि"
+              ],
+              "tip": "'गुणवत्ता' और 'त्रुटि' को ठहरकर बोलें — प्रभावशाली लगता है।"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

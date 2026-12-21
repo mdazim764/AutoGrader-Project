@@ -10,6 +10,7 @@ const STARTERS = {
 };
 
 export default function CustomPlaygroundTab() {
+  const [leftTab, setLeftTab] = useState("mentor"); // "details" | "mentor"
   const [title, setTitle] = useState("Custom Practice / Concept Lab");
   const [referenceUrl, setReferenceUrl] = useState("");
   const [statement, setStatement] = useState("");
@@ -21,6 +22,7 @@ export default function CustomPlaygroundTab() {
   const [output, setOutput] = useState(null);
   const [running, setRunning] = useState(false);
   const [bottomTab, setBottomTab] = useState("input"); // "input" | "result"
+  const [copied, setCopied] = useState(false);
 
   function switchLang(nextLang) {
     setLanguage(nextLang);
@@ -44,6 +46,12 @@ export default function CustomPlaygroundTab() {
     }
   }
 
+  async function handleCopy() {
+    await navigator.clipboard.writeText(code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  }
+
   const firstRes = output?.results?.[0];
   const lastError =
     output?.compileError ||
@@ -52,9 +60,99 @@ export default function CustomPlaygroundTab() {
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-10">
-      {/* LEFT 60% (6 cols): ONLY Code Editor + Bottom Result */}
-      <div className="flex h-[80vh] flex-col gap-3 rounded-xl border border-gray-800 bg-gray-900 p-3 lg:col-span-6">
-        {/* Editor Toolbar */}
+      {/* LEFT 40% (4 cols): Problem Details / AI Mentor (Matches Main DSA Editor) */}
+      <section className="flex h-[78vh] flex-col rounded-xl border border-gray-800 bg-gray-900 p-3 lg:col-span-4">
+        <div className="mb-3 flex items-center justify-between border-b border-gray-800 pb-2">
+          <div className="flex gap-1.5">
+            {[
+              ["details", "Problem Details"],
+              ["mentor", "AI Mentor"],
+            ].map(([k, label]) => (
+              <button
+                key={k}
+                onClick={() => setLeftTab(k)}
+                className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                  leftTab === k
+                    ? "bg-blue-600 text-white"
+                    : "text-gray-400 hover:bg-gray-800 hover:text-gray-200"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {referenceUrl && (
+            <a
+              href={referenceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs text-blue-400 underline"
+            >
+              Open Link ↗
+            </a>
+          )}
+        </div>
+
+        {leftTab === "details" && (
+          <div className="flex-1 space-y-3 overflow-y-auto pr-1">
+            <div>
+              <label className="mb-1 block text-[11px] font-medium text-gray-400">
+                Problem Title / Concept Topic
+              </label>
+              <input
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g., Segment Tree Range Sum"
+                className="w-full rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-xs text-gray-100 focus:border-blue-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-[11px] font-medium text-gray-400">
+                Reference Link (Optional)
+              </label>
+              <input
+                value={referenceUrl}
+                onChange={(e) => setReferenceUrl(e.target.value)}
+                placeholder="https://leetcode.com/problems/..."
+                className="w-full rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-xs text-gray-100 focus:border-blue-500 focus:outline-none"
+              />
+            </div>
+
+            <div className="flex flex-1 flex-col">
+              <label className="mb-1 block text-[11px] font-medium text-gray-400">
+                Problem Statement / Concept Goal (AI Mentor reads this automatically)
+              </label>
+              <textarea
+                rows={14}
+                value={statement}
+                onChange={(e) => setStatement(e.target.value)}
+                placeholder="Paste problem statement, constraints, examples, or what concept you want to practice..."
+                className="w-full flex-1 rounded-lg border border-gray-700 bg-gray-950 p-3 text-xs leading-relaxed text-gray-100 focus:border-blue-500 focus:outline-none"
+              />
+            </div>
+          </div>
+        )}
+
+        {leftTab === "mentor" && (
+          <div className="min-h-0 flex-1">
+            <AiMentorChat
+              mode="playground"
+              customTitle={title}
+              customStatement={statement}
+              customUrl={referenceUrl}
+              language={language}
+              code={code}
+              lastError={lastError}
+            />
+          </div>
+        )}
+      </section>
+
+      {/* RIGHT 60% (6 cols): Code Editor + Bottom Custom Input / Result */}
+      <section className="flex h-[78vh] flex-col gap-3 rounded-xl border border-gray-800 bg-gray-900 p-3 lg:col-span-6">
+        {/* Editor Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
           <div className="flex items-center gap-2">
             <select
@@ -84,6 +182,12 @@ export default function CustomPlaygroundTab() {
             >
               Reset
             </button>
+            <button
+              onClick={handleCopy}
+              className="rounded border border-gray-700 px-2.5 py-1 text-xs text-gray-300 hover:bg-gray-800"
+            >
+              {copied ? "Copied!" : "Copy"}
+            </button>
           </div>
 
           <button
@@ -104,7 +208,7 @@ export default function CustomPlaygroundTab() {
           fontSize={fontSize}
         />
 
-        {/* Bottom Panel: Input & Output Result */}
+        {/* Bottom Panel: Custom Input & Result */}
         <div className="rounded-lg border border-gray-800 bg-gray-950 p-3">
           <div className="mb-2 flex items-center justify-between border-b border-gray-800 pb-2">
             <div className="flex gap-2">
@@ -185,57 +289,7 @@ export default function CustomPlaygroundTab() {
             </div>
           )}
         </div>
-      </div>
-
-      {/* RIGHT 40% (4 cols): Problem Details + AI Mentor */}
-      <div className="flex h-[80vh] flex-col gap-3 lg:col-span-4">
-        <div className="space-y-2 rounded-xl border border-gray-800 bg-gray-900 p-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-gray-300">Problem / Concept Details</span>
-            {referenceUrl && (
-              <a
-                href={referenceUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-xs text-blue-400 underline"
-              >
-                Open Link ↗
-              </a>
-            )}
-          </div>
-          <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Problem title or topic..."
-            className="w-full rounded border border-gray-700 bg-gray-950 px-2.5 py-1.5 text-xs text-gray-100"
-          />
-          <input
-            value={referenceUrl}
-            onChange={(e) => setReferenceUrl(e.target.value)}
-            placeholder="Optional LeetCode / GFG / TUF link..."
-            className="w-full rounded border border-gray-700 bg-gray-950 px-2.5 py-1.5 text-xs text-gray-100"
-          />
-          <textarea
-            rows={3}
-            value={statement}
-            onChange={(e) => setStatement(e.target.value)}
-            placeholder="Paste problem statement or concept goal (AI Mentor reads this automatically)..."
-            className="w-full rounded border border-gray-700 bg-gray-950 p-2 text-xs text-gray-100"
-          />
-        </div>
-
-        <div className="min-h-0 flex-1">
-          <AiMentorChat
-            mode="playground"
-            customTitle={title}
-            customStatement={statement}
-            customUrl={referenceUrl}
-            language={language}
-            code={code}
-            lastError={lastError}
-          />
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

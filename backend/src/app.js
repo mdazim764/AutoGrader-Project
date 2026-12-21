@@ -16,5 +16,6 @@ app.use("/api/problems", problemRoutes);
 app.use("/api/submissions", submissionRoutes);
 app.locals.prisma = prisma;
 app.use("/api/prep", prepOsRouter);
+app.use("/api/prep/comm", require("./routes/comm-coach"));
 
 module.exports = app;

@@ -4,6 +4,7 @@ import VideoLibraryTab from "../components/prep/VideoLibraryTab";
 import AiMentorChat from "../components/prep/AiMentorChat";
 import CustomPlaygroundTab from "../components/prep/CustomPlaygroundTab";
 import CodeEditorBox from "../components/prep/CodeEditorBox";
+import VoiceCourseTab from "../components/prep/VoiceCourseTab";
 
 const VOICE = import.meta.env.VITE_VOICE_WORKER_URL || "http://127.0.0.1:8001";
 
@@ -824,7 +825,7 @@ export default function PrepOsWorkspace() {
       {tab === "videos" && <VideoLibraryTab onJumpToProblem={(slug) => loadProblem(slug, true)} />}
 
       {/* TAB 4: VOICE MIRROR */}
-      {tab === "voice" && (
+      {/* {tab === "voice" && (
         <section className="space-y-3 rounded-xl border border-gray-800 bg-gray-900 p-4">
           <h3 className="text-lg font-semibold">Daily 5-Min Speaking &amp; Voice Mirror</h3>
           <div className="flex gap-2">
@@ -889,7 +890,8 @@ export default function PrepOsWorkspace() {
             </div>
           )}
         </section>
-      )}
+      )} */}
+      {tab === "voice" && <VoiceCourseTab onActivityDone={loadDashboard} />}
 
       {/* TAB 5: MISSION & CONTEST */}
       {tab === "mission" && (

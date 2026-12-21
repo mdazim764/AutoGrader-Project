@@ -48,3 +48,19 @@ export const prepApi = {
   runPlayground: (payload) =>
     api.post("/prep/playground/run", payload).then((r) => r.data),
 };
+
+export const commApi = {
+  getCourses: (language = "ALL") =>
+    api.get(`/prep/comm/courses?language=${language}`).then((r) => r.data),
+  generateLesson: (payload) =>
+    api.post("/prep/comm/lessons/generate", payload).then((r) => r.data),
+  startSession: (payload) =>
+    api.post("/prep/comm/sessions/start", payload).then((r) => r.data),
+  submitTurn: (sessionId, payload) =>
+    api
+      .post(`/prep/comm/sessions/${sessionId}/turn`, payload)
+      .then((r) => r.data),
+  completeSession: (sessionId) =>
+    api.post(`/prep/comm/sessions/${sessionId}/complete`).then((r) => r.data),
+  getProgress: () => api.get("/prep/comm/progress").then((r) => r.data),
+};
