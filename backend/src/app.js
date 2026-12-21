@@ -10,12 +10,15 @@ const prepOsRouter = require("./routes/prep-os");
 const app = express();
 
 app.use(cors());
-app.use(express.json({ limit: "256kb" }));
+app.use(express.json({ limit: "10mb" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/problems", problemRoutes);
 app.use("/api/submissions", submissionRoutes);
 app.locals.prisma = prisma;
 app.use("/api/prep", prepOsRouter);
 app.use("/api/prep/comm", require("./routes/comm-coach"));
+app.use("/api/prep", prepOsRouter);
+app.use("/api/prep/comm", require("./routes/comm-coach"));
+app.use("/api/prep/books", require("./routes/book-reader"));
 
 module.exports = app;

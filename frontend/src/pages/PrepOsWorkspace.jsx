@@ -5,6 +5,7 @@ import AiMentorChat from "../components/prep/AiMentorChat";
 import CustomPlaygroundTab from "../components/prep/CustomPlaygroundTab";
 import CodeEditorBox from "../components/prep/CodeEditorBox";
 import VoiceCourseTab from "../components/prep/VoiceCourseTab";
+import BookReaderTab from "../components/prep/BookReaderTab";
 
 const VOICE = import.meta.env.VITE_VOICE_WORKER_URL || "http://127.0.0.1:8001";
 
@@ -313,6 +314,9 @@ export default function PrepOsWorkspace() {
           </button>
           <button className={tabBtn("voice")} onClick={() => setTab("voice")}>
             Voice Mirror
+          </button>
+          <button className={tabBtn("books")} onClick={() => setTab("books")}>
+            Book Reading
           </button>
           <button className={tabBtn("mission")} onClick={() => setTab("mission")}>
             Mission &amp; Contest
@@ -825,73 +829,10 @@ export default function PrepOsWorkspace() {
       {tab === "videos" && <VideoLibraryTab onJumpToProblem={(slug) => loadProblem(slug, true)} />}
 
       {/* TAB 4: VOICE MIRROR */}
-      {/* {tab === "voice" && (
-        <section className="space-y-3 rounded-xl border border-gray-800 bg-gray-900 p-4">
-          <h3 className="text-lg font-semibold">Daily 5-Min Speaking &amp; Voice Mirror</h3>
-          <div className="flex gap-2">
-            <input
-              className="flex-1 rounded border border-gray-700 bg-gray-950 px-3 py-2 text-sm text-gray-100"
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-            />
-            <button
-              className="rounded border border-gray-700 px-3 py-2 text-sm hover:bg-gray-800"
-              onClick={() =>
-                setTopic(
-                  [
-                    "Explain CS5202 DFA vs NFA in simple words",
-                    "Explain RM6201 p-value and ANOVA to a junior",
-                    "Walk through Kadane's algorithm and edge cases",
-                    "Explain your AutoGrader WSL2 sandbox security boundary",
-                  ][Math.floor(Math.random() * 4)]
-                )
-              }
-            >
-              Random Topic
-            </button>
-          </div>
-          <input
-            className="w-full rounded border border-gray-700 bg-gray-950 px-3 py-2 text-sm text-gray-100"
-            placeholder="Optional Hinglish draft (if you blank out in English)..."
-            value={hinglishDraft}
-            onChange={(e) => setHinglishDraft(e.target.value)}
-          />
-          <div className="flex gap-2">
-            {!recording ? (
-              <button
-                className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-500"
-                onClick={startRecording}
-                disabled={busyVoice}
-              >
-                Start Recording
-              </button>
-            ) : (
-              <button
-                className="rounded bg-rose-600 px-4 py-2 text-sm font-medium text-white"
-                onClick={stopRecording}
-              >
-                Stop &amp; Analyze
-              </button>
-            )}
-          </div>
-          {busyVoice && <p className="text-sm text-gray-400">Transcribing + Coach reply...</p>}
-          {lastTurn && (
-            <div className="space-y-2 rounded-lg border border-gray-700 bg-gray-950 p-4 text-sm">
-              <p><b>Transcript:</b> {lastTurn.turn?.transcript}</p>
-              <p className="text-gray-400">
-                <b>Pauses (&ge;3.5s):</b> {lastTurn.turn?.pauseCount} (max {lastTurn.turn?.maxPauseMs} ms) ·{" "}
-                <b>Provider:</b> {lastTurn.provider}
-              </p>
-              <p><b>Coach Reply:</b> {lastTurn.coachReply}</p>
-              {lastTurn.audioAssetId && (
-                <audio controls src={prepApi.getAudioStreamUrl(lastTurn.audioAssetId)} className="mt-1 w-full" />
-              )}
-              {ttsUrl && <audio controls src={ttsUrl} className="mt-1 w-full" />}
-            </div>
-          )}
-        </section>
-      )} */}
       {tab === "voice" && <VoiceCourseTab onActivityDone={loadDashboard} />}
+
+      {/* TAB 5: BOOK READING */}
+      {tab === "books" && <BookReaderTab onActivityDone={loadDashboard} />}
 
       {/* TAB 5: MISSION & CONTEST */}
       {tab === "mission" && (

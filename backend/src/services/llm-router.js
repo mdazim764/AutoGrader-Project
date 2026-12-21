@@ -64,7 +64,7 @@ function buildProviderRequest(
       temperature,
       max_completion_tokens: maxTokens,
     };
-    if (mode === "voice") {
+    if (mode === "voice" && /qwen|gpt-oss|deepseek/i.test(model)) {
       body.reasoning_effort = "none";
       body.reasoning_format = "hidden";
     }

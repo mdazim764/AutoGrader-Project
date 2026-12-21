@@ -52,6 +52,8 @@ export const prepApi = {
 export const commApi = {
   getCourses: (language = "ALL") =>
     api.get(`/prep/comm/courses?language=${language}`).then((r) => r.data),
+  generateCourse: (payload) =>
+    api.post("/prep/comm/courses/generate", payload).then((r) => r.data),
   generateLesson: (payload) =>
     api.post("/prep/comm/lessons/generate", payload).then((r) => r.data),
   startSession: (payload) =>
@@ -63,4 +65,28 @@ export const commApi = {
   completeSession: (sessionId) =>
     api.post(`/prep/comm/sessions/${sessionId}/complete`).then((r) => r.data),
   getProgress: () => api.get("/prep/comm/progress").then((r) => r.data),
+  importJson: (payload) =>
+    api.post("/prep/comm/import-json", payload).then((r) => r.data),
+};
+
+export const bookApi = {
+  listBooks: () => api.get("/prep/books").then((r) => r.data),
+  saveBook: (payload) => api.post("/prep/books", payload).then((r) => r.data),
+  deleteBook: (bookId) =>
+    api.delete(`/prep/books/${bookId}`).then((r) => r.data),
+  getDailyPick: (bookId = "") =>
+    api
+      .get(`/prep/books/daily${bookId ? `?bookId=${bookId}` : ""}`)
+      .then((r) => r.data),
+  getParagraph: (bookId, index) =>
+    api.get(`/prep/books/${bookId}/paragraph/${index}`).then((r) => r.data),
+  explainParagraph: (paragraphId, force = false) =>
+    api
+      .post(`/prep/books/paragraphs/${paragraphId}/explain`, { force })
+      .then((r) => r.data),
+  submitAttempt: (paragraphId, payload) =>
+    api
+      .post(`/prep/books/paragraphs/${paragraphId}/attempt`, payload)
+      .then((r) => r.data),
+  getAnalytics: () => api.get("/prep/books/analytics").then((r) => r.data),
 };
